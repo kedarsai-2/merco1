@@ -25,7 +25,8 @@ void main() {
     );
   });
 
-  testWidgets('Phase 9 comprehensive golden tests across 9 locales', (tester) async {
+  testWidgets('Phase 9 comprehensive golden tests across 9 locales',
+      (tester) async {
     final prefs = await SharedPreferences.getInstance();
     final tokens = TokenStorage(MemorySecureKeyValueStore());
 
@@ -47,7 +48,8 @@ void main() {
                   tokenStorageProvider.overrideWithValue(tokens),
                 ],
                 child: MaterialApp(
-                  localizationsDelegates: AppLocalizations.localizationsDelegates,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   locale: locale,
                   theme: theme,
@@ -64,7 +66,8 @@ void main() {
             );
             await tester.pumpAndSettle();
 
-            final goldenName = 'goldens/settings_${langCode}_${themeMode}_w${width.toInt()}_s${scale.toInt()}.png';
+            final goldenName =
+                'goldens/settings_${langCode}_${themeMode}_w${width.toInt()}_s${scale.toInt()}.png';
             await expectLater(
               find.byType(ProductionSettingsPage),
               matchesGoldenFile(goldenName),
@@ -75,7 +78,8 @@ void main() {
     }
   });
 
-  testWidgets('Phase 9 offline/error state golden tests across 9 locales', (tester) async {
+  testWidgets('Phase 9 offline/error state golden tests across 9 locales',
+      (tester) async {
     for (final locale in AppL10n.supportedLocales) {
       final langCode = locale.languageCode;
       for (final isDark in [false, true]) {

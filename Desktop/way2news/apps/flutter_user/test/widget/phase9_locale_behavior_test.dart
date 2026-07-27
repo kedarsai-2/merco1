@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('Locale behavior tests (Requirement 3)', () {
-    testWidgets('Full language-row selection in LanguageSelector', (tester) async {
+    testWidgets('Full language-row selection in LanguageSelector',
+        (tester) async {
       String? selectedCode;
 
       await tester.pumpWidget(
@@ -34,7 +35,8 @@ void main() {
       expect(selectedCode, 'te');
     });
 
-    testWidgets('Immediate UI update without restart & route stability', (tester) async {
+    testWidgets('Immediate UI update without restart & route stability',
+        (tester) async {
       SharedPreferences.setMockInitialValues({'language_code': 'en'});
       final prefs = await SharedPreferences.getInstance();
 

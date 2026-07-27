@@ -215,7 +215,8 @@ class _CommentInputBarState extends State<CommentInputBar> {
           const SizedBox(width: AppSpacing.sm),
           IconButton.filled(
             onPressed: _canSubmit && !widget.isSubmitting ? _submit : null,
-            tooltip: AppLocalizations.of(context)?.commentsPostComment ?? 'Post comment',
+            tooltip: AppLocalizations.of(context)?.commentsPostComment ??
+                'Post comment',
             icon: widget.isSubmitting
                 ? const SizedBox(
                     width: 18,

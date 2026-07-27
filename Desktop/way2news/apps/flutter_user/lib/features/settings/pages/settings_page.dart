@@ -175,7 +175,8 @@ class SettingsPage extends ConsumerWidget {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                content: Text(AppLocalizations.of(context)!.settingsClearDataSuccess),
+                    content: Text(
+                        AppLocalizations.of(context)!.settingsClearDataSuccess),
                     backgroundColor: isDark
                         ? AppColors.surfaceDarkPressed
                         : AppColors.onSurface,
@@ -576,7 +577,8 @@ class _ContactSection extends StatelessWidget {
               ),
               Divider(height: 1, color: AppColors.dividerOf(context)),
               _ProfileTile(
-                title: AppLocalizations.of(context)!.settingsTilePrivacyControls,
+                title:
+                    AppLocalizations.of(context)!.settingsTilePrivacyControls,
                 subtitle: AppLocalizations.of(context)!.privacyDataWeCollect,
                 leading: const Icon(Icons.privacy_tip_outlined),
                 onTap: () => context.push('/privacy'),
@@ -616,7 +618,9 @@ class _ContactSection extends StatelessWidget {
 
   void _showComingSoon(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.settingsTileAboutSubtitle)),
+      SnackBar(
+          content:
+              Text(AppLocalizations.of(context)!.settingsTileAboutSubtitle)),
     );
   }
 }
@@ -734,7 +738,8 @@ class AppearancePage extends ConsumerWidget {
               segments: [
                 ButtonSegment(
                   value: ThemeMode.system,
-                  label: Text(AppLocalizations.of(context)!.settingsThemeSystem),
+                  label:
+                      Text(AppLocalizations.of(context)!.settingsThemeSystem),
                   icon: const Icon(Icons.brightness_auto_rounded),
                 ),
                 ButtonSegment(
