@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import '../../../core/design_system/design_system.dart';
+import '../../../core/features/content/presentation/providers/content_providers.dart';
+import '../../models/article_preview.dart';
+import 'feed_skeleton.dart';
+import 'feed_state_view.dart';
+import 'full_story_page.dart';
+import 'page_turn_transformer.dart';
+
+/// Vertical page-turn reader — full stories in-feed, no detail drill-down.
+class PageTurnFeed extends ConsumerStatefulWidget {
+  const PageTurnFeed({
+    super.key,
+    this.initialArticleId,
+    this.expandedImage = false,
+  });
+
+  final String? initialArticleId;
+  final bool expandedImage;
+
+  @override
+  ConsumerState<PageTurnFeed> createState() => _PageTurnFeedState();
+}
+
+class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
+  late final PageController _pageController;
+  bool _jumpedToInitial = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant PageTurnFeed oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialArticleId != widget.initialArticleId) {
+      _jumpedToInitial = false;
+    }
+  }
+
+  void _maybeJumpToInitial(List<ArticlePreview> articles) {
+    final targetId = widget.initialArticleId;
+    if (_jumpedToInitial || targetId == null || articles.isEmpty) return;
+
+    final index = articles.indexWhere((a) => a.id == targetId);
+    if (index < 0) return;
+
+    _jumpedToInitial = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pageController.hasClients) return;
+      _pageController.jumpToPage(index);
+    });
+  }
+
+  void _onPageChanged(int index, FeedNotifier notifier) {
+    notifier.prefetchAround(index);
+
+    final feed = ref.read(feedProvider);
+    if (index >= 0 && index < feed.articles.length) {
+      final article = feed.articles[index];
+      _announce(
+        '${article.title}. Story ${index + 1} of ${feed.articles.length}',
+      );
+    }
+    if (index >= feed.articles.length - 2) {
+      notifier.loadMore();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final feed = ref.watch(feedProvider);
+    final notifier = ref.read(feedProvider.notifier);
+
+    if (feed.isLoading && feed.articles.isEmpty) {
+      return const FeedSkeleton();
+    }
+
+    if (feed.articles.isEmpty) {
+      return FeedStateView(
+        feed: feed,
+        onRetry: notifier.load,
+        onRefresh: notifier.refresh,
+      );
+    }
+
+    _maybeJumpToInitial(feed.articles);
+
+    return SizedBox.expand(
+      child: Column(
+        children: [
+          FeedStateView(
+            feed: feed,
+            onRetry: notifier.refresh,
+            onRefresh: notifier.refresh,
+          ),
+          Expanded(
+            child: Stack(
+              children: [
+                PageView.builder(
+                  controller: _pageController,
+                  scrollDirection: Axis.vertical,
+                  physics: const StoryPageScrollPhysics(),
+                  allowImplicitScrolling: true,
+                  clipBehavior: Clip.hardEdge,
+                  itemCount: feed.articles.length,
+                  onPageChanged: (index) => _onPageChanged(index, notifier),
+                  itemBuilder: (context, index) {
+                    final article = feed.articles[index];
+                    final body = ref.watch(feedStoryBodyProvider(article.id));
+                    final bookmarked = ref.watch(
+                      bookmarkedIdsProvider.select(
+                        (ids) => ids.contains(article.id),
+                      ),
+                    );
+
+                    return PageTurnTransformer(
+                      controller: _pageController,
+                      index: index,
+                      child: FullStoryPage(
+                        article: article.copyWith(isBookmarked: bookmarked),
+                        body: body.valueOrNull,
+                        isLoadingBody: body.isLoading &&
+                            (article.content?.isEmpty ?? true),
+                        pageLabel: '${index + 1} / ${feed.articles.length}',
+                        pageIndex: index,
+                        pageCount: feed.articles.length,
+                        expandedImage: widget.expandedImage,
+                        onBookmarkToggle: (nextValue) => _toggleBookmark(
+                          article,
+                          nextValue,
+                        ),
+                        onReactToggle: (nextValue) => _toggleReaction(
+                          article,
+                          nextValue,
+                        ),
+                        onShareTap: () => _shareArticle(article),
+                        onReadMoreTap: () => context.push(
+                          '/article/${Uri.encodeComponent(article.id)}',
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                if (feed.isLoadingMore)
+                  const Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: LinearProgressIndicator(),
+                  ),
+                if (feed.isRefreshing)
+                  const Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: LinearProgressIndicator(),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _shareArticle(ArticlePreview article) async {
+    final url =
+        'https://way2news.com/article/${Uri.encodeComponent(article.id)}';
+    try {
+      await Share.share(
+        '${article.title}\n\n$url',
+        subject: article.title,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      AppSnackbar.error(context, 'Could not share this story.');
+    }
+  }
+
+  Future<void> _toggleBookmark(ArticlePreview article, bool nextValue) async {
+    try {
+      await ref.read(bookmarkedIdsProvider.notifier).toggle(article.id);
+      if (!mounted) return;
+      AppSnackbar.show(
+        context,
+        message: nextValue ? 'Story saved' : 'Story removed from Saved',
+        type: AppSnackbarType.success,
+      );
+      _announce(
+        nextValue ? 'Story saved' : 'Story removed from Saved',
+      );
+    } catch (_) {
+      if (!mounted) return;
+      AppSnackbar.error(context, 'Could not update saved story.');
+    }
+  }
+
+  void _toggleReaction(ArticlePreview article, bool nextValue) {
+    ref.read(feedProvider.notifier).toggleReaction(article.id, nextValue);
+    _announce(nextValue ? 'Reaction added' : 'Reaction removed');
+  }
+
+  void _announce(String message) {
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      message,
+      Directionality.of(context),
+    );
+  }
+}

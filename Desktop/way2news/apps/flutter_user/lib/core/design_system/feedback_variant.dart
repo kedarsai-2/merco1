@@ -1,0 +1,1 @@
+enum AppFeedbackVariant { compact, fullScreen }
