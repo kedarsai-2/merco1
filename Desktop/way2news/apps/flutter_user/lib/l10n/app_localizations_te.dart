@@ -696,4 +696,997 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get aboutTitle => 'గురించి';
+
+  @override
+  String get loginEmailRequired => 'ఈమెయిల్ అవసరం';
+
+  @override
+  String get loginPhoneNotSupported =>
+      'ఫోన్ సైన్-ఇన్ అందుబాటులో లేదు. మీ ఖాతా ఈమెయిల్ వాడండి.';
+
+  @override
+  String get loginInvalidEmail =>
+      'చెల్లుబాటు అయ్యే ఈమెయిల్ చిరునామా నమోదు చేయండి';
+
+  @override
+  String get loginSendFailed =>
+      'సైన్-ఇన్ కోడ్ పంపలేకపోయాం. ఈమెయిల్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get loginBodyText =>
+      'మీకు ఒక-సారి సైన్-ఇన్ కోడ్ పంపడానికి మీ ఖాతా ఈమెయిల్ కావాలి. ఇది మీ సేవ్ చేసిన కథనాలు, అలర్ట్‌లు మరియు ప్రాధాన్యతలను రక్షిస్తుంది.';
+
+  @override
+  String get loginEmailHelperText =>
+      'మీ Way2News ఖాతాకు లింక్ అయిన ఈమెయిల్ వాడండి.';
+
+  @override
+  String get loginContractNotice =>
+      'ఈ బిల్డ్ ఈమెయిల్ OTP కి మద్దతు ఇస్తుంది. ఫోన్-నంబర్ OTP ఇంకా అందుబాటులో లేదు.';
+
+  @override
+  String get loginContractNoticeSemantic =>
+      'ఈమెయిల్ OTP మద్దతు ఉంది. ఫోన్-నంబర్ OTP ఈ బిల్డ్‌లో అందుబాటులో లేదు.';
+
+  @override
+  String get loginPrivacyLink => 'గోప్యత నియంత్రణలు';
+
+  @override
+  String get loginAboutLink => 'యాప్ సమాచారం';
+
+  @override
+  String get loginConsentPrefix =>
+      'కొనసాగించడం ద్వారా, మీరు ఒక-సారి సైన్-ఇన్ కోడ్ అందుకోవడానికి అంగీకరిస్తున్నారు. చూడండి ';
+
+  @override
+  String get loginConsentSuffix => '.';
+
+  @override
+  String get otpHeading => '6-అంకెల కోడ్ నమోదు చేయండి';
+
+  @override
+  String otpSentToEmail(String email) {
+    return '$email కి పంపబడింది';
+  }
+
+  @override
+  String get otpFieldLabel => 'ఒక-సారి కోడ్';
+
+  @override
+  String get otpFieldHint => '6 అంకెలు';
+
+  @override
+  String get otpExpiredPrimary => 'కొత్త కోడ్ కావాలి';
+
+  @override
+  String get otpVerifyPrimary => 'ధృవీకరించు';
+
+  @override
+  String get otpSendingLabel => 'పంపబడుతోంది…';
+
+  @override
+  String otpResendInLabel(int seconds) {
+    return '${seconds}s లో మళ్ళీ పంపు';
+  }
+
+  @override
+  String get otpResendLabel => 'కోడ్ మళ్ళీ పంపు';
+
+  @override
+  String get otpCodeHint =>
+      'కోడ్ ఇన్‌బాక్స్‌లో లేకుంటే, స్పామ్ తనిఖీ చేయండి లేదా కౌంట్‌డౌన్ తర్వాత కొత్త కోడ్ కోసం అడగండి. మేము ఇక్కడ పాస్‌వర్డ్ అడగం.';
+
+  @override
+  String get otpCodeExpiredStatus => 'కోడ్ గడువు తీరింది';
+
+  @override
+  String otpExpiresInStatus(String time) {
+    return '$time లో గడువు తీరుతుంది';
+  }
+
+  @override
+  String otpResendAvailableInStatus(int seconds) {
+    return '${seconds}s లో మళ్ళీ పంపవచ్చు';
+  }
+
+  @override
+  String get otpResendAvailableStatus => 'ఇప్పుడు మళ్ళీ పంపవచ్చు';
+
+  @override
+  String otpAttemptsStatus(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString ప్రయత్నాలు ఉపయోగించారు',
+      one: '$countString ప్రయత్నం ఉపయోగించారు',
+      zero: 'ప్రయత్నాలు లేవు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otpCodeExpiredError =>
+      'ఈ కోడ్ గడువు తీరింది. కొనసాగించడానికి కొత్త కోడ్ అడగండి.';
+
+  @override
+  String get otpCodeLengthError => '6-అంకెల కోడ్ నమోదు చేయండి';
+
+  @override
+  String get otpCodeInvalidError =>
+      'ఆ కోడ్ పని చేయలేదు. తాజా కోడ్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get otpResendFailed =>
+      'కోడ్ మళ్ళీ పంపలేకపోయాం. ఈ ఈమెయిల్ ఉంచి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get routerResignIn =>
+      'కొత్త కోడ్ అందుకోవడానికి దయచేసి మళ్ళీ సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get navHome => 'హోమ్';
+
+  @override
+  String get navSearch => 'వెతుకు';
+
+  @override
+  String get navAlerts => 'అలర్ట్‌లు';
+
+  @override
+  String get navSaved => 'సేవ్';
+
+  @override
+  String get navProfile => 'ప్రొఫైల్';
+
+  @override
+  String get navHomeTab => 'హోమ్ ట్యాబ్';
+
+  @override
+  String get navSearchTab => 'వెతుకు ట్యాబ్';
+
+  @override
+  String get navAlertsTab => 'అలర్ట్‌లు ట్యాబ్';
+
+  @override
+  String get navSavedTab => 'సేవ్ చేసిన కథనాలు ట్యాబ్';
+
+  @override
+  String get navProfileTab => 'ప్రొఫైల్ ట్యాబ్';
+
+  @override
+  String navAlertsUnread(int count) {
+    return 'అలర్ట్‌లు ట్యాబ్, $count చదవలేదు';
+  }
+
+  @override
+  String get offlineBannerMessage =>
+      'ఆఫ్‌లైన్ — అందుబాటులో ఉన్న కథనాలు చూపుతోంది';
+
+  @override
+  String get offlineBannerSemantic =>
+      'ఆఫ్‌లైన్. అందుబాటులో ఉన్న కథనాలు చూపబడుతున్నాయి.';
+
+  @override
+  String get feedNoStoriesTitle => 'ఇంకా కథనాలు లేవు';
+
+  @override
+  String get feedNoStoriesMessage =>
+      'ఈ ఫీడ్‌లో ప్రస్తుతం కథనాలు లేవు. రిఫ్రెష్ చేయండి లేదా మరో అంశం ప్రయత్నించండి.';
+
+  @override
+  String get feedRefreshAction => 'రిఫ్రెష్';
+
+  @override
+  String get feedRetryAction => 'మళ్ళీ ప్రయత్నించు';
+
+  @override
+  String get feedOfflineTitle => 'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు';
+
+  @override
+  String get feedOfflineMessage =>
+      'తాజా కథనాలు లోడ్ చేయడానికి ఇంటర్నెట్‌కి కనెక్ట్ అవ్వండి. కాష్ చేసిన కథనాలు అందుబాటులో ఉన్నప్పుడు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get feedTimeoutTitle => 'ఫీడ్ తాజాపడలేదు';
+
+  @override
+  String get feedTimeoutMessage =>
+      'API సకాలంలో స్పందించలేదు. మేము డెమో కథనాలు చూపించట్లేదు.';
+
+  @override
+  String get feedServerErrorTitle => 'న్యూస్ సర్వీస్ అందుబాటులో లేదు';
+
+  @override
+  String get feedServerErrorMessage =>
+      'సర్వర్ లోపం వచ్చింది. కొంచెం తర్వాత మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get feedErrorTitle => 'కథనాలు లోడ్ చేయలేకపోయాం';
+
+  @override
+  String get feedOfflineCacheNote =>
+      'ఆఫ్‌లైన్ కాష్ లేదా నమూనా కంటెంట్ స్పష్టంగా గుర్తించబడింది.';
+
+  @override
+  String get feedApiTimeoutNote => 'API తాజాపడలేదు — నమూనా కథనాలు చూపుతోంది';
+
+  @override
+  String get feedServerUnavailableNote =>
+      'సర్వర్ అందుబాటులో లేదు — గుర్తించబడిన నమూనా కథనాలు మాత్రమే.';
+
+  @override
+  String get feedApiUnavailableNote =>
+      'API అందుబాటులో లేదు — గుర్తించబడిన నమూనా కథనాలు మాత్రమే.';
+
+  @override
+  String get emptyBookmarksTitle => 'సేవ్ చేసిన కథనాలు లేవు';
+
+  @override
+  String get emptyBookmarksMessage =>
+      'కథనాలను బుక్‌మార్క్ చేయండి, తర్వాత ఇక్కడ చూడండి.';
+
+  @override
+  String get emptySearchTitle => 'ఫలితాలు కనుగొనబడలేదు';
+
+  @override
+  String emptySearchQueryMessage(String query) {
+    return '“$query” కి సరిపోలే ఫలితాలు లేవు. వేరే పదాలు ప్రయత్నించండి.';
+  }
+
+  @override
+  String get emptySearchDefaultMessage =>
+      'అంశాలు, ప్రదేశాలు లేదా జర్నలిస్ట్‌లు వెతుకండి.';
+
+  @override
+  String get emptyNotificationsTitle => 'అన్నీ చదివారు';
+
+  @override
+  String get emptyNotificationsMessage => 'కొత్త నోటిఫికేషన్లు లేవు.';
+
+  @override
+  String get emptyFeedTitle => 'ఇంకా కథనాలు లేవు';
+
+  @override
+  String get emptyFeedMessage =>
+      'రిఫ్రెష్ కోసం క్రిందికి లాగండి లేదా తర్వాత తనిఖీ చేయండి.';
+
+  @override
+  String get emptyCommentsTitle => 'సంభాషణ మొదలుపెట్టండి';
+
+  @override
+  String get emptyCommentsMessage => 'మీ అభిప్రాయం మొదటిగా పంచుకోండి.';
+
+  @override
+  String get exploreNewsAction => 'వార్తలు చూడండి';
+
+  @override
+  String get addCommentAction => 'వ్యాఖ్య జోడించు';
+
+  @override
+  String get bookmarksPageTitle => 'సేవ్ చేసిన కథనాలు';
+
+  @override
+  String get bookmarksLoadingMessage => 'సేవ్ చేసిన కథనాలు లోడ్ అవుతున్నాయి';
+
+  @override
+  String get bookmarksEmptyTitle => 'సేవ్ చేసిన కథనాలు లేవు';
+
+  @override
+  String get bookmarksEmptyMessage =>
+      'చదవడానికి జాబితా నిర్మించడానికి కథనాలు సేవ్ చేయండి. ఆఫ్‌లైన్ చదవడం కాష్ కాపీ ఉన్న కథనాలకు మాత్రమే.';
+
+  @override
+  String get bookmarksBrowseNews => 'వార్తలు బ్రౌజ్ చేయండి';
+
+  @override
+  String get bookmarksMissingTitle => 'సేవ్ చేసిన కథనాలు అందుబాటులో లేవు';
+
+  @override
+  String get bookmarksMissingMessage =>
+      'కొన్ని సేవ్ చేసిన కథనాలు గడువు తీరి ఉండవచ్చు. అవి ప్రస్తుత కంటెంట్ సోర్స్ నుండి అందుబాటులో లేవు.';
+
+  @override
+  String get bookmarksRefreshAction => 'రిఫ్రెష్';
+
+  @override
+  String get bookmarksErrorTitle => 'సేవ్ చేసిన కథనాలు అందుబాటులో లేవు';
+
+  @override
+  String get bookmarksErrorMessage =>
+      'సేవ్ చేసిన కథనాలు లోడ్ చేయలేకపోయాం. దయచేసి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get bookmarksRemovedMessage => 'సేవ్ నుండి తొలగించబడింది';
+
+  @override
+  String get bookmarksUndoAction => 'రద్దు చేయి';
+
+  @override
+  String get bookmarksSyncingMessage => 'సేవ్ చేసిన కథనాలు సింక్ అవుతున్నాయి';
+
+  @override
+  String get bookmarksRetryMessage =>
+      'సేవ్ చేసిన కథన వివరాలు రిఫ్రెష్ చేయడానికి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get bookmarksSavedStorySemantic => 'సేవ్ చేసిన కథనం';
+
+  @override
+  String get bookmarksRemoveSemantic => 'సేవ్ నుండి తొలగించు';
+
+  @override
+  String get notificationsPageTitle => 'అలర్ట్‌లు';
+
+  @override
+  String get notificationsMarkAllRead => 'అన్నీ చదివారని గుర్తించు';
+
+  @override
+  String get notificationsSignInTitle => 'అలర్ట్‌ల కోసం సైన్ ఇన్';
+
+  @override
+  String get notificationsSignInMessage =>
+      'సైన్ ఇన్ చేసిన తర్వాత బ్రేకింగ్ న్యూస్ మరియు డైజెస్ట్‌లు అందుబాటులో ఉంటాయి.';
+
+  @override
+  String get notificationsSignInAction => 'సైన్ ఇన్';
+
+  @override
+  String get notificationsLoadingMessage => 'అలర్ట్‌లు లోడ్ అవుతున్నాయి';
+
+  @override
+  String get notificationsErrorTitle => 'అలర్ట్‌లు అందుబాటులో లేవు';
+
+  @override
+  String get notificationsEmptyTitle => 'ఇంకా అలర్ట్‌లు లేవు';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'పంపిన తర్వాత బ్రేకింగ్ న్యూస్ మరియు కథన అప్‌డేట్‌లు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get notificationsBrowseAction => 'వార్తలు బ్రౌజ్ చేయండి';
+
+  @override
+  String get notificationsUnreadSemantic => 'చదవని అలర్ట్';
+
+  @override
+  String get notificationsReadSemantic => 'చదివిన అలర్ట్';
+
+  @override
+  String get notificationsOpensSemantic => 'కథనం తెరుస్తుంది';
+
+  @override
+  String get notificationsMarkReadSemantic => 'అలర్ట్ చదివినట్టు గుర్తించు';
+
+  @override
+  String get notificationsTodayLabel => 'ఈరోజు';
+
+  @override
+  String get notificationsYesterdayLabel => 'నిన్న';
+
+  @override
+  String get notificationsUnreadFilter => 'చదవలేదు';
+
+  @override
+  String get notificationsRetrySyncAction => 'రీడ్ సింక్ మళ్ళీ ప్రయత్నించు';
+
+  @override
+  String get notificationsReadSyncUnavailable => 'రీడ్ సింక్ అందుబాటులో లేదు';
+
+  @override
+  String get notificationsSyncingRead => 'చదవడం సింక్ అవుతోంది';
+
+  @override
+  String get profilePageTitle => 'ప్రొఫైల్';
+
+  @override
+  String get profileSettingsSemantic => 'సెట్టింగులు';
+
+  @override
+  String get profileNewsPreferences => 'వార్తా ప్రాధాన్యతలు';
+
+  @override
+  String get profileLanguageTile => 'భాష';
+
+  @override
+  String get profileDistrictTile => 'జిల్లా';
+
+  @override
+  String get profileInterestsTile => 'ఆసక్తులు';
+
+  @override
+  String get profileNotificationsTile => 'నోటిఫికేషన్లు';
+
+  @override
+  String get profileAlertsTile => 'అలర్ట్ ప్రాధాన్యత';
+
+  @override
+  String get profileAlertsEnabled => 'ఈ యాప్‌లో అలర్ట్‌లు ఆన్‌లో ఉన్నాయి';
+
+  @override
+  String get profileAlertsDisabled => 'ఈ యాప్‌లో అలర్ట్‌లు ఆఫ్‌లో ఉన్నాయి';
+
+  @override
+  String get profileAppearanceTile => 'రూపాన్ని';
+
+  @override
+  String get profileThemeTile => 'థీమ్';
+
+  @override
+  String get profilePrivacySection => 'గోప్యత మరియు సహాయం';
+
+  @override
+  String get profilePrivacyTile => 'గోప్యత నియంత్రణలు';
+
+  @override
+  String get profilePrivacySubtitle =>
+      'ప్రస్తుత యాప్ నియంత్రణలు మరియు సపోర్ట్ సంప్రదింపు';
+
+  @override
+  String get profileHelpTile => 'సహాయం';
+
+  @override
+  String get profileHelpSubtitle =>
+      'సపోర్ట్‌ని సంప్రదించండి లేదా యాప్ సమాచారం చూడండి';
+
+  @override
+  String get profileAccountSection => 'ఖాతా';
+
+  @override
+  String get profileSignInTile => 'సైన్ ఇన్';
+
+  @override
+  String get profileSignInSubtitle =>
+      'సేవ్ అయిన ఖాతా ఫీచర్‌ల కోసం ఈమెయిల్ OTP వాడండి';
+
+  @override
+  String get profileSignOutTile => 'సైన్ అవుట్';
+
+  @override
+  String get profileSignOutSubtitle =>
+      'ఈ పరికరంలో యాక్టివ్ యాక్సెస్ తొలగిస్తుంది';
+
+  @override
+  String get profileSignOutDialogTitle => 'సైన్ అవుట్ చేయాలా?';
+
+  @override
+  String get profileSignOutDialogContent =>
+      'ఇది ఈ పరికరంలో యాక్టివ్ ఖాతా యాక్సెస్ తొలగిస్తుంది. లోకల్ ప్రాధాన్యతలు ఉంటాయి.';
+
+  @override
+  String get profileSignOutConfirm => 'సైన్ అవుట్';
+
+  @override
+  String get profileGuestReader => 'అతిథి పాఠకుడు';
+
+  @override
+  String get profileSignInPrompt =>
+      'ఖాతా ఫీచర్‌లు సింక్ చేయడానికి సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get profileNotSelected => 'ఎంచుకోలేదు';
+
+  @override
+  String get profileNoTopics => 'ఏ అంశం ఎంచుకోలేదు';
+
+  @override
+  String get profileThemeSystem => 'సిస్టమ్ డిఫాల్ట్';
+
+  @override
+  String get profileThemeLight => 'లైట్';
+
+  @override
+  String get profileThemeDark => 'డార్క్';
+
+  @override
+  String get historyPageTitle => 'చదివిన చరిత్ర';
+
+  @override
+  String get historySignInTitle => 'చరిత్ర చూడటానికి సైన్ ఇన్';
+
+  @override
+  String get historySignInMessage =>
+      'మీరు సైన్ ఇన్ చేసినప్పుడు మీ చదివిన చరిత్ర సింక్ అవుతుంది.';
+
+  @override
+  String get historySignInAction => 'సైన్ ఇన్';
+
+  @override
+  String get historyLoadError =>
+      'చదివిన చరిత్ర లోడ్ చేయలేకపోయాం. మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get historyEmptyTitle => 'ఇంకా చదివిన చరిత్ర లేదు';
+
+  @override
+  String get historyEmptyMessage => 'మీరు తెరిచిన కథనాలు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get historyExploreAction => 'వార్తలు చూడండి';
+
+  @override
+  String get historyDefaultLabel => 'కథనం';
+
+  @override
+  String get articleLoadingMessage => 'కథనం లోడ్ అవుతోంది';
+
+  @override
+  String get articleSavedSemantic => 'సేవ్ అయింది';
+
+  @override
+  String get articleSaveSemantic => 'సేవ్';
+
+  @override
+  String get articleMoreActionsSemantic => 'మరిన్ని కార్యకలాపాలు';
+
+  @override
+  String get articleShareSemantic => 'షేర్';
+
+  @override
+  String get articleSourceSemantic => 'సోర్స్ లింక్ తెరువు';
+
+  @override
+  String get articleReportSemantic => 'కథనం రిపోర్ట్ చేయి';
+
+  @override
+  String get articleReportDialogTitle => 'కథనం రిపోర్ట్';
+
+  @override
+  String get articleReportDialogContent =>
+      'ఈ కథనం సంపాదకీయ బృందం సమీక్షించాలని ఎందుకు అనుకుంటున్నారో ఎంచుకోండి.';
+
+  @override
+  String get articleReportOptionIncorrect => 'తప్పు లేదా పాతది';
+
+  @override
+  String get articleReportOptionHarmful => 'హాని కలిగించేది లేదా తప్పు సమాచారం';
+
+  @override
+  String articleReportConfirm(String reason) {
+    return 'రిపోర్ట్ నమోదయింది: $reason';
+  }
+
+  @override
+  String get articleOpenSourceTitle => 'బాహ్య సోర్స్ తెరవాలా?';
+
+  @override
+  String articleOpenSourceContent(String host) {
+    return 'ఇది $host ని Way2News వెలుపల తెరుస్తుంది. బాహ్య లింక్‌లు ఈ యాప్ నిర్వహించదు.';
+  }
+
+  @override
+  String get articleOpenSourceAction => 'సోర్స్ తెరువు';
+
+  @override
+  String get articleSourceLinkError => 'సోర్స్ లింక్ తెరవలేకపోయాం.';
+
+  @override
+  String get articleNoConnectionTitle => 'కనెక్షన్ లేదు';
+
+  @override
+  String get articleServerErrorTitle => 'సర్వర్ లోపం';
+
+  @override
+  String get articleTimeoutTitle => 'కథనం సమయం తీరింది';
+
+  @override
+  String get articleUnavailableTitle => 'కథనం అందుబాటులో లేదు';
+
+  @override
+  String get articleUnavailableMessage => 'ఈ కథనం ఇకపై అందుబాటులో లేదు.';
+
+  @override
+  String get articleBodySemantic => 'వ్యాసం విషయం';
+
+  @override
+  String get articleImageSemantic => 'వ్యాసం చిత్రం';
+
+  @override
+  String get articleBreakingLabel => 'బ్రేకింగ్';
+
+  @override
+  String get articleMissingBody => 'ఈ వ్యాసానికి వచన విషయం అందుబాటులో లేదు.';
+
+  @override
+  String get articleCloseTooltip => 'కథనం మూసివేయి';
+
+  @override
+  String get articleTextSizeTooltip => 'చదవడం అక్షర పరిమాణం';
+
+  @override
+  String get searchPageTitle => 'వెతుకు';
+
+  @override
+  String get searchInputSemantic => 'వార్తలు వెతుకు';
+
+  @override
+  String get searchInputHint => 'అంశాలు, జిల్లాలు లేదా శీర్షికలు వెతుకు';
+
+  @override
+  String get searchInputSemanticLabel => 'వార్తల వెతుకు ఇన్‌పుట్';
+
+  @override
+  String get searchTypeHint =>
+      'ఇంగ్లీషులో, తెలుగులో లేదా రెండింటిలోనూ టైప్ చేయండి.';
+
+  @override
+  String get searchSearchingNow => 'టైప్ చేస్తున్నప్పుడు వెతుకుతోంది…';
+
+  @override
+  String get searchCategoriesTitle => 'వర్గాలు';
+
+  @override
+  String get searchCategoriesUnavailable =>
+      'వర్గాలు ప్రస్తుతం అందుబాటులో లేవు.';
+
+  @override
+  String searchResultsForQuery(String query) {
+    return '“$query” కోసం వెతుకుతోంది…';
+  }
+
+  @override
+  String get searchSuggestionsTitle => 'సూచనలు';
+
+  @override
+  String searchSuggestionsHint(String query) {
+    return '“$query” కోసం వెతకడానికి వెతుకు నొక్కండి.';
+  }
+
+  @override
+  String get searchRecentTitle => 'ఇటీవల వెతికినవి';
+
+  @override
+  String get searchNoRecentMessage => 'మీరు వెతికిన తర్వాత ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get searchClearAll => 'అన్నీ క్లియర్';
+
+  @override
+  String searchRecentItemSemantic(String query) {
+    return 'ఇటీవల వెతికింది $query';
+  }
+
+  @override
+  String get searchRemoveRecentSemantic => 'ఇటీవల వెతికింది తొలగించు';
+
+  @override
+  String get searchDistrictTitle => 'జిల్లా';
+
+  @override
+  String get searchDistrictHint =>
+      'ఆన్‌బోర్డింగ్ లేదా ప్రొఫైల్‌లో జిల్లా ఎంచుకోండి, అప్పుడు ఇక్కడ వెతుకు.';
+
+  @override
+  String get searchResultsUnavailableTitle => 'వెతుకు అందుబాటులో లేదు';
+
+  @override
+  String get searchResultsUnavailableMessage =>
+      'వెతుకు ఫలితాలు లోడ్ చేయలేకపోయాం. దయచేసి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String searchNoResultsTitle(String query) {
+    return '“$query” కి ఫలితాలు లేవు';
+  }
+
+  @override
+  String get searchNoResultsMessage =>
+      'చిన్న పదబంధం ప్రయత్నించండి, స్పెల్లింగ్ తనిఖీ చేయండి, లేదా జిల్లా, వర్గం వెతుకండి.';
+
+  @override
+  String searchNoResultsSemantic(String query) {
+    return '$query కి వెతుకు ఫలితాలు లేవు';
+  }
+
+  @override
+  String get commentInputReplyHint => 'జవాబు రాయండి…';
+
+  @override
+  String get commentInputHint => 'వ్యాఖ్య జోడించండి…';
+
+  @override
+  String get commentAddFailed =>
+      'వ్యాఖ్య జోడించలేకపోయాం. దయచేసి మళ్ళీ ప్రయత్నించు.';
+
+  @override
+  String get commentAnonymousAuthor => 'అనామక';
+
+  @override
+  String get commentAuthorBadge => 'రచయిత';
+
+  @override
+  String get commentModeratedBadge => 'నిర్వహించబడింది';
+
+  @override
+  String get commentModeratedMessage => 'ఈ వ్యాఖ్య సమీక్షలో ఉంది';
+
+  @override
+  String get commentReplyAction => 'జవాబు ఇవ్వు';
+
+  @override
+  String commentReplyingTo(String user) {
+    return '$user కి జవాబు ఇస్తున్నారు';
+  }
+
+  @override
+  String aboutVersionLabel(String version) {
+    return 'వెర్షన్ $version';
+  }
+
+  @override
+  String get aboutTagline => 'ప్రాంతీయ వార్తలు, మీ కోసం';
+
+  @override
+  String get aboutDescription =>
+      'Way2News మీ భాషలో మీ సమాజానికి నమ్మదగ్గ స్థానిక మరియు ప్రాంతీయ జర్నలిజం అందిస్తుంది.';
+
+  @override
+  String get aboutSupportedLanguages => 'మద్దతు ఉన్న భాషలు';
+
+  @override
+  String aboutCopyright(String year) {
+    return '© $year Way2News. అన్ని హక్కులు సురక్షితం.';
+  }
+
+  @override
+  String get settingsClearCacheDialogTitle => 'క్యాష్ క్లియర్ చేయు';
+
+  @override
+  String get settingsClearCacheDialogMessage =>
+      'ఇది కాష్ చేసిన వ్యాసాలు మరియు చిత్రాలను తొలగిస్తుంది. మీ బుక్‌మార్క్‌లు మరియు ప్రాధాన్యతలు ఉంటాయి.';
+
+  @override
+  String get settingsClearCacheAction => 'క్లియర్';
+
+  @override
+  String get settingsContactEmailValue => 'ఈమెయిల్: support@way2news.com';
+
+  @override
+  String get settingsAutoplayTile => 'ఆటో-ప్లే';
+
+  @override
+  String get settingsParentalControlTile => 'పేరెంటల్ కంట్రోల్';
+
+  @override
+  String get settingsParentalControlDesc =>
+      'పేరెంటల్ కంట్రోల్ ఆన్ చేయడం వల్ల హానికరమైన కంటెంట్ బ్లాక్ అవుతుంది.';
+
+  @override
+  String get settingsTermsAndConditions => 'నిబంధనలు మరియు షరతులు';
+
+  @override
+  String get settingsLearnMore => 'Way2News గురించి మరింత తెలుసుకోండి';
+
+  @override
+  String get settingsAppearanceTitle => 'రూపాన్ని';
+
+  @override
+  String get settingsAppearanceDescription =>
+      'Way2News మీ పరికరంలో ఎలా కనిపించాలో ఎంచుకోండి.';
+
+  @override
+  String get settingsLanguagePageTitle => 'భాష';
+
+  @override
+  String get settingsLanguageUpdated => 'భాష నవీకరించబడింది';
+
+  @override
+  String get settingsNotificationInfo =>
+      'మీకు నోటిఫికేషన్‌లు రాకపోతే, అన్ని అప్‌డేట్‌లు వెంటనే అందుకోవడానికి ఈ దశలను అనుసరించండి.';
+
+  @override
+  String get settingsNotificationInfoControl =>
+      'ఈ యాప్ ప్రాధాన్యత నియంత్రిస్తుంది. సిస్టమ్ అనుమతి OS నిర్వహిస్తుంది.';
+
+  @override
+  String get settingsClearDataControlInfo =>
+      'విధ్వంసక: కాష్ స్థితి క్లియర్ అవుతుంది, ఖాతా లేదా ప్రాధాన్యతలు కాదు';
+
+  @override
+  String get settingsPrivacySummary =>
+      'ప్రస్తుత ఇన్-యాప్ సారాంశం; పాలసీ అభ్యర్థనలకు సపోర్ట్‌ని సంప్రదించండి';
+
+  @override
+  String get settingsSignOutDestructiveInfo =>
+      'విధ్వంసక: ఈ పరికరంలో యాక్టివ్ యాక్సెస్ తొలగిస్తుంది';
+
+  @override
+  String get settingsSignOutDialogContent =>
+      'ఇది ఈ పరికరంలో యాక్టివ్ ఖాతా యాక్సెస్ తొలగిస్తుంది. లోకల్ ప్రాధాన్యతలు ఉంటాయి.';
+
+  @override
+  String get settingsClearDataDialogContent =>
+      'ఇది కాష్ స్థితి మరియు మెమొరీలో చిత్రాలను క్లియర్ చేస్తుంది. ఖాతా డేటా మరియు ప్రాధాన్యతలు ప్రభావితం కావు.';
+
+  @override
+  String get settingsContactSupportEmail =>
+      'సపోర్ట్‌కి ఈమెయిల్ support@way2news.com';
+
+  @override
+  String get feedShareFailed => 'ఈ కథనం షేర్ చేయలేకపోయాం.';
+
+  @override
+  String get feedStorySaved => 'కథనం సేవ్ అయింది';
+
+  @override
+  String get feedStoryRemoved => 'కథనం సేవ్ నుండి తొలగించబడింది';
+
+  @override
+  String get feedSaveError => 'సేవ్ చేసిన కథనం నవీకరించలేకపోయాం.';
+
+  @override
+  String get feedReactionAdded => 'రియాక్షన్ జోడించబడింది';
+
+  @override
+  String get feedReactionRemoved => 'రియాక్షన్ తొలగించబడింది';
+
+  @override
+  String get feedActionClose => 'మూసివేయి';
+
+  @override
+  String get feedActionBookmark => 'బుక్‌మార్క్';
+
+  @override
+  String get feedActionRemoveBookmark => 'బుక్‌మార్క్ తొలగించు';
+
+  @override
+  String get feedActionSaveOffline => 'ఆఫ్‌లైన్‌లో చదవడానికి సేవ్ చేయి';
+
+  @override
+  String get feedActionRemoveSaved => 'సేవ్ నుండి తొలగించు';
+
+  @override
+  String get feedSaveSemantic => 'కథనం సేవ్';
+
+  @override
+  String get feedRemoveSemantic => 'సేవ్ చేసిన కథనం తొలగించు';
+
+  @override
+  String get feedReadMoreLabel => 'ఇంకా చదవండి';
+
+  @override
+  String get feedReadMoreHint => 'పూర్తి కథనం చదవడానికి ఇంకా చదవండి నొక్కండి.';
+
+  @override
+  String get feedLoadingSummary => 'కథన సారాంశం లోడ్ అవుతోంది';
+
+  @override
+  String feedStoryCount(int current, int total) {
+    return 'కథనం $current of $total. తదుపరి కోసం పైకి స్వైప్.';
+  }
+
+  @override
+  String get feedSwipeHint => 'తదుపరి కథనానికి పైకి స్వైప్ చేయండి';
+
+  @override
+  String get feedGestureCoach =>
+      'తదుపరి కథనానికి పైకి స్వైప్. ఫీడ్ నియంత్రణలకు పై బార్ వాడండి.';
+
+  @override
+  String feedImageUnavailableFor(String title) {
+    return '$title కి చిత్రం అందుబాటులో లేదు';
+  }
+
+  @override
+  String feedStoryImageFor(String title) {
+    return '$title కి కథన చిత్రం';
+  }
+
+  @override
+  String get feedNoImageLabel => 'చిత్రం అందుబాటులో లేదు';
+
+  @override
+  String get feedLoadingStory => 'కథనం లోడ్ అవుతోంది';
+
+  @override
+  String get feedLoadingStories => 'కథనాలు లోడ్ అవుతున్నాయి';
+
+  @override
+  String get feedJustNow => 'ఇప్పుడే';
+
+  @override
+  String get feedSourceVerified => 'ధృవీకరించబడిన కథనం';
+
+  @override
+  String get feedDismissTooltip => 'తొలగించు';
+
+  @override
+  String get feedRegenerateSummary => 'సారాంశం తిరిగి రూపొందించు';
+
+  @override
+  String get feedBreakingLabel => 'బ్రేకింగ్';
+
+  @override
+  String get feedChangeLanguageSemantic => 'భాష మార్చు';
+
+  @override
+  String get feedRefreshStoriesSemantic => 'కథనాలు రిఫ్రెష్';
+
+  @override
+  String feedAlertsUnreadSemantic(int count) {
+    return 'అలర్ట్‌లు, $count చదవలేదు';
+  }
+
+  @override
+  String get feedAlertsSemantic => 'అలర్ట్‌లు';
+
+  @override
+  String get a11yDismiss => 'తొలగించు';
+
+  @override
+  String get a11yLoading => 'లోడ్ అవుతోంది';
+
+  @override
+  String get a11yBookmarkSave => 'బుక్‌మార్క్';
+
+  @override
+  String get a11yBookmarkRemove => 'బుక్‌మార్క్ తొలగించు';
+
+  @override
+  String get a11yLike => 'లైక్';
+
+  @override
+  String get a11yUnlike => 'లైక్ తీసివేయి';
+
+  @override
+  String a11yCategoryLabel(String label) {
+    return 'వర్గం: $label';
+  }
+
+  @override
+  String get a11yVideoUnavailable => 'వీడియో అందుబాటులో లేదు';
+
+  @override
+  String get a11yBreakingNewsOpen => 'బ్రేకింగ్ కథనం తెరువు';
+
+  @override
+  String get a11yBreakingNewsDismiss => 'బ్రేకింగ్ కథనం తొలగించు';
+
+  @override
+  String get a11yClearSearch => 'వెతుకు క్లియర్';
+
+  @override
+  String get a11ySearch => 'వెతుకు';
+
+  @override
+  String get a11yPasswordShow => 'చూపించు';
+
+  @override
+  String get a11yPasswordHide => 'దాచు';
+
+  @override
+  String get a11yButtonLoading => 'లోడ్ అవుతోంది';
+
+  @override
+  String get a11yVerifiedSource => 'ధృవీకరించబడింది';
+
+  @override
+  String a11ySourceMeta(String source) {
+    return 'సోర్స్ $source';
+  }
+
+  @override
+  String a11yLocationMeta(String location) {
+    return 'ప్రాంతం $location';
+  }
+
+  @override
+  String a11yPublishedMeta(String time) {
+    return 'ప్రచురించబడింది $time';
+  }
+
+  @override
+  String get a11yCommentShare => 'షేర్';
+
+  @override
+  String get a11yCommentListen => 'వినండి';
+
+  @override
+  String get a11yCommentMore => 'మరిన్ని';
+
+  @override
+  String get a11yStoryComment => 'వ్యాఖ్య';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_user/core/error/failures.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_user/core/features/content/presentation/providers/conten
 import 'package:flutter_user/core/storage/storage_providers.dart';
 import 'package:flutter_user/core/theme/app_theme.dart';
 import 'package:flutter_user/features/article/pages/story_detail_page.dart';
+import 'package:flutter_user/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_content_repository.dart';
@@ -50,6 +52,13 @@ Future<SharedPreferences> _pumpArticle(
         themeMode:
             brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
         locale: locale,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(textScale),

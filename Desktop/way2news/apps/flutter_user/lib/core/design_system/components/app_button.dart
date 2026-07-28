@@ -5,6 +5,7 @@ import '../../theme/app_text_styles.dart';
 import '../app_motion.dart';
 import '../control_state.dart';
 import '../design_tokens.dart';
+import '../../../l10n/app_localizations.dart';
 
 enum AppButtonVariant { primary, secondary, text, destructive }
 
@@ -101,7 +102,9 @@ class _AppButtonState extends State<AppButton> {
       liveRegion: widget.isLoading,
       button: true,
       label: widget.semanticLabel ?? widget.label,
-      value: widget.isLoading ? 'Loading' : null,
+      value: widget.isLoading
+          ? (AppLocalizations.of(context)?.a11yButtonLoading ?? 'Loading')
+          : null,
       enabled: enabled,
       child: Material(
         type: MaterialType.transparency,

@@ -67,7 +67,7 @@ class SettingsPage extends ConsumerWidget {
         scrolledUnderElevation: 1,
         centerTitle: false,
         title: Text(
-          'Settings',
+          AppLocalizations.of(context)!.settings,
           style: AppTextStyles.sectionHeadline.copyWith(
             color: AppColors.onSurfaceOf(context),
             fontWeight: FontWeight.w700,
@@ -120,10 +120,8 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
-  String _infoBannerMessage(BuildContext context) {
-    return 'If you think you are missing notifications, '
-        'follow these steps to receive all updates instantly.';
-  }
+  String _infoBannerMessage(BuildContext context) =>
+      AppLocalizations.of(context)!.settingsNotificationInfo;
 
   Future<String> _getAppVersion() async {
     // Dynamic version — replace with package_info_plus if available:
@@ -135,62 +133,63 @@ class SettingsPage extends ConsumerWidget {
   void _showClearCacheDialog(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor:
-            isDark ? AppColors.surfaceDarkRaised : AppColors.surfaceRaised,
-        title: Text(
-          'Clear Cache',
-          style: AppTextStyles.titleLarge.copyWith(
-            color: isDark ? AppColors.onSurfaceDark : AppColors.onSurface,
+      builder: (ctx) {
+        final dl = AppLocalizations.of(ctx)!;
+        return AlertDialog(
+          backgroundColor:
+              isDark ? AppColors.surfaceDarkRaised : AppColors.surfaceRaised,
+          title: Text(
+            dl.settingsClearCacheDialogTitle,
+            style: AppTextStyles.titleLarge.copyWith(
+              color: isDark ? AppColors.onSurfaceDark : AppColors.onSurface,
+            ),
           ),
-        ),
-        content: Text(
-          'This will remove cached articles and images. '
-          'Your bookmarks and preferences will be kept.',
-          style: AppTextStyles.bodyMedium.copyWith(
-            color: isDark
-                ? AppColors.onSurfaceDarkSecondary
-                : AppColors.onSurfaceSecondary,
+          content: Text(
+            dl.settingsClearCacheDialogMessage,
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: isDark
+                  ? AppColors.onSurfaceDarkSecondary
+                  : AppColors.onSurfaceSecondary,
+            ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: TextStyle(
-                color: isDark
-                    ? AppColors.onSurfaceDarkSecondary
-                    : AppColors.onSurfaceSecondary,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(
+                dl.cancel,
+                style: TextStyle(
+                  color: isDark
+                      ? AppColors.onSurfaceDarkSecondary
+                      : AppColors.onSurfaceSecondary,
+                ),
               ),
             ),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(ctx);
-              // Selective cache clear — only cache-related keys
-              await _clearCacheData(ref);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                        AppLocalizations.of(context)!.settingsClearDataSuccess),
-                    backgroundColor: isDark
-                        ? AppColors.surfaceDarkPressed
-                        : AppColors.onSurface,
-                  ),
-                );
-              }
-            },
-            child: Text(
-              'Clear',
-              style: TextStyle(color: AppColors.error),
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(ctx);
+                await _clearCacheData(ref);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(l10n.settingsClearDataSuccess),
+                      backgroundColor: isDark
+                          ? AppColors.surfaceDarkPressed
+                          : AppColors.onSurface,
+                    ),
+                  );
+                }
+              },
+              child: Text(
+                dl.settingsClearCacheAction,
+                style: TextStyle(color: AppColors.error),
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 
@@ -268,7 +267,7 @@ class _NotificationTogglesRow extends ConsumerWidget {
         const SizedBox(width: AppSpacing.sm),
         _ToggleTile(
           icon: Icons.play_circle_outline_rounded,
-          label: 'Auto-play',
+          label: AppLocalizations.of(context)!.settingsAutoplayTile,
           value: toggles.videoAutoplay,
           onChanged: toggles.setVideoAutoplay,
         ),
@@ -408,14 +407,14 @@ class _ParentalControlCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Parental Control',
+                  AppLocalizations.of(context)!.settingsParentalControlTile,
                   style: AppTextStyles.labelLarge.copyWith(
                     color: onSurface,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xxs),
                 Text(
-                  'Enabling parental controls blocks abusive content from your view.',
+                  AppLocalizations.of(context)!.settingsParentalControlDesc,
                   style: AppTextStyles.caption.copyWith(
                     color: muted,
                   ),
@@ -585,7 +584,7 @@ class _ContactSection extends StatelessWidget {
               ),
               Divider(height: 1, color: AppColors.dividerOf(context)),
               _ProfileTile(
-                title: 'Terms & Conditions',
+                title: AppLocalizations.of(context)!.settingsTermsAndConditions,
                 subtitle: AppLocalizations.of(context)!.settingsTileClearData,
                 leading: const Icon(Icons.description_outlined),
                 onTap: () => _showComingSoon(context),
@@ -715,7 +714,7 @@ class AppearancePage extends ConsumerWidget {
         scrolledUnderElevation: 1,
         centerTitle: false,
         title: Text(
-          'Appearance',
+          AppLocalizations.of(context)!.settingsAppearanceTitle,
           style: AppTextStyles.sectionHeadline.copyWith(
             color: AppColors.onSurfaceOf(context),
             fontWeight: FontWeight.w700,
@@ -728,7 +727,7 @@ class AppearancePage extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Choose how Way2News looks on your device.',
+              AppLocalizations.of(context)!.settingsAppearanceDescription,
               style: AppTextStyles.bodyMedium.copyWith(
                 color: AppColors.onSurfaceSecondaryOf(context),
               ),
@@ -784,7 +783,7 @@ class LanguageSettingsPage extends ConsumerWidget {
         scrolledUnderElevation: 1,
         centerTitle: false,
         title: Text(
-          'Language',
+          AppLocalizations.of(context)!.settingsLanguagePageTitle,
           style: AppTextStyles.sectionHeadline.copyWith(
             color: AppColors.onSurfaceOf(context),
             fontWeight: FontWeight.w700,
@@ -798,7 +797,8 @@ class LanguageSettingsPage extends ConsumerWidget {
           onSelected: (code) async {
             await ref.read(preferencesStorageProvider).setLanguageCode(code);
             if (context.mounted) {
-              AppSnackbar.success(context, 'Language updated');
+              AppSnackbar.success(context,
+                  AppLocalizations.of(context)!.settingsLanguageUpdated);
               context.pop();
             }
           },

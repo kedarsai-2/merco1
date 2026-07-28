@@ -52,7 +52,8 @@ class _CommentThreadState extends ConsumerState<CommentThread> {
 
   Widget _buildContent() {
     final auth = ref.watch(authStateProvider);
-    final currentUserName = auth.user?.name ?? 'Anonymous';
+    final currentUserName =
+        auth.user?.name ?? AppLocalizations.of(context)!.commentAnonymousAuthor;
 
     return Column(
       children: [

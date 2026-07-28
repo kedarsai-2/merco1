@@ -31,8 +31,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (preferences.getBool(_gestureCoachKey)) return;
       AppSnackbar.show(
         context,
-        message:
-            'Swipe up for the next story. Use the top bar for feed controls.',
+        message: AppLocalizations.of(context)!.feedGestureCoach,
         duration: const Duration(seconds: 5),
       );
       await preferences.setBool(_gestureCoachKey, true);
@@ -287,9 +286,10 @@ class _HomeTopBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = AppColors.semanticOf(context);
     final prefs = ref.watch(preferencesStorageProvider);
+    final l10n = AppLocalizations.of(context)!;
     final district = prefs.district?.isNotEmpty == true
         ? prefs.district!
-        : 'Select district';
+        : l10n.selectDistrict;
     final language = AppL10n.getLanguageName(prefs.languageCode);
     final unreadCount = ref.watch(unreadNotificationsCountProvider);
 
@@ -358,12 +358,12 @@ class _HomeTopBar extends ConsumerWidget {
                 ),
                 AppIconButton(
                   icon: AppIcons.language,
-                  semanticLabel: 'Change language',
+                  semanticLabel: l10n.feedChangeLanguageSemantic,
                   onPressed: () => context.push('/language-settings'),
                 ),
                 AppIconButton(
                   icon: AppIcons.refresh,
-                  semanticLabel: 'Refresh stories',
+                  semanticLabel: l10n.feedRefreshStoriesSemantic,
                   onPressed: onRefresh,
                 ),
                 Stack(
@@ -374,8 +374,8 @@ class _HomeTopBar extends ConsumerWidget {
                           ? AppIcons.notificationsActive
                           : AppIcons.notifications,
                       semanticLabel: unreadCount > 0
-                          ? 'Alerts, $unreadCount unread'
-                          : 'Alerts',
+                          ? l10n.feedAlertsUnreadSemantic(unreadCount)
+                          : l10n.feedAlertsSemantic,
                       selected: unreadCount > 0,
                       onPressed: () => context.go('/notifications'),
                     ),

@@ -57,8 +57,22 @@
   "phone": "ফোন নম্বর",
   "otpVerification": "OTP যাচাইকরণ",
   "otpSentTo": "আমরা {phone} এ কোড পাঠিয়েছি",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "resendOtp": "OTP পুনরায় পাঠান",
   "resendOtpIn": "{seconds} সেকেন্ডে পুনরায় পাঠান",
+  "@resendOtpIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "verify": "যাচাই করুন",
   "share": "শেয়ার করুন",
   "bookmark": "বুকমার্ক",
@@ -71,9 +85,37 @@
   "postComment": "পোস্ট করুন",
   "readMore": "আরো পড়ুন",
   "readTime": "{min} মিনিট পাঠ",
+  "@readTime": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "views": "{count} বার দেখা হয়েছে",
+  "@views": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "publishedAt": "{time} প্রকাশিত",
+  "@publishedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "byAuthor": "{author} দ্বারা",
+  "@byAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
   "savedArticles": "সংরক্ষিত সংবাদ",
   "readingHistory": "পড়ার ইতিহাস",
   "clearHistory": "ইতিহাস মুছুন",
@@ -93,6 +135,13 @@
   "factChecked": "তথ্য যাচাইকৃত",
   "relatedStories": "সম্পর্কিত খবর",
   "moreFrom": "{publisher} থেকে আরও",
+  "@moreFrom": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      }
+    }
+  },
   "selectRegion": "আপনার অঞ্চল নির্বাচন করুন",
   "selectRegionHint": "স্থানীয় খবরের জন্য আপনার শহর নির্বাচন করুন",
   "selectInterests": "আপনার আগ্রহ নির্বাচন করুন",
@@ -107,11 +156,56 @@
   "readLater": "পরে পড়ুন",
   "liveNow": "লাইভ",
   "readersNow": "{count} জন এখন পড়ছেন",
+  "@readersNow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "secondsAgo": "{count} সেকেন্ড আগে",
+  "@secondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "minutesAgo": "{count} মিনিট আগে",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursAgo": "{count} ঘণ্টা আগে",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "daysAgo": "{count} দিন আগে",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pageOfPages": "{total} পৃষ্ঠার মধ্যে {current} পৃষ্ঠা",
+  "@pageOfPages": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reload": "রিলোড করুন",
   "enterName": "আপনার নাম লিখুন",
   "telugu": "বাংলা",
@@ -126,6 +220,13 @@
   "myStamp": "আমার স্ট্যাম্প",
   "contactUs": "যোগাযোগ করুন",
   "appVersion": "অ্যাপ সংস্করণ {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "notificationsOn": "বিজ্ঞপ্তি",
   "notificationsOff": "বিজ্ঞপ্তি",
   "videoAutoplay": "ভিডিও অটোপ্লে",
@@ -143,10 +244,24 @@
   "off": "বন্ধ",
   "districtChilakaluripet": "চিলকালুরিপেট",
   "unreadComments": "{count} অপঠিত মন্তব্য",
+  "@unreadComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "selectCategory": "বিভাগ নির্বাচন করুন",
   "selectDistrict": "জেলা নির্বাচন করুন",
   "allNews": "সমস্ত সংবাদ",
   "readLaterTabBadge": "{count} পরে পড়ুন",
+  "@readLaterTabBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsTitle": "সেটিংস",
   "settingsSectionProfile": "প্রোফাইল",
   "settingsSectionNewsPreferences": "সংবাদ পছন্দ",
@@ -231,5 +346,475 @@
   "privacyDataWeCollect": "আমরা যে তথ্য সংগ্রহ করি",
   "privacyYourControls": "আপনার নিয়ন্ত্রণ",
   "privacyServiceOperation": "সেবা পরিচালনা",
-  "aboutTitle": "সম্পর্কে"
+  "aboutTitle": "সম্পর্কে",
+  "loginEmailRequired": "ইমেইল প্রয়োজন",
+  "loginPhoneNotSupported": "ফোনে সাইন-ইন উপলব্ধ নয়। আপনার অ্যাকাউন্ট ইমেইল ব্যবহার করুন।",
+  "loginInvalidEmail": "একটি বৈধ ইমেইল ঠিকানা লিখুন",
+  "loginSendFailed": "সাইন-ইন কোড পাঠানো যায়নি। ইমেইল যাচাই করুন এবং আবার চেষ্টা করুন।",
+  "loginBodyText": "এককালীন সাইন-ইন কোড পাঠাতে আমরা আপনার অ্যাকাউন্ট ইমেইল চাই। এটি আপনার অ্যাকাউন্ট সুরক্ষিত রাখে এবং পড়ার ইতিহাস ব্যক্তিগত রাখে।",
+  "loginEmailHelperText": "আপনার Way2News অ্যাকাউন্টের সাথে যুক্ত ইমেইল ব্যবহার করুন।",
+  "loginContractNotice": "এই বিল্ড ইমেইল OTP সমর্থন করে। ফোন-নম্বর OTP এখনো সক্রিয় নয়।",
+  "loginContractNoticeSemantic": "ইমেইল OTP সমর্থিত। ফোন-নম্বর OTP এই বিল্ডে সক্রিয় নয়।",
+  "loginPrivacyLink": "গোপনীয়তা নিয়ন্ত্রণ",
+  "loginAboutLink": "অ্যাপ তথ্য",
+  "loginConsentPrefix": "চালিয়ে যাওয়ার মাধ্যমে আপনি এককালীন সাইন-ইন কোড পেতে সম্মত হচ্ছেন। দেখুন ",
+  "loginConsentSuffix": "।",
+  "otpHeading": "৬-সংখ্যার কোড লিখুন",
+  "otpSentToEmail": "{email}-এ পাঠানো হয়েছে",
+  "@otpSentToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "otpFieldLabel": "একবারের কোড",
+  "otpFieldHint": "৬ সংখ্যা",
+  "otpExpiredPrimary": "নতুন কোড চাইউন",
+  "otpVerifyPrimary": "যাচাই করুন",
+  "otpSendingLabel": "পাঠানো হচ্ছে…",
+  "otpResendInLabel": "{seconds}সে.-এ পুনরায় পাঠান",
+  "@otpResendInLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendLabel": "কোড পুনরায় পাঠান",
+  "otpCodeHint": "কোড ইনবক্সে না থাকলে স্প্যাম চেক করুন অথবা কাউন্টডাউন শেষে নতুন কোড চাইউন।",
+  "otpCodeExpiredStatus": "কোডের মেয়াদ শেষ",
+  "otpExpiresInStatus": "{time}-এ মেয়াদ শেষ",
+  "@otpExpiresInStatus": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResendAvailableInStatus": "{seconds}সে.-এ পুনরায় পাঠানো যাবে",
+  "@otpResendAvailableInStatus": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendAvailableStatus": "এখনই পুনরায় পাঠানো যাবে",
+  "otpAttemptsStatus": "{count, plural, =0{এখনো কোনো প্রচেষ্টা নেই} one{{count}টি প্রচেষ্টা ব্যবহৃত} other{{count}টি প্রচেষ্টা ব্যবহৃত}}",
+  "@otpAttemptsStatus": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "otpCodeExpiredError": "কোডটির মেয়াদ শেষ। চালিয়ে যেতে নতুন কোড চাইউন।",
+  "otpCodeLengthError": "৬-সংখ্যার কোড লিখুন",
+  "otpCodeInvalidError": "কোডটি কাজ করেনি। সর্বশেষ কোড যাচাই করুন এবং আবার চেষ্টা করুন।",
+  "otpResendFailed": "কোড পুনরায় পাঠানো যায়নি। এই ইমেইল রাখুন এবং আবার জেষ্টা করুন।",
+  "routerResignIn": "নতুন কোড পেতে আবার সাইন ইন করুন।",
+  "navHome": "হোম",
+  "navSearch": "অনুসন্ধান",
+  "navAlerts": "সতর্কতা",
+  "navSaved": "সংরক্ষিত",
+  "navProfile": "প্রোফাইল",
+  "navHomeTab": "হোম ট্যাব",
+  "navSearchTab": "অনুসন্ধান ট্যাব",
+  "navAlertsTab": "সতর্কতা ট্যাব",
+  "navSavedTab": "সংরক্ষিত খবর ট্যাব",
+  "navProfileTab": "প্রোফাইল ট্যাব",
+  "navAlertsUnread": "সতর্কতা ট্যাব, {count}টি অপঠিত",
+  "@navAlertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBannerMessage": "অফলাইন — উপলব্ধ খবর দেখানো হচ্ছে",
+  "offlineBannerSemantic": "অফলাইন। উপলব্ধ খবর দেখানো হচ্ছে।",
+  "feedNoStoriesTitle": "এখনো কোনো খবর নেই",
+  "feedNoStoriesMessage": "এই ফিডে এখন কোনো খবর নেই। রিফ্রেশ করুন বা অন্য বিষয় চেষ্টা করুন।",
+  "feedRefreshAction": "রিফ্রেশ",
+  "feedRetryAction": "পুনরায় চেষ্টা করুন",
+  "feedOfflineTitle": "আপনি অফলাইনে আছেন",
+  "feedOfflineMessage": "সর্বশেষ খবর লোড করতে ইন্টারনেটে সংযুক্ত হন। ক্যাশ করা খবর এখানে দেখা যাবে।",
+  "feedTimeoutTitle": "ফিড সময়সীমা শেষ",
+  "feedTimeoutMessage": "API সময়মতো সাড়া দেয়নি। ডেমো খবর লাইভ সংবাদ হিসেবে দেখানো হচ্ছে না।",
+  "feedServerErrorTitle": "সংবাদ সেবা অনুপলব্ধ",
+  "feedServerErrorMessage": "সার্ভার একটি ত্রুটি দিয়েছে। একটু পরে আবার চেষ্টা করুন।",
+  "feedErrorTitle": "খবর লোড করা যায়নি",
+  "feedOfflineCacheNote": "অফলাইন ক্যাশ বা নমুনা বিষয়বস্তু স্পষ্টভাবে চিহ্নিত।",
+  "feedApiTimeoutNote": "API সময়সীমা শেষ — নমুনা খবর দেখানো হচ্ছে",
+  "feedServerUnavailableNote": "সার্ভার অনুপলব্ধ — শুধুমাত্র চিহ্নিত নমুনা খবর।",
+  "feedApiUnavailableNote": "API অনুপলব্ধ — শুধুমাত্র চিহ্নিত নমুনা খবর।",
+  "emptyBookmarksTitle": "কোনো সংরক্ষিত খবর নেই",
+  "emptyBookmarksMessage": "পরে এখানে খুঁজে পেতে খবরে বুকমার্ক করুন।",
+  "emptySearchTitle": "কোনো ফলাফল পাওয়া যায়নি",
+  "emptySearchQueryMessage": "“{query}”-এর সাথে কিছু মেলেনি। ভিন্ন কীওয়ার্ড চেষ্টা করুন।",
+  "@emptySearchQueryMessage": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "emptySearchDefaultMessage": "বিষয়, স্থান বা সাংবাদিক অনুসন্ধান করুন।",
+  "emptyNotificationsTitle": "সব পড়া হয়েছে",
+  "emptyNotificationsMessage": "আপনার কোনো নতুন বিজ্ঞপ্তি নেই।",
+  "emptyFeedTitle": "এখনো কোনো খবর নেই",
+  "emptyFeedMessage": "রিফ্রেশ করতে নিচে টানুন বা একটু পরে দেখুন।",
+  "emptyCommentsTitle": "আলোচনা শুরু করুন",
+  "emptyCommentsMessage": "আপনার মতামত প্রথমে শেয়ার করুন।",
+  "exploreNewsAction": "খবর অন্বেষণ করুন",
+  "addCommentAction": "মন্তব্য যোগ করুন",
+  "bookmarksPageTitle": "সংরক্ষিত খবর",
+  "bookmarksLoadingMessage": "সংরক্ষিত খবর লোড হচ্ছে",
+  "bookmarksEmptyTitle": "কোনো সংরক্ষিত খবর নেই",
+  "bookmarksEmptyMessage": "পড়ার তালিকা তৈরি করতে খবর সংরক্ষণ করুন। অফলাইন পঠন কেবল ক্যাশড খবরের জন্য।",
+  "bookmarksBrowseNews": "সংবাদ ব্রাউজ করুন",
+  "bookmarksMissingTitle": "সংরক্ষিত খবর অনুপলব্ধ",
+  "bookmarksMissingMessage": "কিছু সংরক্ষিত খবরের মেয়াদ শেষ হতে পারে বা সরানো হয়েছে।",
+  "bookmarksRefreshAction": "রিফ্রেশ",
+  "bookmarksErrorTitle": "সংরক্ষিত খবর অনুপলব্ধ",
+  "bookmarksErrorMessage": "সংরক্ষিত খবর লোড করা যায়নি। আবার চেষ্টা করুন।",
+  "bookmarksRemovedMessage": "সংরক্ষিত থ৅কে সরানো হয়েছে",
+  "bookmarksUndoAction": "পূর্বাবস্থায় ফিরুন",
+  "bookmarksSyncingMessage": "সংরক্ষিত খবর সিঙ্ক হচ্ছে",
+  "bookmarksRetryMessage": "সংরক্ষিত খবরের বিবরণ রিফ্রেশ করতে আবার চেষ্টা করুন।",
+  "bookmarksSavedStorySemantic": "সংরক্ষিত খবর",
+  "bookmarksRemoveSemantic": "সংরক্ষিত থেকে সরান",
+  "notificationsPageTitle": "সতর্কতা",
+  "notificationsMarkAllRead": "সব পঠিত চিহ্নিত করুন",
+  "notificationsSignInTitle": "সতর্কতার জন্য সাইন ইন করুন",
+  "notificationsSignInMessage": "সাইন ইন করার পরে ব্রেকিং সংবাদ ও ডাইজেস্ট পাওয়া যাবে।",
+  "notificationsSignInAction": "সাইন ইন",
+  "notificationsLoadingMessage": "সতর্কতা লোড হচ্ছে",
+  "notificationsErrorTitle": "সতর্কতা অনুপলব্ধ",
+  "notificationsEmptyTitle": "এখনো কোনো সতর্কতা নেই",
+  "notificationsEmptyMessage": "ব্রেকিং সংবাদ ও খবর আপডেট পাঠানোর পরে এখানে দেখা যাবে।",
+  "notificationsBrowseAction": "সংবাদ ব্রাউজ করুন",
+  "notificationsUnreadSemantic": "অপঠিত সতর্কতা",
+  "notificationsReadSemantic": "পঠিত সতর্কতা",
+  "notificationsOpensSemantic": "খবর খুলবে",
+  "notificationsMarkReadSemantic": "সতর্কতা পঠিত চিহ্নিত করুন",
+  "notificationsTodayLabel": "আজ",
+  "notificationsYesterdayLabel": "গতকাল",
+  "notificationsUnreadFilter": "অপঠিত",
+  "notificationsRetrySyncAction": "পঠন সিঙ্ক পুনরায় চেষ্টা করুন",
+  "notificationsReadSyncUnavailable": "পঠন সিঙ্ক অনুপলব্ধ",
+  "notificationsSyncingRead": "পঠিত অবস্থা সিঙ্ক হচ্ছে",
+  "profilePageTitle": "প্রোফাইল",
+  "profileSettingsSemantic": "সেটিংস",
+  "profileNewsPreferences": "সংবাদ পছন্দ",
+  "profileLanguageTile": "ভাষা",
+  "profileDistrictTile": "জেলা",
+  "profileInterestsTile": "আগ্রহ",
+  "profileNotificationsTile": "বিজ্ঞপ্তি",
+  "profileAlertsTile": "সতর্কতার পছন্দ",
+  "profileAlertsEnabled": "এই অ্যাপে সতর্কতা সক্রিয়",
+  "profileAlertsDisabled": "এই অ্যাপে সতর্কতা নিষ্ক্রিয়",
+  "profileAppearanceTile": "উপস্থাপনা",
+  "profileThemeTile": "থিম",
+  "profilePrivacySection": "গোপনীয়তা ও সাহায্য",
+  "profilePrivacyTile": "গোপনীয়তা নিয়ন্ত্রণ",
+  "profilePrivacySubtitle": "বর্তমান অ্যাপ নিয়ন্ত্রণ ও সাপোর্ট যোগাযোগ",
+  "profileHelpTile": "সাহায্য",
+  "profileHelpSubtitle": "সাপোর্টে যোগাযোগ করুন বা অ্যাপ তথ্য দেখুন",
+  "profileAccountSection": "অ্যাকাউন্ট",
+  "profileSignInTile": "সাইন ইন",
+  "profileSignInSubtitle": "সংরক্ষিত অ্যাকাউন্ট ফিচারের জন্য ইমেইল OTP ব্যবহার করুন",
+  "profileSignOutTile": "সাইন আউট",
+  "profileSignOutSubtitle": "এই ডিভাইস থেকে সক্রিয় অ্যাক্সেস সরায়",
+  "profileSignOutDialogTitle": "সাইন আউট করবেন?",
+  "profileSignOutDialogContent": "এটি এই ডিভাইস থেকে সক্রিয় অ্যাকাউন্ট অ্যাক্সেস সরায়। স্থানীয় পছন্দগুলি থাকবে।",
+  "profileSignOutConfirm": "সাইন আউট",
+  "profileGuestReader": "অতিথি পাঠক",
+  "profileSignInPrompt": "অ্যাকাউন্ট ফিচার সিঙ্ক করতে সাইন ইন করুন।",
+  "profileNotSelected": "নির্বাচিত নয়",
+  "profileNoTopics": "কোনো বিষয় নির্বাচিত নয়",
+  "profileThemeSystem": "সিস্টেম ডিফল্ট",
+  "profileThemeLight": "হালকা",
+  "profileThemeDark": "গাড়",
+  "historyPageTitle": "পড়ার ইতিহাস",
+  "historySignInTitle": "ইতিহাস দেখতে সাইন ইন করুন",
+  "historySignInMessage": "সাইন ইন করলে আপনার পড়ার ইতিহাস সিঙ্ক হয়।",
+  "historySignInAction": "সাইন ইন",
+  "historyLoadError": "পড়ার ইতিহাস লোড করা যায়নি। আবার চেষ্টা করুন।",
+  "historyEmptyTitle": "এখনো কোনো পড়ার ইতিহাস নেই",
+  "historyEmptyMessage": "আপনি যে খবরগুলি খুলবেন সেগুলি এখানে দেখা যাবে।",
+  "historyExploreAction": "খবর অন্বেষণ করুন",
+  "historyDefaultLabel": "খবর",
+  "articleLoadingMessage": "খবর লোড হচ্ছে",
+  "articleSavedSemantic": "সংরক্ষিত",
+  "articleSaveSemantic": "সংরক্ষণ করুন",
+  "articleMoreActionsSemantic": "আরো অ্যাকশন",
+  "articleShareSemantic": "শেয়ার করুন",
+  "articleSourceSemantic": "উৎস লিঙ্ক খুলুন",
+  "articleReportSemantic": "খবর রিপোর্ট করুন",
+  "articleReportDialogTitle": "খবর রিপোর্ট করুন",
+  "articleReportDialogContent": "সম্পাদকীয় দল কেন এই খবর পর্যালোচনা করবে তা বেছে নিন।",
+  "articleReportOptionIncorrect": "ভুল বা পুরানো",
+  "articleReportOptionHarmful": "ক্ষতিকর বা বিভ্রান্তিকর",
+  "articleReportConfirm": "রিপোর্ট নোট করা হয়েছে: {reason}",
+  "@articleReportConfirm": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceTitle": "বাহ্যিক উৎস খুলবেন?",
+  "articleOpenSourceContent": "এটি Way2News-এর বাইরে {host} খুলবে। বাহ্যিক লিঙ্ক এই অ্যাপ দ্বারা পরিচালিত নয়।",
+  "@articleOpenSourceContent": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceAction": "উৎস খুলুন",
+  "articleSourceLinkError": "উৎস লিঙ্ক খুলতে পারেনি।",
+  "articleNoConnectionTitle": "কোনো সংযোগ নেই",
+  "articleServerErrorTitle": "সার্ভার ত্রুটি",
+  "articleTimeoutTitle": "খবর সময়সীমা শেষ",
+  "articleUnavailableTitle": "খবর অনুপলব্ধ",
+  "articleUnavailableMessage": "এই খবর আর পাওয়া যাচ্ছে না।",
+  "articleBodySemantic": "নিবন্ধ মূলভাগ",
+  "articleImageSemantic": "নিবন্ধ ছবি",
+  "articleBreakingLabel": "ব্রেকিং",
+  "articleMissingBody": "এই নিবন্ধের পাঠ্য অনুপলব্ধ।",
+  "articleCloseTooltip": "খবর বন্ধ করুন",
+  "articleTextSizeTooltip": "পাঠ্যের আকার",
+  "searchPageTitle": "অনুসন্ধান",
+  "searchInputSemantic": "সংবাদ অনুসন্ধান",
+  "searchInputHint": "বিষয়, জেলা বা শিরোনাম অনুসন্ধান করুন",
+  "searchInputSemanticLabel": "সংবাদ অনুসন্ধান ইনপুট",
+  "searchTypeHint": "ইংরেজি, বাংলা বা উভয়ে লিখুন।",
+  "searchSearchingNow": "টাইপ করার সাথে সাথে অনুসন্ধান হচ্ছে…",
+  "searchCategoriesTitle": "বিভাগসমূহ",
+  "searchCategoriesUnavailable": "বিভাগগুলি এখন অনুপলব্ধ।",
+  "searchResultsForQuery": "“{query}” অনুসন্ধান করা হচ্ছে…",
+  "@searchResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSuggestionsTitle": "পরামর্শ",
+  "searchSuggestionsHint": "“{query}” খুঁজতে সার্চ চাপুন।",
+  "@searchSuggestionsHint": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "সাম্প্রতিক অনুসন্ধান",
+  "searchNoRecentMessage": "অনুসন্ধান ব্যবহারের পরে আপনার অনুসন্ধানগুলি এখানে দেখা যাবে।",
+  "searchClearAll": "সব মুছুন",
+  "searchRecentItemSemantic": "সাম্প্রতিক অনুসন্ধান {query}",
+  "@searchRecentItemSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRemoveRecentSemantic": "সাম্প্রতিক অনুসন্ধান সরান",
+  "searchDistrictTitle": "জেলা",
+  "searchDistrictHint": "এখানে অনুসন্ধান করতে অনবোর্ডিং বা প্রোফাইলে একটি জেলা বেছে নিন।",
+  "searchResultsUnavailableTitle": "অনুসন্ধান অনুপলব্ধ",
+  "searchResultsUnavailableMessage": "অনুসন্ধানের ফলাফল লোড করা যায়নি। আবার চেষ্টা করুন।",
+  "searchNoResultsTitle": "“{query}”-এর কোনো ফলাফল নেই",
+  "@searchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsMessage": "ছোট বাক্যাংশ চেষ্টা করুন, বানান পরীক্ষা করুন, বা জেলা বা বিভাগ খুঁজুন।",
+  "searchNoResultsSemantic": "{query}-এর জন্য কোনো ফলাফল নেই",
+  "@searchNoResultsSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "commentInputReplyHint": "একটি উত্তর লিখুন…",
+  "commentInputHint": "একটি মন্তব্য যোগ করুন…",
+  "commentAddFailed": "মন্তব্য যোগ করতে ব্যর্থ। আবার চেষ্টা করুন।",
+  "commentAnonymousAuthor": "অজ্ঞাতনামা",
+  "commentAuthorBadge": "লেখক",
+  "commentModeratedBadge": "পর্যালোচনাধীন",
+  "commentModeratedMessage": "এই মন্তব্যটি পর্যালোচনাধীন",
+  "commentReplyAction": "উত্তর দিন",
+  "commentReplyingTo": "{user}-কে উত্তর দেওয়া হচ্ছে",
+  "@commentReplyingTo": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionLabel": "সংস্করণ {version}",
+  "@aboutVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTagline": "আঞ্চলিক সংবাদ, আপনার জন্য তৈরি",
+  "aboutDescription": "Way2News আপনার ভাষায়, আপনার সম্প্রদায়ের জন্য বিশ্বস্ত স্থানীয় ও আঞ্চলিক সাংবাদিকতা পরিবেশন করে।",
+  "aboutSupportedLanguages": "সমর্থিত ভাষা",
+  "aboutCopyright": "© {year} Way2News। সর্বস্বত্ব সংরক্ষিত।",
+  "@aboutCopyright": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsClearCacheDialogTitle": "ক্যাশ মুছুন",
+  "settingsClearCacheDialogMessage": "এটি ক্যাশ করা নিবন্ধ ও ছবি সরাবে। আপনার বুকমার্ক ও পছন্দগুলি প্রভাবিত হবে না।",
+  "settingsClearCacheAction": "মুছুন",
+  "settingsContactEmailValue": "ইমেইল: support@way2news.com",
+  "settingsAutoplayTile": "স্বয়ংক্রিয় প্লে",
+  "settingsParentalControlTile": "অভিভাবকীয় নিয়ন্ত্রণ",
+  "settingsParentalControlDesc": "অভিভাবকীয় নিয়ন্ত্রণ চালু করলে আপত্তিজনক বিষয়বস্তু ব্লক হয়।",
+  "settingsTermsAndConditions": "শর্তাবলী ও নিয়মকানুন",
+  "settingsLearnMore": "Way2News সম্পর্কে আরো জানুন",
+  "settingsAppearanceTitle": "উপস্থাপনা",
+  "settingsAppearanceDescription": "আপনার ডিভাইসে Way2News কীভাবে দেখাবে তা বেছে নিন।",
+  "settingsLanguagePageTitle": "ভাষা",
+  "settingsLanguageUpdated": "ভাষা আপডেট হয়েছে",
+  "settingsNotificationInfo": "বিজ্ঞপ্তি মিস হলে সব আপডেট পেতে এই পদক্ষেপগুলি অনুসরণ করুন।",
+  "settingsNotificationInfoControl": "এই অ্যাপ পছন্দ নিয়ন্ত্রণ করে। সিস্টেম অনুমতি OS দ্বারা পরিচালিত।",
+  "settingsClearDataControlInfo": "ধ্বংসাত্মক: ক্যাশ অবস্থা মুছে, অ্যাকাউন্ট বা পছন্দ নয়",
+  "settingsPrivacySummary": "বর্তমান ইন-অ্যাপ সারাংশ; নীতি অনুরোধের জন্য সাপোর্টে যোগাযোগ করুন",
+  "settingsSignOutDestructiveInfo": "ধ্বংসাত্মক: এই ডিভাইসে সক্রিয় অ্যাক্সেস সরায়",
+  "settingsSignOutDialogContent": "এটি এই ডিভাইস থেকে সক্রিয় অ্যাকাউন্ট অ্যাক্সেস সরায়। স্থানীয় পছন্দগুলি থাকবে।",
+  "settingsClearDataDialogContent": "এটি ক্যাশ অবস্থা ও ইন-মেমরি ছবি মুছে। অ্যাকাউন্ট ডেটা ও পছন্দ প্রভাবিত হয় না।",
+  "settingsContactSupportEmail": "ইমেইল support@way2news.com",
+  "feedShareFailed": "এই খবর শেয়ার করা যায়নি।",
+  "feedStorySaved": "খবর সংরক্ষিত হয়েছে",
+  "feedStoryRemoved": "খবর সংরক্ষিত থেকে সরানো হয়েছে",
+  "feedSaveError": "সংরক্ষিত খবর আপডেট করা যায়নি।",
+  "feedReactionAdded": "প্রতিক্রিয়া যোগ হয়েছে",
+  "feedReactionRemoved": "প্রতিক্রিয়া সরানো হয়েছে",
+  "feedActionClose": "বন্ধ করুন",
+  "feedActionBookmark": "বুকমার্ক",
+  "feedActionRemoveBookmark": "বুকমার্ক সরান",
+  "feedActionSaveOffline": "অফলাইনে পড়তে সংরক্ষণ করুন",
+  "feedActionRemoveSaved": "সংরক্ষিত থেকে সরান",
+  "feedSaveSemantic": "খবর সংরক্ষণ করুন",
+  "feedRemoveSemantic": "সংরক্ষিত খবর সরান",
+  "feedReadMoreLabel": "আরো পড়ুন",
+  "feedReadMoreHint": "সম্পূর্ণ খবরের জন্য 'আরো পড়ুন' ট্যাপ করুন।",
+  "feedLoadingSummary": "খবরের সারাংশ লোড হচ্ছে",
+  "feedStoryCount": "খবর {current} এর মধ্যে {total}। পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন।",
+  "@feedStoryCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "feedSwipeHint": "পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন",
+  "feedGestureCoach": "পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন। ফিড নিয়ন্ত্রণের জন্য শীর্ষ বার ব্যবহার করুন।",
+  "feedImageUnavailableFor": "{title}-এর ছবি নেই",
+  "@feedImageUnavailableFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedStoryImageFor": "{title}-এর খবরের ছবি",
+  "@feedStoryImageFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoImageLabel": "কোনো ছবি নেই",
+  "feedLoadingStory": "খবর লোড হচ্ছে",
+  "feedLoadingStories": "খবর লোড হচ্ছে",
+  "feedJustNow": "এইমাত্র",
+  "feedSourceVerified": "যাচাইকৃত খবর",
+  "feedDismissTooltip": "বাতিল করুন",
+  "feedRegenerateSummary": "সারাংশ পুনরায় তৈরি করুন",
+  "feedBreakingLabel": "ব্রেকিং",
+  "feedChangeLanguageSemantic": "ভাষা পরিবর্তন করুন",
+  "feedRefreshStoriesSemantic": "খবর রিফ্রেশ করুন",
+  "feedAlertsUnreadSemantic": "সতর্কতা, {count}টি অপঠিত",
+  "@feedAlertsUnreadSemantic": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedAlertsSemantic": "সতর্কতা",
+  "a11yDismiss": "বাতিল করুন",
+  "a11yLoading": "লোড হচ্ছে",
+  "a11yBookmarkSave": "বুকমার্ক",
+  "a11yBookmarkRemove": "বুকমার্ক সরান",
+  "a11yLike": "পছন্দ",
+  "a11yUnlike": "অপছন্দ",
+  "a11yCategoryLabel": "বিভাগ: {label}",
+  "@a11yCategoryLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yVideoUnavailable": "ভিডিও অনুপলব্ধ",
+  "a11yBreakingNewsOpen": "ব্রেকিং খবর খুলুন",
+  "a11yBreakingNewsDismiss": "ব্রেকিং খবর বাতিল করুন",
+  "a11yClearSearch": "অনুসন্ধান মুছুন",
+  "a11ySearch": "অনুসন্ধান",
+  "a11yPasswordShow": "দেখান",
+  "a11yPasswordHide": "লুকান",
+  "a11yButtonLoading": "লোড হচ্ছে",
+  "a11yVerifiedSource": "যাচাইকৃত",
+  "a11ySourceMeta": "উৎস {source}",
+  "@a11ySourceMeta": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yLocationMeta": "অবস্থান {location}",
+  "@a11yLocationMeta": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPublishedMeta": "প্রকাশিত {time}",
+  "@a11yPublishedMeta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCommentShare": "শেয়ার",
+  "a11yCommentListen": "শুনুন",
+  "a11yCommentMore": "আরো",
+  "a11yStoryComment": "মন্তব্য"
 }

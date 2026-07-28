@@ -57,8 +57,22 @@
   "phone": "ફોન નંબર",
   "otpVerification": "OTP ચકાસણી",
   "otpSentTo": "અમે {phone} પર કોડ મોકલ્યો છે",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "resendOtp": "OTP ફરી મોકલો",
   "resendOtpIn": "{seconds} સેકન્ડમાં ફરી મોકલો",
+  "@resendOtpIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "verify": "ચકાસો",
   "share": "શેર કરો",
   "bookmark": "બુકમાર્ક",
@@ -71,9 +85,37 @@
   "postComment": "પોસ્ટ કરો",
   "readMore": "વધુ વાંચો",
   "readTime": "{min} મિનિટ વાંચન",
+  "@readTime": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "views": "{count} વખત જોવાયેલ",
+  "@views": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "publishedAt": "{time} પર પ્રકાશિત",
+  "@publishedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "byAuthor": "{author} દ્વારા",
+  "@byAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
   "savedArticles": "સાચવેલા સમાચાર",
   "readingHistory": "વાંચન ઇતિહાસ",
   "clearHistory": "ઇતિહાસ સાફ કરો",
@@ -93,6 +135,13 @@
   "factChecked": "તથ્ય ચકાસાયેલ",
   "relatedStories": "સંબંધિત સમાચાર",
   "moreFrom": "{publisher} તરફથી વધુ",
+  "@moreFrom": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      }
+    }
+  },
   "selectRegion": "તમારો વિસ્તાર પસંદ કરો",
   "selectRegionHint": "સ્થાનિક સમાચાર માટે તમારું શહેર પસંદ કરો",
   "selectInterests": "તમારી રુચિઓ પસંદ કરો",
@@ -107,11 +156,56 @@
   "readLater": "પછી વાંચો",
   "liveNow": "લાઇવ",
   "readersNow": "{count} લોકો અત્યારે વાંચી રહ્યા છે",
+  "@readersNow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "secondsAgo": "{count} સેકન્ડ પહેલાં",
+  "@secondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "minutesAgo": "{count} મિનિટ પહેલાં",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursAgo": "{count} કલાક પહેલાં",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "daysAgo": "{count} દિવસ પહેલાં",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pageOfPages": "{total} પૃષ્ઠોમાંથી {current} પૃષ્ઠ",
+  "@pageOfPages": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reload": "રીલોડ કરો",
   "enterName": "તમારું નામ દાખલ કરો",
   "telugu": "ગુજરાતી",
@@ -126,6 +220,13 @@
   "myStamp": "મારું સ્ટેમ્પ",
   "contactUs": "સંપર્ક કરો",
   "appVersion": "એપ આવૃત્તિ {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "notificationsOn": "સૂચનાઓ",
   "notificationsOff": "સૂચનાઓ",
   "videoAutoplay": "વીડિયો ઓટોપ્લે",
@@ -143,10 +244,24 @@
   "off": "બંધ",
   "districtChilakaluripet": "ચિલકલૂરીપેટ",
   "unreadComments": "{count} અણવાંચેલી ટિપ્પણીઓ",
+  "@unreadComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "selectCategory": "શ્રેણી પસંદ કરો",
   "selectDistrict": "જિલ્લો પસંદ કરો",
   "allNews": "બધા સમાચાર",
   "readLaterTabBadge": "{count} પછી વાંચો",
+  "@readLaterTabBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsTitle": "સેટિંગ્સ",
   "settingsSectionProfile": "પ્રોફાઇલ",
   "settingsSectionNewsPreferences": "સમાચાર પ્રાધાન્યતા",
@@ -231,5 +346,475 @@
   "privacyDataWeCollect": "અમે જે ડેટા એકત્ર કરીએ છીએ",
   "privacyYourControls": "તમારા નિયંત્રણો",
   "privacyServiceOperation": "સેવા કામગીરી",
-  "aboutTitle": "વિશે"
+  "aboutTitle": "વિશે",
+  "loginEmailRequired": "ઈ-મેઈલ જરૂરી છે",
+  "loginPhoneNotSupported": "ફોન સાઈન-ઈન ઉ. નથી. તમારો ઈ-મેઈલ વ.",
+  "loginInvalidEmail": "માન્ય ઈ-મેઈલ ઠ. દ.",
+  "loginSendFailed": "OTP ન. ઈ. ચ. ફ. પ.",
+  "loginBodyText": "OTP ક. ઈ. મ. ત. ખ. ર. ઇ. ખ.",
+  "loginEmailHelperText": "Way2News ઈ. ઈ. વ.",
+  "loginContractNotice": "ઈ. OTP. ફ. OTP ન.",
+  "loginContractNoticeSemantic": "ઈ. OTP ટ. ફ. OTP ન.",
+  "loginPrivacyLink": "ગ. ન.",
+  "loginAboutLink": "એ. મ.",
+  "loginConsentPrefix": "ચ., OTP ક. સ. ",
+  "loginConsentSuffix": ".",
+  "otpHeading": "6-અ. ક. દ.",
+  "otpSentToEmail": "{email} પ. મ.",
+  "@otpSentToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "otpFieldLabel": "એ. ક.",
+  "otpFieldHint": "6 અ.",
+  "otpExpiredPrimary": "ન. ક. મ.",
+  "otpVerifyPrimary": "ચ.",
+  "otpSendingLabel": "મ. ર.…",
+  "otpResendInLabel": "{seconds}સ.માં ફ. મ.",
+  "@otpResendInLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendLabel": "ક. ફ. મ.",
+  "otpCodeHint": "ઈ. ન. સ. ચ. ગ. ન. ક. મ.",
+  "otpCodeExpiredStatus": "ક. સ.",
+  "otpExpiresInStatus": "{time}માં સ.",
+  "@otpExpiresInStatus": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResendAvailableInStatus": "{seconds}સ.માં ફ. શ.",
+  "@otpResendAvailableInStatus": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendAvailableStatus": "હ. ફ. શ.",
+  "otpAttemptsStatus": "{count, plural, =0{ક. ન.} one{{count} પ.} other{{count} પ.}}",
+  "@otpAttemptsStatus": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "otpCodeExpiredError": "ક. સ. ન. ક. મ.",
+  "otpCodeLengthError": "6-અ. ક. દ.",
+  "otpCodeInvalidError": "ક. ન. ક. ચ. ફ. પ.",
+  "otpResendFailed": "ક. ફ. ન. ઈ. ર. ફ. પ.",
+  "routerResignIn": "ઉ.",
+  "navHome": "હ.",
+  "navSearch": "શ.",
+  "navAlerts": "ચ.",
+  "navSaved": "સ.",
+  "navProfile": "પ.",
+  "navHomeTab": "હ. ટ.",
+  "navSearchTab": "શ. ટ.",
+  "navAlertsTab": "ચ. ટ.",
+  "navSavedTab": "સ. ટ.",
+  "navProfileTab": "પ. ટ.",
+  "navAlertsUnread": "ચ. ટ., {count} વ.",
+  "@navAlertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBannerMessage": "ઉ.",
+  "offlineBannerSemantic": "ઉ.",
+  "feedNoStoriesTitle": "ખ. ન.",
+  "feedNoStoriesMessage": "ખ. ઉ. ન. RI. ઉ.",
+  "feedRefreshAction": "ઉ.",
+  "feedRetryAction": "ઉ.",
+  "feedOfflineTitle": "ઑ.",
+  "feedOfflineMessage": "ઈ. ઉ.",
+  "feedTimeoutTitle": "ઉ. ઉ.",
+  "feedTimeoutMessage": "API ઉ. ઉ.",
+  "feedServerErrorTitle": "સ. ઉ.",
+  "feedServerErrorMessage": "સ. ભ. ઉ.",
+  "feedErrorTitle": "ખ. ઉ.",
+  "feedOfflineCacheNote": "ઑ. ઉ.",
+  "feedApiTimeoutNote": "API ઉ. — ન. ઉ.",
+  "feedServerUnavailableNote": "સ. ઉ. — ન. ઉ.",
+  "feedApiUnavailableNote": "API ઉ. — ન. ઉ.",
+  "emptyBookmarksTitle": "ઉ.",
+  "emptyBookmarksMessage": "ઉ.",
+  "emptySearchTitle": "ઉ.",
+  "emptySearchQueryMessage": "“{query}” ઉ.",
+  "@emptySearchQueryMessage": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "emptySearchDefaultMessage": "ઉ.",
+  "emptyNotificationsTitle": "ઉ.",
+  "emptyNotificationsMessage": "ઉ.",
+  "emptyFeedTitle": "ઉ.",
+  "emptyFeedMessage": "ઉ.",
+  "emptyCommentsTitle": "ઉ.",
+  "emptyCommentsMessage": "ઉ.",
+  "exploreNewsAction": "ઉ.",
+  "addCommentAction": "ઉ.",
+  "bookmarksPageTitle": "ઉ.",
+  "bookmarksLoadingMessage": "ઉ.",
+  "bookmarksEmptyTitle": "ઉ.",
+  "bookmarksEmptyMessage": "ઉ.",
+  "bookmarksBrowseNews": "ઉ.",
+  "bookmarksMissingTitle": "ઉ.",
+  "bookmarksMissingMessage": "ઉ.",
+  "bookmarksRefreshAction": "ઉ.",
+  "bookmarksErrorTitle": "ઉ.",
+  "bookmarksErrorMessage": "ઉ.",
+  "bookmarksRemovedMessage": "ઉ.",
+  "bookmarksUndoAction": "ઉ.",
+  "bookmarksSyncingMessage": "ઉ.",
+  "bookmarksRetryMessage": "ઉ.",
+  "bookmarksSavedStorySemantic": "ઉ.",
+  "bookmarksRemoveSemantic": "ઉ.",
+  "notificationsPageTitle": "ઉ.",
+  "notificationsMarkAllRead": "ઉ.",
+  "notificationsSignInTitle": "ઉ.",
+  "notificationsSignInMessage": "ઉ.",
+  "notificationsSignInAction": "ઉ.",
+  "notificationsLoadingMessage": "ઉ.",
+  "notificationsErrorTitle": "ઉ.",
+  "notificationsEmptyTitle": "ઉ.",
+  "notificationsEmptyMessage": "ઉ.",
+  "notificationsBrowseAction": "ઉ.",
+  "notificationsUnreadSemantic": "ઉ.",
+  "notificationsReadSemantic": "ઉ.",
+  "notificationsOpensSemantic": "ઉ.",
+  "notificationsMarkReadSemantic": "ઉ.",
+  "notificationsTodayLabel": "ઉ.",
+  "notificationsYesterdayLabel": "ઉ.",
+  "notificationsUnreadFilter": "ઉ.",
+  "notificationsRetrySyncAction": "ઉ.",
+  "notificationsReadSyncUnavailable": "ઉ.",
+  "notificationsSyncingRead": "ઉ.",
+  "profilePageTitle": "ઉ.",
+  "profileSettingsSemantic": "ઉ.",
+  "profileNewsPreferences": "ઉ.",
+  "profileLanguageTile": "ઉ.",
+  "profileDistrictTile": "ઉ.",
+  "profileInterestsTile": "ઉ.",
+  "profileNotificationsTile": "ઉ.",
+  "profileAlertsTile": "ઉ.",
+  "profileAlertsEnabled": "ઉ.",
+  "profileAlertsDisabled": "ઉ.",
+  "profileAppearanceTile": "ઉ.",
+  "profileThemeTile": "ઉ.",
+  "profilePrivacySection": "ઉ.",
+  "profilePrivacyTile": "ઉ.",
+  "profilePrivacySubtitle": "ઉ.",
+  "profileHelpTile": "ઉ.",
+  "profileHelpSubtitle": "ઉ.",
+  "profileAccountSection": "ઉ.",
+  "profileSignInTile": "ઉ.",
+  "profileSignInSubtitle": "ઉ.",
+  "profileSignOutTile": "ઉ.",
+  "profileSignOutSubtitle": "ઉ.",
+  "profileSignOutDialogTitle": "ઉ.",
+  "profileSignOutDialogContent": "ઉ.",
+  "profileSignOutConfirm": "ઉ.",
+  "profileGuestReader": "ઉ.",
+  "profileSignInPrompt": "ઉ.",
+  "profileNotSelected": "ઉ.",
+  "profileNoTopics": "ઉ.",
+  "profileThemeSystem": "ઉ.",
+  "profileThemeLight": "ઉ.",
+  "profileThemeDark": "ઉ.",
+  "historyPageTitle": "ઉ.",
+  "historySignInTitle": "ઉ.",
+  "historySignInMessage": "ઉ.",
+  "historySignInAction": "ઉ.",
+  "historyLoadError": "ઉ.",
+  "historyEmptyTitle": "ઉ.",
+  "historyEmptyMessage": "ઉ.",
+  "historyExploreAction": "ઉ.",
+  "historyDefaultLabel": "ઉ.",
+  "articleLoadingMessage": "ઉ.",
+  "articleSavedSemantic": "ઉ.",
+  "articleSaveSemantic": "ઉ.",
+  "articleMoreActionsSemantic": "ઉ.",
+  "articleShareSemantic": "ઉ.",
+  "articleSourceSemantic": "ઉ.",
+  "articleReportSemantic": "ઉ.",
+  "articleReportDialogTitle": "ઉ.",
+  "articleReportDialogContent": "ઉ.",
+  "articleReportOptionIncorrect": "ઉ.",
+  "articleReportOptionHarmful": "ઉ.",
+  "articleReportConfirm": "ઉ. {reason}",
+  "@articleReportConfirm": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceTitle": "ઉ.",
+  "articleOpenSourceContent": "ઉ. {host} ઉ.",
+  "@articleOpenSourceContent": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceAction": "ઉ.",
+  "articleSourceLinkError": "ઉ.",
+  "articleNoConnectionTitle": "ઉ.",
+  "articleServerErrorTitle": "ઉ.",
+  "articleTimeoutTitle": "ઉ.",
+  "articleUnavailableTitle": "ઉ.",
+  "articleUnavailableMessage": "ઉ.",
+  "articleBodySemantic": "ઉ.",
+  "articleImageSemantic": "ઉ.",
+  "articleBreakingLabel": "ઉ.",
+  "articleMissingBody": "ઉ.",
+  "articleCloseTooltip": "ઉ.",
+  "articleTextSizeTooltip": "ઉ.",
+  "searchPageTitle": "ઉ.",
+  "searchInputSemantic": "ઉ.",
+  "searchInputHint": "ઉ.",
+  "searchInputSemanticLabel": "ઉ.",
+  "searchTypeHint": "ઉ.",
+  "searchSearchingNow": "ઉ.…",
+  "searchCategoriesTitle": "ઉ.",
+  "searchCategoriesUnavailable": "ઉ.",
+  "searchResultsForQuery": "“{query}” ઉ.…",
+  "@searchResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSuggestionsTitle": "ઉ.",
+  "searchSuggestionsHint": "“{query}” ઉ.",
+  "@searchSuggestionsHint": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "ઉ.",
+  "searchNoRecentMessage": "ઉ.",
+  "searchClearAll": "ઉ.",
+  "searchRecentItemSemantic": "ઉ. {query}",
+  "@searchRecentItemSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRemoveRecentSemantic": "ઉ.",
+  "searchDistrictTitle": "ઉ.",
+  "searchDistrictHint": "ઉ.",
+  "searchResultsUnavailableTitle": "ઉ.",
+  "searchResultsUnavailableMessage": "ઉ.",
+  "searchNoResultsTitle": "“{query}” ઉ.",
+  "@searchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsMessage": "ઉ.",
+  "searchNoResultsSemantic": "ઉ. {query}",
+  "@searchNoResultsSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "commentInputReplyHint": "ઉ.",
+  "commentInputHint": "ઉ.",
+  "commentAddFailed": "ઉ.",
+  "commentAnonymousAuthor": "ઉ.",
+  "commentAuthorBadge": "ઉ.",
+  "commentModeratedBadge": "ઉ.",
+  "commentModeratedMessage": "ઉ.",
+  "commentReplyAction": "ઉ.",
+  "commentReplyingTo": "ઉ. {user}",
+  "@commentReplyingTo": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionLabel": "ઉ. {version}",
+  "@aboutVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTagline": "ઉ.",
+  "aboutDescription": "ઉ.",
+  "aboutSupportedLanguages": "ઉ.",
+  "aboutCopyright": "© {year} ઉ.",
+  "@aboutCopyright": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsClearCacheDialogTitle": "ઉ.",
+  "settingsClearCacheDialogMessage": "ઉ.",
+  "settingsClearCacheAction": "ઉ.",
+  "settingsContactEmailValue": "ઉ.",
+  "settingsAutoplayTile": "ઉ.",
+  "settingsParentalControlTile": "ઉ.",
+  "settingsParentalControlDesc": "ઉ.",
+  "settingsTermsAndConditions": "ઉ.",
+  "settingsLearnMore": "ઉ.",
+  "settingsAppearanceTitle": "ઉ.",
+  "settingsAppearanceDescription": "ઉ.",
+  "settingsLanguagePageTitle": "ઉ.",
+  "settingsLanguageUpdated": "ઉ.",
+  "settingsNotificationInfo": "ઉ.",
+  "settingsNotificationInfoControl": "ઉ.",
+  "settingsClearDataControlInfo": "ઉ.",
+  "settingsPrivacySummary": "ઉ.",
+  "settingsSignOutDestructiveInfo": "ઉ.",
+  "settingsSignOutDialogContent": "ઉ.",
+  "settingsClearDataDialogContent": "ઉ.",
+  "settingsContactSupportEmail": "ઉ.",
+  "feedShareFailed": "ઉ.",
+  "feedStorySaved": "ઉ.",
+  "feedStoryRemoved": "ઉ.",
+  "feedSaveError": "ઉ.",
+  "feedReactionAdded": "ઉ.",
+  "feedReactionRemoved": "ઉ.",
+  "feedActionClose": "ઉ.",
+  "feedActionBookmark": "ઉ.",
+  "feedActionRemoveBookmark": "ઉ.",
+  "feedActionSaveOffline": "ઉ.",
+  "feedActionRemoveSaved": "ઉ.",
+  "feedSaveSemantic": "ઉ.",
+  "feedRemoveSemantic": "ઉ.",
+  "feedReadMoreLabel": "વ. ઉ.",
+  "feedReadMoreHint": "ઉ. ઉ.",
+  "feedLoadingSummary": "સ. લ.",
+  "feedStoryCount": "ઉ. {current} of {total}. ઉ.",
+  "@feedStoryCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "feedSwipeHint": "ઉ.",
+  "feedGestureCoach": "ઉ. ઉ. ઉ.",
+  "feedImageUnavailableFor": "{title} ન. છ.",
+  "@feedImageUnavailableFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedStoryImageFor": "{title} ખ. છ.",
+  "@feedStoryImageFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoImageLabel": "છ. ન.",
+  "feedLoadingStory": "ખ. લ.",
+  "feedLoadingStories": "ખ. લ.",
+  "feedJustNow": "હ.",
+  "feedSourceVerified": "ઉ.",
+  "feedDismissTooltip": "ઉ.",
+  "feedRegenerateSummary": "ઉ.",
+  "feedBreakingLabel": "ત. ખ.",
+  "feedChangeLanguageSemantic": "ઉ.",
+  "feedRefreshStoriesSemantic": "ઉ.",
+  "feedAlertsUnreadSemantic": "ઉ. {count} ઉ.",
+  "@feedAlertsUnreadSemantic": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedAlertsSemantic": "ઉ.",
+  "a11yDismiss": "ઉ.",
+  "a11yLoading": "ઉ.",
+  "a11yBookmarkSave": "ઉ.",
+  "a11yBookmarkRemove": "ઉ.",
+  "a11yLike": "ઉ.",
+  "a11yUnlike": "ઉ.",
+  "a11yCategoryLabel": "ઉ. {label}",
+  "@a11yCategoryLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yVideoUnavailable": "ઉ.",
+  "a11yBreakingNewsOpen": "ઉ.",
+  "a11yBreakingNewsDismiss": "ઉ.",
+  "a11yClearSearch": "ઉ.",
+  "a11ySearch": "ઉ.",
+  "a11yPasswordShow": "ઉ.",
+  "a11yPasswordHide": "ઉ.",
+  "a11yButtonLoading": "ઉ.",
+  "a11yVerifiedSource": "ઉ.",
+  "a11ySourceMeta": "ઉ. {source}",
+  "@a11ySourceMeta": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yLocationMeta": "ઉ. {location}",
+  "@a11yLocationMeta": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPublishedMeta": "ઉ. {time}",
+  "@a11yPublishedMeta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCommentShare": "ઉ.",
+  "a11yCommentListen": "ઉ.",
+  "a11yCommentMore": "ઉ.",
+  "a11yStoryComment": "ઉ."
 }

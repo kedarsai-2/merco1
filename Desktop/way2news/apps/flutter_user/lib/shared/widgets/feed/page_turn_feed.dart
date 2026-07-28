@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../models/article_preview.dart';
 import 'feed_skeleton.dart';
 import 'feed_state_view.dart';
@@ -186,7 +187,7 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
       );
     } catch (_) {
       if (!mounted) return;
-      AppSnackbar.error(context, 'Could not share this story.');
+      AppSnackbar.error(context, AppLocalizations.of(context)!.feedShareFailed);
     }
   }
 
@@ -194,23 +195,24 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
     try {
       await ref.read(bookmarkedIdsProvider.notifier).toggle(article.id);
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      final msg = nextValue ? l10n.feedStorySaved : l10n.feedStoryRemoved;
       AppSnackbar.show(
         context,
-        message: nextValue ? 'Story saved' : 'Story removed from Saved',
+        message: msg,
         type: AppSnackbarType.success,
       );
-      _announce(
-        nextValue ? 'Story saved' : 'Story removed from Saved',
-      );
+      _announce(msg);
     } catch (_) {
       if (!mounted) return;
-      AppSnackbar.error(context, 'Could not update saved story.');
+      AppSnackbar.error(context, AppLocalizations.of(context)!.feedSaveError);
     }
   }
 
   void _toggleReaction(ArticlePreview article, bool nextValue) {
     ref.read(feedProvider.notifier).toggleReaction(article.id, nextValue);
-    _announce(nextValue ? 'Reaction added' : 'Reaction removed');
+    final l10n = AppLocalizations.of(context)!;
+    _announce(nextValue ? l10n.feedReactionAdded : l10n.feedReactionRemoved);
   }
 
   void _announce(String message) {

@@ -9,6 +9,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/features/content/domain/entities/content_entities.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
 import '../../../core/storage/storage_providers.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/widgets.dart';
 
 typedef ArticleSourceLauncher = Future<bool> Function(Uri uri);
@@ -200,33 +201,37 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
   }
 
   Future<void> _showReportDialog(ArticleDetail article) async {
+    final l10n = AppLocalizations.of(context)!;
     final reason = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Report story'),
-        content: const Text(
-          'Choose why this story should be reviewed by the editorial team.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop('Incorrect or outdated'),
-            child: const Text('Incorrect or outdated'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop('Harmful or misleading'),
-            child: const Text('Harmful or misleading'),
-          ),
-        ],
-      ),
+      builder: (ctx) {
+        final dl = AppLocalizations.of(ctx)!;
+        return AlertDialog(
+          title: Text(dl.articleReportDialogTitle),
+          content: Text(dl.articleReportDialogContent),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(dl.cancel),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.of(ctx).pop(dl.articleReportOptionIncorrect),
+              child: Text(dl.articleReportOptionIncorrect),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.of(ctx).pop(dl.articleReportOptionHarmful),
+              child: Text(dl.articleReportOptionHarmful),
+            ),
+          ],
+        );
+      },
     );
     if (!mounted || reason == null) return;
     AppSnackbar.show(
       context,
-      message: 'Report noted: $reason',
+      message: l10n.articleReportConfirm(reason),
       type: AppSnackbarType.info,
     );
   }
@@ -236,28 +241,31 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
     if (uri == null) return;
     final shouldOpen = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Open external source?'),
-        content: Text(
-          'This opens ${uri.host} outside Way2News.\n\n${uri.toString()}',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Open source'),
-          ),
-        ],
-      ),
+      builder: (ctx) {
+        final dl = AppLocalizations.of(ctx)!;
+        return AlertDialog(
+          title: Text(dl.articleOpenSourceTitle),
+          content: Text(
+              '${dl.articleOpenSourceContent(uri.host)}\n\n${uri.toString()}'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(dl.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(dl.articleOpenSourceAction),
+            ),
+          ],
+        );
+      },
     );
     if (!mounted || shouldOpen != true) return;
     final opened = await ref.read(articleSourceLauncherProvider)(uri);
     if (!mounted) return;
     if (!opened) {
-      AppSnackbar.error(context, 'Could not open the source link.');
+      AppSnackbar.error(
+          context, AppLocalizations.of(context)!.articleSourceLinkError);
     }
   }
 
@@ -271,11 +279,12 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
   }
 
   String _errorTitle(FeedIssue? issue) {
+    final l10n = AppLocalizations.of(context)!;
     return switch (issue?.kind) {
-      FeedIssueKind.offline => 'No connection',
-      FeedIssueKind.server => 'Server error',
-      FeedIssueKind.timeout => 'Story timed out',
-      FeedIssueKind.error || null => 'Story unavailable',
+      FeedIssueKind.offline => l10n.articleNoConnectionTitle,
+      FeedIssueKind.server => l10n.articleServerErrorTitle,
+      FeedIssueKind.timeout => l10n.articleTimeoutTitle,
+      FeedIssueKind.error || null => l10n.articleUnavailableTitle,
     };
   }
 
@@ -290,12 +299,9 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
 
   String _errorMessage(String? message) {
     final trimmed = message?.trim();
-    if (trimmed == null || trimmed.isEmpty) {
-      return "This story isn't available anymore.";
-    }
-    if (trimmed.toLowerCase() == 'not found') {
-      return "This story isn't available anymore.";
-    }
+    final fallback = AppLocalizations.of(context)!.articleUnavailableMessage;
+    if (trimmed == null || trimmed.isEmpty) return fallback;
+    if (trimmed.toLowerCase() == 'not found') return fallback;
     return trimmed;
   }
 }

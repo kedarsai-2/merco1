@@ -57,8 +57,22 @@
   "phone": "ഫോൺ നമ്പർ",
   "otpVerification": "OTP പരിശോധന",
   "otpSentTo": "ഞങ്ങൾ {phone} ലേക്ക് കോഡ് അയച്ചു",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "resendOtp": "OTP വീണ്ടും അയക്കുക",
   "resendOtpIn": "{seconds} സെക്കൻഡിനുള്ളിൽ വീണ്ടും അയക്കുക",
+  "@resendOtpIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "verify": "സ്ഥിരീകരിക്കുക",
   "share": "പങ്കുവെക്കുക",
   "bookmark": "ബുക്ക്മാർക്ക്",
@@ -71,9 +85,37 @@
   "postComment": "പോസ്റ്റ് ചെയ്യുക",
   "readMore": "കൂടുതൽ വായിക്കുക",
   "readTime": "{min} മിനിറ്റ് വായന",
+  "@readTime": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "views": "{count} കാഴ്‌ചകൾ",
+  "@views": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "publishedAt": "{time} ന് പ്രസിദ്ധീകരിച്ചു",
+  "@publishedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "byAuthor": "{author} എഴുതിയത്",
+  "@byAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
   "savedArticles": "സേവ് ചെയ്ത വാർത്തകൾ",
   "readingHistory": "വായിച്ച ചരിത്രം",
   "clearHistory": "ചരിത്രം മായ്ക്കുക",
@@ -93,6 +135,13 @@
   "factChecked": "വസ്തുത പരിശോധിച്ചു",
   "relatedStories": "ബന്ധപ്പെട്ട വാർത്തകൾ",
   "moreFrom": "{publisher} ൽ നിന്നുള്ള കൂടുതൽ",
+  "@moreFrom": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      }
+    }
+  },
   "selectRegion": "നിങ്ങളുടെ പ്രദേശം തിരഞ്ഞെടുക്കുക",
   "selectRegionHint": "പ്രാദേശിക വാർത്തകൾക്കായി നഗരം തിരഞ്ഞെടുക്കുക",
   "selectInterests": "നിങ്ങളുടെ താല്പര്യങ്ങൾ തിരഞ്ഞെടുക്കുക",
@@ -107,11 +156,56 @@
   "readLater": "പിന്നീട് വായിക്കുക",
   "liveNow": "ലൈവ്",
   "readersNow": "{count} പേർ ഇപ്പോൾ വായിക്കുന്നു",
+  "@readersNow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "secondsAgo": "{count} സെക്കൻഡ് മുമ്പ്",
+  "@secondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "minutesAgo": "{count} മിനിറ്റ് മുമ്പ്",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursAgo": "{count} മണിക്കൂർ മുമ്പ്",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "daysAgo": "{count} ദിവസം മുമ്പ്",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pageOfPages": "{total} പേജുകളിൽ {current} പേജ്",
+  "@pageOfPages": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reload": "റീലോഡ് ചെയ്യുക",
   "enterName": "നിങ്ങളുടെ പേര് നൽകുക",
   "telugu": "മലയാളം",
@@ -126,6 +220,13 @@
   "myStamp": "എന്റെ സ്റ്റാമ്പ്",
   "contactUs": "ബന്ധപ്പെടുക",
   "appVersion": "ആപ്പ് പതിപ്പ് {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "notificationsOn": "അറിയിപ്പുകൾ",
   "notificationsOff": "അറിയിപ്പുകൾ",
   "videoAutoplay": "വീഡിയോ താനേ പ്ലേ ആകുക",
@@ -143,10 +244,24 @@
   "off": "ഓഫ്",
   "districtChilakaluripet": "ചിലകലൂരിപേട്ട",
   "unreadComments": "{count} വായിക്കാത്ത അഭിപ്രായങ്ങൾ",
+  "@unreadComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "selectCategory": "വിഭാഗം തിരഞ്ഞെടുക്കുക",
   "selectDistrict": "ജില്ല തിരഞ്ഞെടുക്കുക",
   "allNews": "എല്ലാ വാർത്തകളും",
   "readLaterTabBadge": "{count} പിന്നീട് വായിക്കുക",
+  "@readLaterTabBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsTitle": "ക്രമീകരണങ്ങൾ",
   "settingsSectionProfile": "പ്രൊഫൈൽ",
   "settingsSectionNewsPreferences": "വാർത്താ മുൻഗണനകൾ",
@@ -231,5 +346,475 @@
   "privacyDataWeCollect": "ഞങ്ങൾ ശേഖരിക്കുന്ന ഡാറ്റ",
   "privacyYourControls": "നിങ്ങളുടെ നിയന്ത്രണങ്ങൾ",
   "privacyServiceOperation": "സേവന പ്രവർത്തനം",
-  "aboutTitle": "കുറിച്ച്"
+  "aboutTitle": "കുറിച്ച്",
+  "loginEmailRequired": "Email is required",
+  "loginPhoneNotSupported": "Phone sign-in is not available. Use your account email.",
+  "loginInvalidEmail": "Enter a valid email address",
+  "loginSendFailed": "We could not send a sign-in code. Check the email and try again.",
+  "loginBodyText": "We ask for your account email to send a one-time sign-in code. It helps protect your saved stories, alerts, and preferences.",
+  "loginEmailHelperText": "Use the email tied to your Way2News account.",
+  "loginContractNotice": "This build supports email OTP. Phone-number OTP is not enabled yet.",
+  "loginContractNoticeSemantic": "Email OTP is supported. Phone-number OTP is not enabled in this build.",
+  "loginPrivacyLink": "privacy controls",
+  "loginAboutLink": "app information",
+  "loginConsentPrefix": "By continuing, you agree to receive a one-time sign-in code. See ",
+  "loginConsentSuffix": ".",
+  "otpHeading": "Enter the 6-digit code",
+  "otpSentToEmail": "Sent to {email}",
+  "@otpSentToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "otpFieldLabel": "One-time code",
+  "otpFieldHint": "6 digits",
+  "otpExpiredPrimary": "Request a new code",
+  "otpVerifyPrimary": "Verify",
+  "otpSendingLabel": "Sending…",
+  "otpResendInLabel": "Resend in {seconds}s",
+  "@otpResendInLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendLabel": "Resend code",
+  "otpCodeHint": "If the code is not in your inbox, check spam or request a new code after the countdown. We never ask for your password here.",
+  "otpCodeExpiredStatus": "Code expired",
+  "otpExpiresInStatus": "Expires in {time}",
+  "@otpExpiresInStatus": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResendAvailableInStatus": "Resend available in {seconds}s",
+  "@otpResendAvailableInStatus": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendAvailableStatus": "Resend available now",
+  "otpAttemptsStatus": "{count, plural, =0{No attempts yet} one{{count} attempt used} other{{count} attempts used}}",
+  "@otpAttemptsStatus": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "otpCodeExpiredError": "This code expired. Request a new code to continue.",
+  "otpCodeLengthError": "Enter the 6-digit code",
+  "otpCodeInvalidError": "That code did not work. Check the latest code and try again.",
+  "otpResendFailed": "We could not resend the code. Keep this email and try again.",
+  "routerResignIn": "Please sign in again to receive a new code.",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navAlerts": "Alerts",
+  "navSaved": "Saved",
+  "navProfile": "Profile",
+  "navHomeTab": "Home tab",
+  "navSearchTab": "Search tab",
+  "navAlertsTab": "Alerts tab",
+  "navSavedTab": "Saved stories tab",
+  "navProfileTab": "Profile tab",
+  "navAlertsUnread": "Alerts tab, {count} unread",
+  "@navAlertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBannerMessage": "Offline — showing available stories",
+  "offlineBannerSemantic": "Offline. Showing available stories.",
+  "feedNoStoriesTitle": "No stories yet",
+  "feedNoStoriesMessage": "There are no stories for this feed right now. Refresh or try another topic.",
+  "feedRefreshAction": "Refresh",
+  "feedRetryAction": "Retry",
+  "feedOfflineTitle": "You are offline",
+  "feedOfflineMessage": "Connect to the internet to load the latest stories. Cached stories will appear here when available.",
+  "feedTimeoutTitle": "The feed timed out",
+  "feedTimeoutMessage": "The API did not respond in time. We are not showing demo stories as live news.",
+  "feedServerErrorTitle": "News service unavailable",
+  "feedServerErrorMessage": "The server returned an error. Try again in a moment.",
+  "feedErrorTitle": "Could not load stories",
+  "feedOfflineCacheNote": "Offline cache or sample content is clearly marked.",
+  "feedApiTimeoutNote": "API timeout — showing sample stories",
+  "feedServerUnavailableNote": "Server unavailable — showing marked sample stories only.",
+  "feedApiUnavailableNote": "API unavailable — showing marked sample stories only.",
+  "emptyBookmarksTitle": "No saved stories",
+  "emptyBookmarksMessage": "Bookmark stories to find them here later.",
+  "emptySearchTitle": "No results found",
+  "emptySearchQueryMessage": "Nothing matched “{query}”. Try different keywords.",
+  "@emptySearchQueryMessage": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "emptySearchDefaultMessage": "Try searching for topics, places, or reporters.",
+  "emptyNotificationsTitle": "All caught up",
+  "emptyNotificationsMessage": "You have no new notifications.",
+  "emptyFeedTitle": "No stories yet",
+  "emptyFeedMessage": "Pull down to refresh or check back soon.",
+  "emptyCommentsTitle": "Start the conversation",
+  "emptyCommentsMessage": "Be the first to share your thoughts.",
+  "exploreNewsAction": "Explore news",
+  "addCommentAction": "Add comment",
+  "bookmarksPageTitle": "Saved Stories",
+  "bookmarksLoadingMessage": "Loading saved stories",
+  "bookmarksEmptyTitle": "No saved stories",
+  "bookmarksEmptyMessage": "Save stories to build a reading list. Offline reading appears only for stories with a cached copy.",
+  "bookmarksBrowseNews": "Browse news",
+  "bookmarksMissingTitle": "Saved stories unavailable",
+  "bookmarksMissingMessage": "Some saved stories may have expired or been removed. They are no longer available from the current content source.",
+  "bookmarksRefreshAction": "Refresh",
+  "bookmarksErrorTitle": "Saved stories unavailable",
+  "bookmarksErrorMessage": "We could not load saved stories. Please try again.",
+  "bookmarksRemovedMessage": "Removed from Saved",
+  "bookmarksUndoAction": "Undo",
+  "bookmarksSyncingMessage": "Syncing saved stories",
+  "bookmarksRetryMessage": "Try again to refresh saved story details.",
+  "bookmarksSavedStorySemantic": "Saved story",
+  "bookmarksRemoveSemantic": "Remove from Saved",
+  "notificationsPageTitle": "Alerts",
+  "notificationsMarkAllRead": "Mark all read",
+  "notificationsSignInTitle": "Sign in for alerts",
+  "notificationsSignInMessage": "Breaking news and digests are available after you sign in.",
+  "notificationsSignInAction": "Sign in",
+  "notificationsLoadingMessage": "Loading alerts",
+  "notificationsErrorTitle": "Alerts unavailable",
+  "notificationsEmptyTitle": "No alerts yet",
+  "notificationsEmptyMessage": "Breaking news and story updates will appear here after they are sent.",
+  "notificationsBrowseAction": "Browse news",
+  "notificationsUnreadSemantic": "Unread alert",
+  "notificationsReadSemantic": "Read alert",
+  "notificationsOpensSemantic": "Opens story",
+  "notificationsMarkReadSemantic": "Mark alert as read",
+  "notificationsTodayLabel": "Today",
+  "notificationsYesterdayLabel": "Yesterday",
+  "notificationsUnreadFilter": "Unread",
+  "notificationsRetrySyncAction": "Retry read sync",
+  "notificationsReadSyncUnavailable": "Read sync unavailable",
+  "notificationsSyncingRead": "Syncing read state",
+  "profilePageTitle": "Profile",
+  "profileSettingsSemantic": "Settings",
+  "profileNewsPreferences": "News preferences",
+  "profileLanguageTile": "Language",
+  "profileDistrictTile": "District",
+  "profileInterestsTile": "Interests",
+  "profileNotificationsTile": "Notifications",
+  "profileAlertsTile": "Alert preference",
+  "profileAlertsEnabled": "Alerts enabled in this app",
+  "profileAlertsDisabled": "Alerts disabled in this app",
+  "profileAppearanceTile": "Appearance",
+  "profileThemeTile": "Theme",
+  "profilePrivacySection": "Privacy and help",
+  "profilePrivacyTile": "Privacy controls",
+  "profilePrivacySubtitle": "Current app controls and support contact",
+  "profileHelpTile": "Help",
+  "profileHelpSubtitle": "Contact support or review app information",
+  "profileAccountSection": "Account",
+  "profileSignInTile": "Sign in",
+  "profileSignInSubtitle": "Use email OTP for saved account features",
+  "profileSignOutTile": "Sign out",
+  "profileSignOutSubtitle": "Removes active access on this device",
+  "profileSignOutDialogTitle": "Sign out?",
+  "profileSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
+  "profileSignOutConfirm": "Sign out",
+  "profileGuestReader": "Guest reader",
+  "profileSignInPrompt": "Sign in to sync account features.",
+  "profileNotSelected": "Not selected",
+  "profileNoTopics": "No topics selected",
+  "profileThemeSystem": "System default",
+  "profileThemeLight": "Light",
+  "profileThemeDark": "Dark",
+  "historyPageTitle": "Reading history",
+  "historySignInTitle": "Sign in to view history",
+  "historySignInMessage": "Your reading history syncs when you sign in.",
+  "historySignInAction": "Sign in",
+  "historyLoadError": "Could not load reading history. Try again.",
+  "historyEmptyTitle": "No reading history yet",
+  "historyEmptyMessage": "Stories you open will show up here.",
+  "historyExploreAction": "Explore news",
+  "historyDefaultLabel": "Story",
+  "articleLoadingMessage": "Loading story",
+  "articleSavedSemantic": "Saved",
+  "articleSaveSemantic": "Save",
+  "articleMoreActionsSemantic": "More article actions",
+  "articleShareSemantic": "Share",
+  "articleSourceSemantic": "Open source link",
+  "articleReportSemantic": "Report story",
+  "articleReportDialogTitle": "Report story",
+  "articleReportDialogContent": "Choose why this story should be reviewed by the editorial team.",
+  "articleReportOptionIncorrect": "Incorrect or outdated",
+  "articleReportOptionHarmful": "Harmful or misleading",
+  "articleReportConfirm": "Report noted: {reason}",
+  "@articleReportConfirm": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceTitle": "Open external source?",
+  "articleOpenSourceContent": "This opens {host} outside Way2News. External links are not managed by this app.",
+  "@articleOpenSourceContent": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenSourceAction": "Open source",
+  "articleSourceLinkError": "Could not open the source link.",
+  "articleNoConnectionTitle": "No connection",
+  "articleServerErrorTitle": "Server error",
+  "articleTimeoutTitle": "Story timed out",
+  "articleUnavailableTitle": "Story unavailable",
+  "articleUnavailableMessage": "This story isn’t available anymore.",
+  "articleBodySemantic": "Article body",
+  "articleImageSemantic": "Article image",
+  "articleBreakingLabel": "Breaking",
+  "articleMissingBody": "Story text is unavailable for this article.",
+  "articleCloseTooltip": "Close story",
+  "articleTextSizeTooltip": "Reading text size",
+  "searchPageTitle": "Search",
+  "searchInputSemantic": "Search news",
+  "searchInputHint": "Search topics, districts, or headlines",
+  "searchInputSemanticLabel": "Search news input",
+  "searchTypeHint": "Type in English, Telugu, or both.",
+  "searchSearchingNow": "Searching as you type…",
+  "searchCategoriesTitle": "Categories",
+  "searchCategoriesUnavailable": "Categories are unavailable right now.",
+  "searchResultsForQuery": "Searching for “{query}”…",
+  "@searchResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSuggestionsTitle": "Suggestions",
+  "searchSuggestionsHint": "Press Search to look for “{query}”.",
+  "@searchSuggestionsHint": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "Recent searches",
+  "searchNoRecentMessage": "Your searches will appear here after you use Search.",
+  "searchClearAll": "Clear all",
+  "searchRecentItemSemantic": "Recent search {query}",
+  "@searchRecentItemSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRemoveRecentSemantic": "Remove recent search",
+  "searchDistrictTitle": "District",
+  "searchDistrictHint": "Choose a district in onboarding or profile to search it here.",
+  "searchResultsUnavailableTitle": "Search unavailable",
+  "searchResultsUnavailableMessage": "We could not load search results. Please try again.",
+  "searchNoResultsTitle": "No results for “{query}”",
+  "@searchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsMessage": "Try a shorter phrase, check spelling, or search for a district, category, or broader topic.",
+  "searchNoResultsSemantic": "No search results for {query}",
+  "@searchNoResultsSemantic": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "commentInputReplyHint": "Write a reply…",
+  "commentInputHint": "Add a comment…",
+  "commentAddFailed": "Failed to add comment. Please try again.",
+  "commentAnonymousAuthor": "Anonymous",
+  "commentAuthorBadge": "Author",
+  "commentModeratedBadge": "Moderated",
+  "commentModeratedMessage": "This comment is under review",
+  "commentReplyAction": "Reply",
+  "commentReplyingTo": "Replying to {user}",
+  "@commentReplyingTo": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionLabel": "Version {version}",
+  "@aboutVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTagline": "Regional news, built for you",
+  "aboutDescription": "Way2News delivers trusted local and regional journalism in your language, for your community.",
+  "aboutSupportedLanguages": "Supported languages",
+  "aboutCopyright": "© {year} Way2News. All rights reserved.",
+  "@aboutCopyright": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsClearCacheDialogTitle": "Clear Cache",
+  "settingsClearCacheDialogMessage": "This will remove cached articles and images. Your bookmarks and preferences will be kept.",
+  "settingsClearCacheAction": "Clear",
+  "settingsContactEmailValue": "Email: support@way2news.com",
+  "settingsAutoplayTile": "Auto-play",
+  "settingsParentalControlTile": "Parental Control",
+  "settingsParentalControlDesc": "Enabling parental controls blocks abusive content from your view.",
+  "settingsTermsAndConditions": "Terms & Conditions",
+  "settingsLearnMore": "Learn more about Way2News",
+  "settingsAppearanceTitle": "Appearance",
+  "settingsAppearanceDescription": "Choose how Way2News looks on your device.",
+  "settingsLanguagePageTitle": "Language",
+  "settingsLanguageUpdated": "Language updated",
+  "settingsNotificationInfo": "If you think you are missing notifications, follow these steps to receive all updates instantly.",
+  "settingsNotificationInfoControl": "Controls this app preference. System permission is managed by the OS.",
+  "settingsClearDataControlInfo": "Destructive: clears cache status, not account or preferences",
+  "settingsPrivacySummary": "Current in-app summary; contact support for policy requests",
+  "settingsSignOutDestructiveInfo": "Destructive: removes active access on this device",
+  "settingsSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
+  "settingsClearDataDialogContent": "This clears cache status and in-memory images. Account data and preferences are not affected.",
+  "settingsContactSupportEmail": "Email support@way2news.com",
+  "feedShareFailed": "Could not share this story.",
+  "feedStorySaved": "Story saved",
+  "feedStoryRemoved": "Story removed from Saved",
+  "feedSaveError": "Could not update saved story.",
+  "feedReactionAdded": "Reaction added",
+  "feedReactionRemoved": "Reaction removed",
+  "feedActionClose": "Close",
+  "feedActionBookmark": "Bookmark",
+  "feedActionRemoveBookmark": "Remove Bookmark",
+  "feedActionSaveOffline": "Save to read offline",
+  "feedActionRemoveSaved": "Remove from saved",
+  "feedSaveSemantic": "Save story",
+  "feedRemoveSemantic": "Remove saved story",
+  "feedReadMoreLabel": "Read more",
+  "feedReadMoreHint": "Tap Read more for the full story.",
+  "feedLoadingSummary": "Loading story summary",
+  "feedStoryCount": "Story {current} of {total}. Swipe up for next story.",
+  "@feedStoryCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "feedSwipeHint": "Swipe up for next story",
+  "feedGestureCoach": "Swipe up for the next story. Use the top bar for feed controls.",
+  "feedImageUnavailableFor": "Image unavailable for {title}",
+  "@feedImageUnavailableFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedStoryImageFor": "Story image for {title}",
+  "@feedStoryImageFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoImageLabel": "No image available",
+  "feedLoadingStory": "Loading story",
+  "feedLoadingStories": "Loading stories",
+  "feedJustNow": "Just now",
+  "feedSourceVerified": "Verified story",
+  "feedDismissTooltip": "Dismiss",
+  "feedRegenerateSummary": "Regenerate summary",
+  "feedBreakingLabel": "Breaking",
+  "feedChangeLanguageSemantic": "Change language",
+  "feedRefreshStoriesSemantic": "Refresh stories",
+  "feedAlertsUnreadSemantic": "Alerts, {count} unread",
+  "@feedAlertsUnreadSemantic": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedAlertsSemantic": "Alerts",
+  "a11yDismiss": "Dismiss",
+  "a11yLoading": "Loading",
+  "a11yBookmarkSave": "Bookmark",
+  "a11yBookmarkRemove": "Remove bookmark",
+  "a11yLike": "Like",
+  "a11yUnlike": "Unlike",
+  "a11yCategoryLabel": "Category: {label}",
+  "@a11yCategoryLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yVideoUnavailable": "Video unavailable",
+  "a11yBreakingNewsOpen": "Open breaking story",
+  "a11yBreakingNewsDismiss": "Dismiss breaking story",
+  "a11yClearSearch": "Clear search",
+  "a11ySearch": "Search",
+  "a11yPasswordShow": "Show",
+  "a11yPasswordHide": "Hide",
+  "a11yButtonLoading": "Loading",
+  "a11yVerifiedSource": "Verified",
+  "a11ySourceMeta": "Source {source}",
+  "@a11ySourceMeta": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yLocationMeta": "Location {location}",
+  "@a11yLocationMeta": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPublishedMeta": "Published {time}",
+  "@a11yPublishedMeta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCommentShare": "Share",
+  "a11yCommentListen": "Listen",
+  "a11yCommentMore": "More",
+  "a11yStoryComment": "Comment"
 }

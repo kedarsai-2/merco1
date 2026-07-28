@@ -3,6 +3,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../app_icons.dart';
 import '../design_tokens.dart';
+import '../../../l10n/app_localizations.dart';
 
 enum AppSnackbarType { info, success, warning, error }
 
@@ -71,7 +72,8 @@ abstract final class AppSnackbar {
               )
             : showClose
                 ? SnackBarAction(
-                    label: 'Dismiss',
+                    label:
+                        AppLocalizations.of(context)?.a11yDismiss ?? 'Dismiss',
                     onPressed: messenger.hideCurrentSnackBar,
                   )
                 : null,

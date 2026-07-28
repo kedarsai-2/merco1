@@ -1401,6 +1401,1752 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About'**
   String get aboutTitle;
+
+  /// No description provided for @loginEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get loginEmailRequired;
+
+  /// No description provided for @loginPhoneNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone sign-in is not available. Use your account email.'**
+  String get loginPhoneNotSupported;
+
+  /// No description provided for @loginInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get loginInvalidEmail;
+
+  /// No description provided for @loginSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not send a sign-in code. Check the email and try again.'**
+  String get loginSendFailed;
+
+  /// No description provided for @loginBodyText.
+  ///
+  /// In en, this message translates to:
+  /// **'We ask for your account email to send a one-time sign-in code. It helps protect your saved stories, alerts, and preferences.'**
+  String get loginBodyText;
+
+  /// No description provided for @loginEmailHelperText.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the email tied to your Way2News account.'**
+  String get loginEmailHelperText;
+
+  /// No description provided for @loginContractNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This build supports email OTP. Phone-number OTP is not enabled yet.'**
+  String get loginContractNotice;
+
+  /// No description provided for @loginContractNoticeSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Email OTP is supported. Phone-number OTP is not enabled in this build.'**
+  String get loginContractNoticeSemantic;
+
+  /// No description provided for @loginPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'privacy controls'**
+  String get loginPrivacyLink;
+
+  /// No description provided for @loginAboutLink.
+  ///
+  /// In en, this message translates to:
+  /// **'app information'**
+  String get loginAboutLink;
+
+  /// No description provided for @loginConsentPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to receive a one-time sign-in code. See '**
+  String get loginConsentPrefix;
+
+  /// No description provided for @loginConsentSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get loginConsentSuffix;
+
+  /// No description provided for @otpHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get otpHeading;
+
+  /// No description provided for @otpSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {email}'**
+  String otpSentToEmail(String email);
+
+  /// No description provided for @otpFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time code'**
+  String get otpFieldLabel;
+
+  /// No description provided for @otpFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'6 digits'**
+  String get otpFieldHint;
+
+  /// No description provided for @otpExpiredPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new code'**
+  String get otpExpiredPrimary;
+
+  /// No description provided for @otpVerifyPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get otpVerifyPrimary;
+
+  /// No description provided for @otpSendingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get otpSendingLabel;
+
+  /// No description provided for @otpResendInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String otpResendInLabel(int seconds);
+
+  /// No description provided for @otpResendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get otpResendLabel;
+
+  /// No description provided for @otpCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the code is not in your inbox, check spam or request a new code after the countdown. We never ask for your password here.'**
+  String get otpCodeHint;
+
+  /// No description provided for @otpCodeExpiredStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expired'**
+  String get otpCodeExpiredStatus;
+
+  /// No description provided for @otpExpiresInStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {time}'**
+  String otpExpiresInStatus(String time);
+
+  /// No description provided for @otpResendAvailableInStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend available in {seconds}s'**
+  String otpResendAvailableInStatus(int seconds);
+
+  /// No description provided for @otpResendAvailableStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend available now'**
+  String get otpResendAvailableStatus;
+
+  /// No description provided for @otpAttemptsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No attempts yet} one{{count} attempt used} other{{count} attempts used}}'**
+  String otpAttemptsStatus(num count);
+
+  /// No description provided for @otpCodeExpiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'This code expired. Request a new code to continue.'**
+  String get otpCodeExpiredError;
+
+  /// No description provided for @otpCodeLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get otpCodeLengthError;
+
+  /// No description provided for @otpCodeInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'That code did not work. Check the latest code and try again.'**
+  String get otpCodeInvalidError;
+
+  /// No description provided for @otpResendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not resend the code. Keep this email and try again.'**
+  String get otpResendFailed;
+
+  /// No description provided for @routerResignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to receive a new code.'**
+  String get routerResignIn;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get navSearch;
+
+  /// No description provided for @navAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get navAlerts;
+
+  /// No description provided for @navSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get navSaved;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @navHomeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home tab'**
+  String get navHomeTab;
+
+  /// No description provided for @navSearchTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tab'**
+  String get navSearchTab;
+
+  /// No description provided for @navAlertsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts tab'**
+  String get navAlertsTab;
+
+  /// No description provided for @navSavedTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved stories tab'**
+  String get navSavedTab;
+
+  /// No description provided for @navProfileTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile tab'**
+  String get navProfileTab;
+
+  /// No description provided for @navAlertsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts tab, {count} unread'**
+  String navAlertsUnread(int count);
+
+  /// No description provided for @offlineBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing available stories'**
+  String get offlineBannerMessage;
+
+  /// No description provided for @offlineBannerSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Showing available stories.'**
+  String get offlineBannerSemantic;
+
+  /// No description provided for @feedNoStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stories yet'**
+  String get feedNoStoriesTitle;
+
+  /// No description provided for @feedNoStoriesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no stories for this feed right now. Refresh or try another topic.'**
+  String get feedNoStoriesMessage;
+
+  /// No description provided for @feedRefreshAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get feedRefreshAction;
+
+  /// No description provided for @feedRetryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get feedRetryAction;
+
+  /// No description provided for @feedOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get feedOfflineTitle;
+
+  /// No description provided for @feedOfflineMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to load the latest stories. Cached stories will appear here when available.'**
+  String get feedOfflineMessage;
+
+  /// No description provided for @feedTimeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The feed timed out'**
+  String get feedTimeoutTitle;
+
+  /// No description provided for @feedTimeoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The API did not respond in time. We are not showing demo stories as live news.'**
+  String get feedTimeoutMessage;
+
+  /// No description provided for @feedServerErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News service unavailable'**
+  String get feedServerErrorTitle;
+
+  /// No description provided for @feedServerErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an error. Try again in a moment.'**
+  String get feedServerErrorMessage;
+
+  /// No description provided for @feedErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stories'**
+  String get feedErrorTitle;
+
+  /// No description provided for @feedOfflineCacheNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline cache or sample content is clearly marked.'**
+  String get feedOfflineCacheNote;
+
+  /// No description provided for @feedApiTimeoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'API timeout — showing sample stories'**
+  String get feedApiTimeoutNote;
+
+  /// No description provided for @feedServerUnavailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Server unavailable — showing marked sample stories only.'**
+  String get feedServerUnavailableNote;
+
+  /// No description provided for @feedApiUnavailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'API unavailable — showing marked sample stories only.'**
+  String get feedApiUnavailableNote;
+
+  /// No description provided for @emptyBookmarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved stories'**
+  String get emptyBookmarksTitle;
+
+  /// No description provided for @emptyBookmarksMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark stories to find them here later.'**
+  String get emptyBookmarksMessage;
+
+  /// No description provided for @emptySearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get emptySearchTitle;
+
+  /// No description provided for @emptySearchQueryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matched “{query}”. Try different keywords.'**
+  String emptySearchQueryMessage(String query);
+
+  /// No description provided for @emptySearchDefaultMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching for topics, places, or reporters.'**
+  String get emptySearchDefaultMessage;
+
+  /// No description provided for @emptyNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get emptyNotificationsTitle;
+
+  /// No description provided for @emptyNotificationsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no new notifications.'**
+  String get emptyNotificationsMessage;
+
+  /// No description provided for @emptyFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stories yet'**
+  String get emptyFeedTitle;
+
+  /// No description provided for @emptyFeedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to refresh or check back soon.'**
+  String get emptyFeedMessage;
+
+  /// No description provided for @emptyCommentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the conversation'**
+  String get emptyCommentsTitle;
+
+  /// No description provided for @emptyCommentsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share your thoughts.'**
+  String get emptyCommentsMessage;
+
+  /// No description provided for @exploreNewsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore news'**
+  String get exploreNewsAction;
+
+  /// No description provided for @addCommentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add comment'**
+  String get addCommentAction;
+
+  /// No description provided for @bookmarksPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Stories'**
+  String get bookmarksPageTitle;
+
+  /// No description provided for @bookmarksLoadingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading saved stories'**
+  String get bookmarksLoadingMessage;
+
+  /// No description provided for @bookmarksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved stories'**
+  String get bookmarksEmptyTitle;
+
+  /// No description provided for @bookmarksEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save stories to build a reading list. Offline reading appears only for stories with a cached copy.'**
+  String get bookmarksEmptyMessage;
+
+  /// No description provided for @bookmarksBrowseNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse news'**
+  String get bookmarksBrowseNews;
+
+  /// No description provided for @bookmarksMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved stories unavailable'**
+  String get bookmarksMissingTitle;
+
+  /// No description provided for @bookmarksMissingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved stories may have expired or been removed. They are no longer available from the current content source.'**
+  String get bookmarksMissingMessage;
+
+  /// No description provided for @bookmarksRefreshAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get bookmarksRefreshAction;
+
+  /// No description provided for @bookmarksErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved stories unavailable'**
+  String get bookmarksErrorTitle;
+
+  /// No description provided for @bookmarksErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load saved stories. Please try again.'**
+  String get bookmarksErrorMessage;
+
+  /// No description provided for @bookmarksRemovedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Saved'**
+  String get bookmarksRemovedMessage;
+
+  /// No description provided for @bookmarksUndoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get bookmarksUndoAction;
+
+  /// No description provided for @bookmarksSyncingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing saved stories'**
+  String get bookmarksSyncingMessage;
+
+  /// No description provided for @bookmarksRetryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again to refresh saved story details.'**
+  String get bookmarksRetryMessage;
+
+  /// No description provided for @bookmarksSavedStorySemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved story'**
+  String get bookmarksSavedStorySemantic;
+
+  /// No description provided for @bookmarksRemoveSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Saved'**
+  String get bookmarksRemoveSemantic;
+
+  /// No description provided for @notificationsPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get notificationsPageTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in for alerts'**
+  String get notificationsSignInTitle;
+
+  /// No description provided for @notificationsSignInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking news and digests are available after you sign in.'**
+  String get notificationsSignInMessage;
+
+  /// No description provided for @notificationsSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get notificationsSignInAction;
+
+  /// No description provided for @notificationsLoadingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading alerts'**
+  String get notificationsLoadingMessage;
+
+  /// No description provided for @notificationsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts unavailable'**
+  String get notificationsErrorTitle;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking news and story updates will appear here after they are sent.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @notificationsBrowseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse news'**
+  String get notificationsBrowseAction;
+
+  /// No description provided for @notificationsUnreadSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread alert'**
+  String get notificationsUnreadSemantic;
+
+  /// No description provided for @notificationsReadSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Read alert'**
+  String get notificationsReadSemantic;
+
+  /// No description provided for @notificationsOpensSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens story'**
+  String get notificationsOpensSemantic;
+
+  /// No description provided for @notificationsMarkReadSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark alert as read'**
+  String get notificationsMarkReadSemantic;
+
+  /// No description provided for @notificationsTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsTodayLabel;
+
+  /// No description provided for @notificationsYesterdayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationsYesterdayLabel;
+
+  /// No description provided for @notificationsUnreadFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsUnreadFilter;
+
+  /// No description provided for @notificationsRetrySyncAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry read sync'**
+  String get notificationsRetrySyncAction;
+
+  /// No description provided for @notificationsReadSyncUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Read sync unavailable'**
+  String get notificationsReadSyncUnavailable;
+
+  /// No description provided for @notificationsSyncingRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing read state'**
+  String get notificationsSyncingRead;
+
+  /// No description provided for @profilePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profilePageTitle;
+
+  /// No description provided for @profileSettingsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettingsSemantic;
+
+  /// No description provided for @profileNewsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'News preferences'**
+  String get profileNewsPreferences;
+
+  /// No description provided for @profileLanguageTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileLanguageTile;
+
+  /// No description provided for @profileDistrictTile.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get profileDistrictTile;
+
+  /// No description provided for @profileInterestsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get profileInterestsTile;
+
+  /// No description provided for @profileNotificationsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotificationsTile;
+
+  /// No description provided for @profileAlertsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert preference'**
+  String get profileAlertsTile;
+
+  /// No description provided for @profileAlertsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts enabled in this app'**
+  String get profileAlertsEnabled;
+
+  /// No description provided for @profileAlertsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts disabled in this app'**
+  String get profileAlertsDisabled;
+
+  /// No description provided for @profileAppearanceTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get profileAppearanceTile;
+
+  /// No description provided for @profileThemeTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get profileThemeTile;
+
+  /// No description provided for @profilePrivacySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and help'**
+  String get profilePrivacySection;
+
+  /// No description provided for @profilePrivacyTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy controls'**
+  String get profilePrivacyTile;
+
+  /// No description provided for @profilePrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current app controls and support contact'**
+  String get profilePrivacySubtitle;
+
+  /// No description provided for @profileHelpTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get profileHelpTile;
+
+  /// No description provided for @profileHelpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support or review app information'**
+  String get profileHelpSubtitle;
+
+  /// No description provided for @profileAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileAccountSection;
+
+  /// No description provided for @profileSignInTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get profileSignInTile;
+
+  /// No description provided for @profileSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use email OTP for saved account features'**
+  String get profileSignInSubtitle;
+
+  /// No description provided for @profileSignOutTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOutTile;
+
+  /// No description provided for @profileSignOutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes active access on this device'**
+  String get profileSignOutSubtitle;
+
+  /// No description provided for @profileSignOutDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get profileSignOutDialogTitle;
+
+  /// No description provided for @profileSignOutDialogContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes active account access from this device. Local preferences remain.'**
+  String get profileSignOutDialogContent;
+
+  /// No description provided for @profileSignOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOutConfirm;
+
+  /// No description provided for @profileGuestReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest reader'**
+  String get profileGuestReader;
+
+  /// No description provided for @profileSignInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync account features.'**
+  String get profileSignInPrompt;
+
+  /// No description provided for @profileNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get profileNotSelected;
+
+  /// No description provided for @profileNoTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'No topics selected'**
+  String get profileNoTopics;
+
+  /// No description provided for @profileThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get profileThemeSystem;
+
+  /// No description provided for @profileThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profileThemeLight;
+
+  /// No description provided for @profileThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profileThemeDark;
+
+  /// No description provided for @historyPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading history'**
+  String get historyPageTitle;
+
+  /// No description provided for @historySignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view history'**
+  String get historySignInTitle;
+
+  /// No description provided for @historySignInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reading history syncs when you sign in.'**
+  String get historySignInMessage;
+
+  /// No description provided for @historySignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get historySignInAction;
+
+  /// No description provided for @historyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reading history. Try again.'**
+  String get historyLoadError;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading history yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories you open will show up here.'**
+  String get historyEmptyMessage;
+
+  /// No description provided for @historyExploreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore news'**
+  String get historyExploreAction;
+
+  /// No description provided for @historyDefaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get historyDefaultLabel;
+
+  /// No description provided for @articleLoadingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading story'**
+  String get articleLoadingMessage;
+
+  /// No description provided for @articleSavedSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get articleSavedSemantic;
+
+  /// No description provided for @articleSaveSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get articleSaveSemantic;
+
+  /// No description provided for @articleMoreActionsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'More article actions'**
+  String get articleMoreActionsSemantic;
+
+  /// No description provided for @articleShareSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get articleShareSemantic;
+
+  /// No description provided for @articleSourceSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source link'**
+  String get articleSourceSemantic;
+
+  /// No description provided for @articleReportSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Report story'**
+  String get articleReportSemantic;
+
+  /// No description provided for @articleReportDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report story'**
+  String get articleReportDialogTitle;
+
+  /// No description provided for @articleReportDialogContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose why this story should be reviewed by the editorial team.'**
+  String get articleReportDialogContent;
+
+  /// No description provided for @articleReportOptionIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect or outdated'**
+  String get articleReportOptionIncorrect;
+
+  /// No description provided for @articleReportOptionHarmful.
+  ///
+  /// In en, this message translates to:
+  /// **'Harmful or misleading'**
+  String get articleReportOptionHarmful;
+
+  /// No description provided for @articleReportConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Report noted: {reason}'**
+  String articleReportConfirm(String reason);
+
+  /// No description provided for @articleOpenSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open external source?'**
+  String get articleOpenSourceTitle;
+
+  /// No description provided for @articleOpenSourceContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens {host} outside Way2News. External links are not managed by this app.'**
+  String articleOpenSourceContent(String host);
+
+  /// No description provided for @articleOpenSourceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get articleOpenSourceAction;
+
+  /// No description provided for @articleSourceLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the source link.'**
+  String get articleSourceLinkError;
+
+  /// No description provided for @articleNoConnectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get articleNoConnectionTitle;
+
+  /// No description provided for @articleServerErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get articleServerErrorTitle;
+
+  /// No description provided for @articleTimeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Story timed out'**
+  String get articleTimeoutTitle;
+
+  /// No description provided for @articleUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Story unavailable'**
+  String get articleUnavailableTitle;
+
+  /// No description provided for @articleUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This story isn\'t available anymore.'**
+  String get articleUnavailableMessage;
+
+  /// No description provided for @articleBodySemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Article body'**
+  String get articleBodySemantic;
+
+  /// No description provided for @articleImageSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Article image'**
+  String get articleImageSemantic;
+
+  /// No description provided for @articleBreakingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking'**
+  String get articleBreakingLabel;
+
+  /// No description provided for @articleMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Story text is unavailable for this article.'**
+  String get articleMissingBody;
+
+  /// No description provided for @articleCloseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close story'**
+  String get articleCloseTooltip;
+
+  /// No description provided for @articleTextSizeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading text size'**
+  String get articleTextSizeTooltip;
+
+  /// No description provided for @searchPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchPageTitle;
+
+  /// No description provided for @searchInputSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Search news'**
+  String get searchInputSemantic;
+
+  /// No description provided for @searchInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search topics, districts, or headlines'**
+  String get searchInputHint;
+
+  /// No description provided for @searchInputSemanticLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search news input'**
+  String get searchInputSemanticLabel;
+
+  /// No description provided for @searchTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in English, Telugu, or both.'**
+  String get searchTypeHint;
+
+  /// No description provided for @searchSearchingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching as you type…'**
+  String get searchSearchingNow;
+
+  /// No description provided for @searchCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get searchCategoriesTitle;
+
+  /// No description provided for @searchCategoriesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories are unavailable right now.'**
+  String get searchCategoriesUnavailable;
+
+  /// No description provided for @searchResultsForQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for “{query}”…'**
+  String searchResultsForQuery(String query);
+
+  /// No description provided for @searchSuggestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get searchSuggestionsTitle;
+
+  /// No description provided for @searchSuggestionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Search to look for “{query}”.'**
+  String searchSuggestionsHint(String query);
+
+  /// No description provided for @searchRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecentTitle;
+
+  /// No description provided for @searchNoRecentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your searches will appear here after you use Search.'**
+  String get searchNoRecentMessage;
+
+  /// No description provided for @searchClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get searchClearAll;
+
+  /// No description provided for @searchRecentItemSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent search {query}'**
+  String searchRecentItemSemantic(String query);
+
+  /// No description provided for @searchRemoveRecentSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove recent search'**
+  String get searchRemoveRecentSemantic;
+
+  /// No description provided for @searchDistrictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get searchDistrictTitle;
+
+  /// No description provided for @searchDistrictHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a district in onboarding or profile to search it here.'**
+  String get searchDistrictHint;
+
+  /// No description provided for @searchResultsUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search unavailable'**
+  String get searchResultsUnavailableTitle;
+
+  /// No description provided for @searchResultsUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load search results. Please try again.'**
+  String get searchResultsUnavailableMessage;
+
+  /// No description provided for @searchNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for “{query}”'**
+  String searchNoResultsTitle(String query);
+
+  /// No description provided for @searchNoResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter phrase, check spelling, or search for a district, category, or broader topic.'**
+  String get searchNoResultsMessage;
+
+  /// No description provided for @searchNoResultsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'No search results for {query}'**
+  String searchNoResultsSemantic(String query);
+
+  /// No description provided for @commentInputReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reply…'**
+  String get commentInputReplyHint;
+
+  /// No description provided for @commentInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment…'**
+  String get commentInputHint;
+
+  /// No description provided for @commentAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add comment. Please try again.'**
+  String get commentAddFailed;
+
+  /// No description provided for @commentAnonymousAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get commentAnonymousAuthor;
+
+  /// No description provided for @commentAuthorBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get commentAuthorBadge;
+
+  /// No description provided for @commentModeratedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderated'**
+  String get commentModeratedBadge;
+
+  /// No description provided for @commentModeratedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This comment is under review'**
+  String get commentModeratedMessage;
+
+  /// No description provided for @commentReplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get commentReplyAction;
+
+  /// No description provided for @commentReplyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {user}'**
+  String commentReplyingTo(String user);
+
+  /// No description provided for @aboutVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersionLabel(String version);
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional news, built for you'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Way2News delivers trusted local and regional journalism in your language, for your community.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutSupportedLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported languages'**
+  String get aboutSupportedLanguages;
+
+  /// No description provided for @aboutCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'© {year} Way2News. All rights reserved.'**
+  String aboutCopyright(String year);
+
+  /// No description provided for @settingsClearCacheDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cache'**
+  String get settingsClearCacheDialogTitle;
+
+  /// No description provided for @settingsClearCacheDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove cached articles and images. Your bookmarks and preferences will be kept.'**
+  String get settingsClearCacheDialogMessage;
+
+  /// No description provided for @settingsClearCacheAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get settingsClearCacheAction;
+
+  /// No description provided for @settingsContactEmailValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Email: support@way2news.com'**
+  String get settingsContactEmailValue;
+
+  /// No description provided for @settingsAutoplayTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-play'**
+  String get settingsAutoplayTile;
+
+  /// No description provided for @settingsParentalControlTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental Control'**
+  String get settingsParentalControlTile;
+
+  /// No description provided for @settingsParentalControlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabling parental controls blocks abusive content from your view.'**
+  String get settingsParentalControlDesc;
+
+  /// No description provided for @settingsTermsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get settingsTermsAndConditions;
+
+  /// No description provided for @settingsLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more about Way2News'**
+  String get settingsLearnMore;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsAppearanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Way2News looks on your device.'**
+  String get settingsAppearanceDescription;
+
+  /// No description provided for @settingsLanguagePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguagePageTitle;
+
+  /// No description provided for @settingsLanguageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Language updated'**
+  String get settingsLanguageUpdated;
+
+  /// No description provided for @settingsNotificationInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'If you think you are missing notifications, follow these steps to receive all updates instantly.'**
+  String get settingsNotificationInfo;
+
+  /// No description provided for @settingsNotificationInfoControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls this app preference. System permission is managed by the OS.'**
+  String get settingsNotificationInfoControl;
+
+  /// No description provided for @settingsClearDataControlInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Destructive: clears cache status, not account or preferences'**
+  String get settingsClearDataControlInfo;
+
+  /// No description provided for @settingsPrivacySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Current in-app summary; contact support for policy requests'**
+  String get settingsPrivacySummary;
+
+  /// No description provided for @settingsSignOutDestructiveInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Destructive: removes active access on this device'**
+  String get settingsSignOutDestructiveInfo;
+
+  /// No description provided for @settingsSignOutDialogContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes active account access from this device. Local preferences remain.'**
+  String get settingsSignOutDialogContent;
+
+  /// No description provided for @settingsClearDataDialogContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears cache status and in-memory images. Account data and preferences are not affected.'**
+  String get settingsClearDataDialogContent;
+
+  /// No description provided for @settingsContactSupportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email support@way2news.com'**
+  String get settingsContactSupportEmail;
+
+  /// No description provided for @feedShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share this story.'**
+  String get feedShareFailed;
+
+  /// No description provided for @feedStorySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Story saved'**
+  String get feedStorySaved;
+
+  /// No description provided for @feedStoryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Story removed from Saved'**
+  String get feedStoryRemoved;
+
+  /// No description provided for @feedSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update saved story.'**
+  String get feedSaveError;
+
+  /// No description provided for @feedReactionAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction added'**
+  String get feedReactionAdded;
+
+  /// No description provided for @feedReactionRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction removed'**
+  String get feedReactionRemoved;
+
+  /// No description provided for @feedActionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get feedActionClose;
+
+  /// No description provided for @feedActionBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get feedActionBookmark;
+
+  /// No description provided for @feedActionRemoveBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Bookmark'**
+  String get feedActionRemoveBookmark;
+
+  /// No description provided for @feedActionSaveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to read offline'**
+  String get feedActionSaveOffline;
+
+  /// No description provided for @feedActionRemoveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get feedActionRemoveSaved;
+
+  /// No description provided for @feedSaveSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Save story'**
+  String get feedSaveSemantic;
+
+  /// No description provided for @feedRemoveSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved story'**
+  String get feedRemoveSemantic;
+
+  /// No description provided for @feedReadMoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get feedReadMoreLabel;
+
+  /// No description provided for @feedReadMoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Read more for the full story.'**
+  String get feedReadMoreHint;
+
+  /// No description provided for @feedLoadingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading story summary'**
+  String get feedLoadingSummary;
+
+  /// No description provided for @feedStoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Story {current} of {total}. Swipe up for next story.'**
+  String feedStoryCount(int current, int total);
+
+  /// No description provided for @feedSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for next story'**
+  String get feedSwipeHint;
+
+  /// No description provided for @feedGestureCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for the next story. Use the top bar for feed controls.'**
+  String get feedGestureCoach;
+
+  /// No description provided for @feedImageUnavailableFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Image unavailable for {title}'**
+  String feedImageUnavailableFor(String title);
+
+  /// No description provided for @feedStoryImageFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Story image for {title}'**
+  String feedStoryImageFor(String title);
+
+  /// No description provided for @feedNoImageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No image available'**
+  String get feedNoImageLabel;
+
+  /// No description provided for @feedLoadingStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading story'**
+  String get feedLoadingStory;
+
+  /// No description provided for @feedLoadingStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stories'**
+  String get feedLoadingStories;
+
+  /// No description provided for @feedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get feedJustNow;
+
+  /// No description provided for @feedSourceVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified story'**
+  String get feedSourceVerified;
+
+  /// No description provided for @feedDismissTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get feedDismissTooltip;
+
+  /// No description provided for @feedRegenerateSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate summary'**
+  String get feedRegenerateSummary;
+
+  /// No description provided for @feedBreakingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking'**
+  String get feedBreakingLabel;
+
+  /// No description provided for @feedChangeLanguageSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get feedChangeLanguageSemantic;
+
+  /// No description provided for @feedRefreshStoriesSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh stories'**
+  String get feedRefreshStoriesSemantic;
+
+  /// No description provided for @feedAlertsUnreadSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts, {count} unread'**
+  String feedAlertsUnreadSemantic(int count);
+
+  /// No description provided for @feedAlertsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get feedAlertsSemantic;
+
+  /// No description provided for @a11yDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get a11yDismiss;
+
+  /// No description provided for @a11yLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get a11yLoading;
+
+  /// No description provided for @a11yBookmarkSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get a11yBookmarkSave;
+
+  /// No description provided for @a11yBookmarkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get a11yBookmarkRemove;
+
+  /// No description provided for @a11yLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get a11yLike;
+
+  /// No description provided for @a11yUnlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlike'**
+  String get a11yUnlike;
+
+  /// No description provided for @a11yCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {label}'**
+  String a11yCategoryLabel(String label);
+
+  /// No description provided for @a11yVideoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Video unavailable'**
+  String get a11yVideoUnavailable;
+
+  /// No description provided for @a11yBreakingNewsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open breaking story'**
+  String get a11yBreakingNewsOpen;
+
+  /// No description provided for @a11yBreakingNewsDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss breaking story'**
+  String get a11yBreakingNewsDismiss;
+
+  /// No description provided for @a11yClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get a11yClearSearch;
+
+  /// No description provided for @a11ySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get a11ySearch;
+
+  /// No description provided for @a11yPasswordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get a11yPasswordShow;
+
+  /// No description provided for @a11yPasswordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get a11yPasswordHide;
+
+  /// No description provided for @a11yButtonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get a11yButtonLoading;
+
+  /// No description provided for @a11yVerifiedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get a11yVerifiedSource;
+
+  /// No description provided for @a11ySourceMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Source {source}'**
+  String a11ySourceMeta(String source);
+
+  /// No description provided for @a11yLocationMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Location {location}'**
+  String a11yLocationMeta(String location);
+
+  /// No description provided for @a11yPublishedMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Published {time}'**
+  String a11yPublishedMeta(String time);
+
+  /// No description provided for @a11yCommentShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get a11yCommentShare;
+
+  /// No description provided for @a11yCommentListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get a11yCommentListen;
+
+  /// No description provided for @a11yCommentMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get a11yCommentMore;
+
+  /// No description provided for @a11yStoryComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get a11yStoryComment;
 }
 
 class _AppLocalizationsDelegate

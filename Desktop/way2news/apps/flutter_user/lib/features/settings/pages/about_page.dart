@@ -55,7 +55,7 @@ class _AboutPageState extends State<AboutPage> {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Version $_version',
+                  l10n.aboutVersionLabel(_version),
                   style: AppTextStyles.caption,
                 ),
               ],
@@ -63,15 +63,14 @@ class _AboutPageState extends State<AboutPage> {
           ),
           const SizedBox(height: AppSpacing.xxl),
           Text(
-            'Regional news, built for you',
+            l10n.aboutTagline,
             style: AppTextStyles.sectionHeadline.copyWith(
               color: AppColors.onSurfaceOf(context),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'Way2News delivers trusted local and regional journalism in your '
-            'language — fast, readable, and designed for one-hand use.',
+            l10n.aboutDescription,
             style: AppTextStyles.bodyMedium.copyWith(
               color: AppColors.onSurfaceSecondaryOf(context),
               height: 1.6,
@@ -79,7 +78,7 @@ class _AboutPageState extends State<AboutPage> {
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            'Supported languages',
+            l10n.aboutSupportedLanguages,
             style: AppTextStyles.feedHeadline.copyWith(
               color: AppColors.onSurfaceOf(context),
             ),
@@ -95,7 +94,7 @@ class _AboutPageState extends State<AboutPage> {
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            '© ${DateTime.now().year} Way2News. All rights reserved.',
+            l10n.aboutCopyright('${DateTime.now().year}'),
             style: AppTextStyles.caption,
             textAlign: TextAlign.center,
           ),

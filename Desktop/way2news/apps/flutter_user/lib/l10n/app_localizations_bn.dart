@@ -691,4 +691,986 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutTitle => 'সম্পর্কে';
+
+  @override
+  String get loginEmailRequired => 'ইমেইল প্রয়োজন';
+
+  @override
+  String get loginPhoneNotSupported =>
+      'ফোনে সাইন-ইন উপলব্ধ নয়। আপনার অ্যাকাউন্ট ইমেইল ব্যবহার করুন।';
+
+  @override
+  String get loginInvalidEmail => 'একটি বৈধ ইমেইল ঠিকানা লিখুন';
+
+  @override
+  String get loginSendFailed =>
+      'সাইন-ইন কোড পাঠানো যায়নি। ইমেইল যাচাই করুন এবং আবার চেষ্টা করুন।';
+
+  @override
+  String get loginBodyText =>
+      'এককালীন সাইন-ইন কোড পাঠাতে আমরা আপনার অ্যাকাউন্ট ইমেইল চাই। এটি আপনার অ্যাকাউন্ট সুরক্ষিত রাখে এবং পড়ার ইতিহাস ব্যক্তিগত রাখে।';
+
+  @override
+  String get loginEmailHelperText =>
+      'আপনার Way2News অ্যাকাউন্টের সাথে যুক্ত ইমেইল ব্যবহার করুন।';
+
+  @override
+  String get loginContractNotice =>
+      'এই বিল্ড ইমেইল OTP সমর্থন করে। ফোন-নম্বর OTP এখনো সক্রিয় নয়।';
+
+  @override
+  String get loginContractNoticeSemantic =>
+      'ইমেইল OTP সমর্থিত। ফোন-নম্বর OTP এই বিল্ডে সক্রিয় নয়।';
+
+  @override
+  String get loginPrivacyLink => 'গোপনীয়তা নিয়ন্ত্রণ';
+
+  @override
+  String get loginAboutLink => 'অ্যাপ তথ্য';
+
+  @override
+  String get loginConsentPrefix =>
+      'চালিয়ে যাওয়ার মাধ্যমে আপনি এককালীন সাইন-ইন কোড পেতে সম্মত হচ্ছেন। দেখুন ';
+
+  @override
+  String get loginConsentSuffix => '।';
+
+  @override
+  String get otpHeading => '৬-সংখ্যার কোড লিখুন';
+
+  @override
+  String otpSentToEmail(String email) {
+    return '$email-এ পাঠানো হয়েছে';
+  }
+
+  @override
+  String get otpFieldLabel => 'একবারের কোড';
+
+  @override
+  String get otpFieldHint => '৬ সংখ্যা';
+
+  @override
+  String get otpExpiredPrimary => 'নতুন কোড চাইউন';
+
+  @override
+  String get otpVerifyPrimary => 'যাচাই করুন';
+
+  @override
+  String get otpSendingLabel => 'পাঠানো হচ্ছে…';
+
+  @override
+  String otpResendInLabel(int seconds) {
+    return '$secondsসে.-এ পুনরায় পাঠান';
+  }
+
+  @override
+  String get otpResendLabel => 'কোড পুনরায় পাঠান';
+
+  @override
+  String get otpCodeHint =>
+      'কোড ইনবক্সে না থাকলে স্প্যাম চেক করুন অথবা কাউন্টডাউন শেষে নতুন কোড চাইউন।';
+
+  @override
+  String get otpCodeExpiredStatus => 'কোডের মেয়াদ শেষ';
+
+  @override
+  String otpExpiresInStatus(String time) {
+    return '$time-এ মেয়াদ শেষ';
+  }
+
+  @override
+  String otpResendAvailableInStatus(int seconds) {
+    return '$secondsসে.-এ পুনরায় পাঠানো যাবে';
+  }
+
+  @override
+  String get otpResendAvailableStatus => 'এখনই পুনরায় পাঠানো যাবে';
+
+  @override
+  String otpAttemptsStatus(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countStringটি প্রচেষ্টা ব্যবহৃত',
+      one: '$countStringটি প্রচেষ্টা ব্যবহৃত',
+      zero: 'এখনো কোনো প্রচেষ্টা নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otpCodeExpiredError =>
+      'কোডটির মেয়াদ শেষ। চালিয়ে যেতে নতুন কোড চাইউন।';
+
+  @override
+  String get otpCodeLengthError => '৬-সংখ্যার কোড লিখুন';
+
+  @override
+  String get otpCodeInvalidError =>
+      'কোডটি কাজ করেনি। সর্বশেষ কোড যাচাই করুন এবং আবার চেষ্টা করুন।';
+
+  @override
+  String get otpResendFailed =>
+      'কোড পুনরায় পাঠানো যায়নি। এই ইমেইল রাখুন এবং আবার জেষ্টা করুন।';
+
+  @override
+  String get routerResignIn => 'নতুন কোড পেতে আবার সাইন ইন করুন।';
+
+  @override
+  String get navHome => 'হোম';
+
+  @override
+  String get navSearch => 'অনুসন্ধান';
+
+  @override
+  String get navAlerts => 'সতর্কতা';
+
+  @override
+  String get navSaved => 'সংরক্ষিত';
+
+  @override
+  String get navProfile => 'প্রোফাইল';
+
+  @override
+  String get navHomeTab => 'হোম ট্যাব';
+
+  @override
+  String get navSearchTab => 'অনুসন্ধান ট্যাব';
+
+  @override
+  String get navAlertsTab => 'সতর্কতা ট্যাব';
+
+  @override
+  String get navSavedTab => 'সংরক্ষিত খবর ট্যাব';
+
+  @override
+  String get navProfileTab => 'প্রোফাইল ট্যাব';
+
+  @override
+  String navAlertsUnread(int count) {
+    return 'সতর্কতা ট্যাব, $countটি অপঠিত';
+  }
+
+  @override
+  String get offlineBannerMessage => 'অফলাইন — উপলব্ধ খবর দেখানো হচ্ছে';
+
+  @override
+  String get offlineBannerSemantic => 'অফলাইন। উপলব্ধ খবর দেখানো হচ্ছে।';
+
+  @override
+  String get feedNoStoriesTitle => 'এখনো কোনো খবর নেই';
+
+  @override
+  String get feedNoStoriesMessage =>
+      'এই ফিডে এখন কোনো খবর নেই। রিফ্রেশ করুন বা অন্য বিষয় চেষ্টা করুন।';
+
+  @override
+  String get feedRefreshAction => 'রিফ্রেশ';
+
+  @override
+  String get feedRetryAction => 'পুনরায় চেষ্টা করুন';
+
+  @override
+  String get feedOfflineTitle => 'আপনি অফলাইনে আছেন';
+
+  @override
+  String get feedOfflineMessage =>
+      'সর্বশেষ খবর লোড করতে ইন্টারনেটে সংযুক্ত হন। ক্যাশ করা খবর এখানে দেখা যাবে।';
+
+  @override
+  String get feedTimeoutTitle => 'ফিড সময়সীমা শেষ';
+
+  @override
+  String get feedTimeoutMessage =>
+      'API সময়মতো সাড়া দেয়নি। ডেমো খবর লাইভ সংবাদ হিসেবে দেখানো হচ্ছে না।';
+
+  @override
+  String get feedServerErrorTitle => 'সংবাদ সেবা অনুপলব্ধ';
+
+  @override
+  String get feedServerErrorMessage =>
+      'সার্ভার একটি ত্রুটি দিয়েছে। একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get feedErrorTitle => 'খবর লোড করা যায়নি';
+
+  @override
+  String get feedOfflineCacheNote =>
+      'অফলাইন ক্যাশ বা নমুনা বিষয়বস্তু স্পষ্টভাবে চিহ্নিত।';
+
+  @override
+  String get feedApiTimeoutNote => 'API সময়সীমা শেষ — নমুনা খবর দেখানো হচ্ছে';
+
+  @override
+  String get feedServerUnavailableNote =>
+      'সার্ভার অনুপলব্ধ — শুধুমাত্র চিহ্নিত নমুনা খবর।';
+
+  @override
+  String get feedApiUnavailableNote =>
+      'API অনুপলব্ধ — শুধুমাত্র চিহ্নিত নমুনা খবর।';
+
+  @override
+  String get emptyBookmarksTitle => 'কোনো সংরক্ষিত খবর নেই';
+
+  @override
+  String get emptyBookmarksMessage =>
+      'পরে এখানে খুঁজে পেতে খবরে বুকমার্ক করুন।';
+
+  @override
+  String get emptySearchTitle => 'কোনো ফলাফল পাওয়া যায়নি';
+
+  @override
+  String emptySearchQueryMessage(String query) {
+    return '“$query”-এর সাথে কিছু মেলেনি। ভিন্ন কীওয়ার্ড চেষ্টা করুন।';
+  }
+
+  @override
+  String get emptySearchDefaultMessage =>
+      'বিষয়, স্থান বা সাংবাদিক অনুসন্ধান করুন।';
+
+  @override
+  String get emptyNotificationsTitle => 'সব পড়া হয়েছে';
+
+  @override
+  String get emptyNotificationsMessage => 'আপনার কোনো নতুন বিজ্ঞপ্তি নেই।';
+
+  @override
+  String get emptyFeedTitle => 'এখনো কোনো খবর নেই';
+
+  @override
+  String get emptyFeedMessage => 'রিফ্রেশ করতে নিচে টানুন বা একটু পরে দেখুন।';
+
+  @override
+  String get emptyCommentsTitle => 'আলোচনা শুরু করুন';
+
+  @override
+  String get emptyCommentsMessage => 'আপনার মতামত প্রথমে শেয়ার করুন।';
+
+  @override
+  String get exploreNewsAction => 'খবর অন্বেষণ করুন';
+
+  @override
+  String get addCommentAction => 'মন্তব্য যোগ করুন';
+
+  @override
+  String get bookmarksPageTitle => 'সংরক্ষিত খবর';
+
+  @override
+  String get bookmarksLoadingMessage => 'সংরক্ষিত খবর লোড হচ্ছে';
+
+  @override
+  String get bookmarksEmptyTitle => 'কোনো সংরক্ষিত খবর নেই';
+
+  @override
+  String get bookmarksEmptyMessage =>
+      'পড়ার তালিকা তৈরি করতে খবর সংরক্ষণ করুন। অফলাইন পঠন কেবল ক্যাশড খবরের জন্য।';
+
+  @override
+  String get bookmarksBrowseNews => 'সংবাদ ব্রাউজ করুন';
+
+  @override
+  String get bookmarksMissingTitle => 'সংরক্ষিত খবর অনুপলব্ধ';
+
+  @override
+  String get bookmarksMissingMessage =>
+      'কিছু সংরক্ষিত খবরের মেয়াদ শেষ হতে পারে বা সরানো হয়েছে।';
+
+  @override
+  String get bookmarksRefreshAction => 'রিফ্রেশ';
+
+  @override
+  String get bookmarksErrorTitle => 'সংরক্ষিত খবর অনুপলব্ধ';
+
+  @override
+  String get bookmarksErrorMessage =>
+      'সংরক্ষিত খবর লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get bookmarksRemovedMessage => 'সংরক্ষিত থ৅কে সরানো হয়েছে';
+
+  @override
+  String get bookmarksUndoAction => 'পূর্বাবস্থায় ফিরুন';
+
+  @override
+  String get bookmarksSyncingMessage => 'সংরক্ষিত খবর সিঙ্ক হচ্ছে';
+
+  @override
+  String get bookmarksRetryMessage =>
+      'সংরক্ষিত খবরের বিবরণ রিফ্রেশ করতে আবার চেষ্টা করুন।';
+
+  @override
+  String get bookmarksSavedStorySemantic => 'সংরক্ষিত খবর';
+
+  @override
+  String get bookmarksRemoveSemantic => 'সংরক্ষিত থেকে সরান';
+
+  @override
+  String get notificationsPageTitle => 'সতর্কতা';
+
+  @override
+  String get notificationsMarkAllRead => 'সব পঠিত চিহ্নিত করুন';
+
+  @override
+  String get notificationsSignInTitle => 'সতর্কতার জন্য সাইন ইন করুন';
+
+  @override
+  String get notificationsSignInMessage =>
+      'সাইন ইন করার পরে ব্রেকিং সংবাদ ও ডাইজেস্ট পাওয়া যাবে।';
+
+  @override
+  String get notificationsSignInAction => 'সাইন ইন';
+
+  @override
+  String get notificationsLoadingMessage => 'সতর্কতা লোড হচ্ছে';
+
+  @override
+  String get notificationsErrorTitle => 'সতর্কতা অনুপলব্ধ';
+
+  @override
+  String get notificationsEmptyTitle => 'এখনো কোনো সতর্কতা নেই';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'ব্রেকিং সংবাদ ও খবর আপডেট পাঠানোর পরে এখানে দেখা যাবে।';
+
+  @override
+  String get notificationsBrowseAction => 'সংবাদ ব্রাউজ করুন';
+
+  @override
+  String get notificationsUnreadSemantic => 'অপঠিত সতর্কতা';
+
+  @override
+  String get notificationsReadSemantic => 'পঠিত সতর্কতা';
+
+  @override
+  String get notificationsOpensSemantic => 'খবর খুলবে';
+
+  @override
+  String get notificationsMarkReadSemantic => 'সতর্কতা পঠিত চিহ্নিত করুন';
+
+  @override
+  String get notificationsTodayLabel => 'আজ';
+
+  @override
+  String get notificationsYesterdayLabel => 'গতকাল';
+
+  @override
+  String get notificationsUnreadFilter => 'অপঠিত';
+
+  @override
+  String get notificationsRetrySyncAction => 'পঠন সিঙ্ক পুনরায় চেষ্টা করুন';
+
+  @override
+  String get notificationsReadSyncUnavailable => 'পঠন সিঙ্ক অনুপলব্ধ';
+
+  @override
+  String get notificationsSyncingRead => 'পঠিত অবস্থা সিঙ্ক হচ্ছে';
+
+  @override
+  String get profilePageTitle => 'প্রোফাইল';
+
+  @override
+  String get profileSettingsSemantic => 'সেটিংস';
+
+  @override
+  String get profileNewsPreferences => 'সংবাদ পছন্দ';
+
+  @override
+  String get profileLanguageTile => 'ভাষা';
+
+  @override
+  String get profileDistrictTile => 'জেলা';
+
+  @override
+  String get profileInterestsTile => 'আগ্রহ';
+
+  @override
+  String get profileNotificationsTile => 'বিজ্ঞপ্তি';
+
+  @override
+  String get profileAlertsTile => 'সতর্কতার পছন্দ';
+
+  @override
+  String get profileAlertsEnabled => 'এই অ্যাপে সতর্কতা সক্রিয়';
+
+  @override
+  String get profileAlertsDisabled => 'এই অ্যাপে সতর্কতা নিষ্ক্রিয়';
+
+  @override
+  String get profileAppearanceTile => 'উপস্থাপনা';
+
+  @override
+  String get profileThemeTile => 'থিম';
+
+  @override
+  String get profilePrivacySection => 'গোপনীয়তা ও সাহায্য';
+
+  @override
+  String get profilePrivacyTile => 'গোপনীয়তা নিয়ন্ত্রণ';
+
+  @override
+  String get profilePrivacySubtitle =>
+      'বর্তমান অ্যাপ নিয়ন্ত্রণ ও সাপোর্ট যোগাযোগ';
+
+  @override
+  String get profileHelpTile => 'সাহায্য';
+
+  @override
+  String get profileHelpSubtitle => 'সাপোর্টে যোগাযোগ করুন বা অ্যাপ তথ্য দেখুন';
+
+  @override
+  String get profileAccountSection => 'অ্যাকাউন্ট';
+
+  @override
+  String get profileSignInTile => 'সাইন ইন';
+
+  @override
+  String get profileSignInSubtitle =>
+      'সংরক্ষিত অ্যাকাউন্ট ফিচারের জন্য ইমেইল OTP ব্যবহার করুন';
+
+  @override
+  String get profileSignOutTile => 'সাইন আউট';
+
+  @override
+  String get profileSignOutSubtitle => 'এই ডিভাইস থেকে সক্রিয় অ্যাক্সেস সরায়';
+
+  @override
+  String get profileSignOutDialogTitle => 'সাইন আউট করবেন?';
+
+  @override
+  String get profileSignOutDialogContent =>
+      'এটি এই ডিভাইস থেকে সক্রিয় অ্যাকাউন্ট অ্যাক্সেস সরায়। স্থানীয় পছন্দগুলি থাকবে।';
+
+  @override
+  String get profileSignOutConfirm => 'সাইন আউট';
+
+  @override
+  String get profileGuestReader => 'অতিথি পাঠক';
+
+  @override
+  String get profileSignInPrompt => 'অ্যাকাউন্ট ফিচার সিঙ্ক করতে সাইন ইন করুন।';
+
+  @override
+  String get profileNotSelected => 'নির্বাচিত নয়';
+
+  @override
+  String get profileNoTopics => 'কোনো বিষয় নির্বাচিত নয়';
+
+  @override
+  String get profileThemeSystem => 'সিস্টেম ডিফল্ট';
+
+  @override
+  String get profileThemeLight => 'হালকা';
+
+  @override
+  String get profileThemeDark => 'গাড়';
+
+  @override
+  String get historyPageTitle => 'পড়ার ইতিহাস';
+
+  @override
+  String get historySignInTitle => 'ইতিহাস দেখতে সাইন ইন করুন';
+
+  @override
+  String get historySignInMessage =>
+      'সাইন ইন করলে আপনার পড়ার ইতিহাস সিঙ্ক হয়।';
+
+  @override
+  String get historySignInAction => 'সাইন ইন';
+
+  @override
+  String get historyLoadError => 'পড়ার ইতিহাস লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get historyEmptyTitle => 'এখনো কোনো পড়ার ইতিহাস নেই';
+
+  @override
+  String get historyEmptyMessage =>
+      'আপনি যে খবরগুলি খুলবেন সেগুলি এখানে দেখা যাবে।';
+
+  @override
+  String get historyExploreAction => 'খবর অন্বেষণ করুন';
+
+  @override
+  String get historyDefaultLabel => 'খবর';
+
+  @override
+  String get articleLoadingMessage => 'খবর লোড হচ্ছে';
+
+  @override
+  String get articleSavedSemantic => 'সংরক্ষিত';
+
+  @override
+  String get articleSaveSemantic => 'সংরক্ষণ করুন';
+
+  @override
+  String get articleMoreActionsSemantic => 'আরো অ্যাকশন';
+
+  @override
+  String get articleShareSemantic => 'শেয়ার করুন';
+
+  @override
+  String get articleSourceSemantic => 'উৎস লিঙ্ক খুলুন';
+
+  @override
+  String get articleReportSemantic => 'খবর রিপোর্ট করুন';
+
+  @override
+  String get articleReportDialogTitle => 'খবর রিপোর্ট করুন';
+
+  @override
+  String get articleReportDialogContent =>
+      'সম্পাদকীয় দল কেন এই খবর পর্যালোচনা করবে তা বেছে নিন।';
+
+  @override
+  String get articleReportOptionIncorrect => 'ভুল বা পুরানো';
+
+  @override
+  String get articleReportOptionHarmful => 'ক্ষতিকর বা বিভ্রান্তিকর';
+
+  @override
+  String articleReportConfirm(String reason) {
+    return 'রিপোর্ট নোট করা হয়েছে: $reason';
+  }
+
+  @override
+  String get articleOpenSourceTitle => 'বাহ্যিক উৎস খুলবেন?';
+
+  @override
+  String articleOpenSourceContent(String host) {
+    return 'এটি Way2News-এর বাইরে $host খুলবে। বাহ্যিক লিঙ্ক এই অ্যাপ দ্বারা পরিচালিত নয়।';
+  }
+
+  @override
+  String get articleOpenSourceAction => 'উৎস খুলুন';
+
+  @override
+  String get articleSourceLinkError => 'উৎস লিঙ্ক খুলতে পারেনি।';
+
+  @override
+  String get articleNoConnectionTitle => 'কোনো সংযোগ নেই';
+
+  @override
+  String get articleServerErrorTitle => 'সার্ভার ত্রুটি';
+
+  @override
+  String get articleTimeoutTitle => 'খবর সময়সীমা শেষ';
+
+  @override
+  String get articleUnavailableTitle => 'খবর অনুপলব্ধ';
+
+  @override
+  String get articleUnavailableMessage => 'এই খবর আর পাওয়া যাচ্ছে না।';
+
+  @override
+  String get articleBodySemantic => 'নিবন্ধ মূলভাগ';
+
+  @override
+  String get articleImageSemantic => 'নিবন্ধ ছবি';
+
+  @override
+  String get articleBreakingLabel => 'ব্রেকিং';
+
+  @override
+  String get articleMissingBody => 'এই নিবন্ধের পাঠ্য অনুপলব্ধ।';
+
+  @override
+  String get articleCloseTooltip => 'খবর বন্ধ করুন';
+
+  @override
+  String get articleTextSizeTooltip => 'পাঠ্যের আকার';
+
+  @override
+  String get searchPageTitle => 'অনুসন্ধান';
+
+  @override
+  String get searchInputSemantic => 'সংবাদ অনুসন্ধান';
+
+  @override
+  String get searchInputHint => 'বিষয়, জেলা বা শিরোনাম অনুসন্ধান করুন';
+
+  @override
+  String get searchInputSemanticLabel => 'সংবাদ অনুসন্ধান ইনপুট';
+
+  @override
+  String get searchTypeHint => 'ইংরেজি, বাংলা বা উভয়ে লিখুন।';
+
+  @override
+  String get searchSearchingNow => 'টাইপ করার সাথে সাথে অনুসন্ধান হচ্ছে…';
+
+  @override
+  String get searchCategoriesTitle => 'বিভাগসমূহ';
+
+  @override
+  String get searchCategoriesUnavailable => 'বিভাগগুলি এখন অনুপলব্ধ।';
+
+  @override
+  String searchResultsForQuery(String query) {
+    return '“$query” অনুসন্ধান করা হচ্ছে…';
+  }
+
+  @override
+  String get searchSuggestionsTitle => 'পরামর্শ';
+
+  @override
+  String searchSuggestionsHint(String query) {
+    return '“$query” খুঁজতে সার্চ চাপুন।';
+  }
+
+  @override
+  String get searchRecentTitle => 'সাম্প্রতিক অনুসন্ধান';
+
+  @override
+  String get searchNoRecentMessage =>
+      'অনুসন্ধান ব্যবহারের পরে আপনার অনুসন্ধানগুলি এখানে দেখা যাবে।';
+
+  @override
+  String get searchClearAll => 'সব মুছুন';
+
+  @override
+  String searchRecentItemSemantic(String query) {
+    return 'সাম্প্রতিক অনুসন্ধান $query';
+  }
+
+  @override
+  String get searchRemoveRecentSemantic => 'সাম্প্রতিক অনুসন্ধান সরান';
+
+  @override
+  String get searchDistrictTitle => 'জেলা';
+
+  @override
+  String get searchDistrictHint =>
+      'এখানে অনুসন্ধান করতে অনবোর্ডিং বা প্রোফাইলে একটি জেলা বেছে নিন।';
+
+  @override
+  String get searchResultsUnavailableTitle => 'অনুসন্ধান অনুপলব্ধ';
+
+  @override
+  String get searchResultsUnavailableMessage =>
+      'অনুসন্ধানের ফলাফল লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String searchNoResultsTitle(String query) {
+    return '“$query”-এর কোনো ফলাফল নেই';
+  }
+
+  @override
+  String get searchNoResultsMessage =>
+      'ছোট বাক্যাংশ চেষ্টা করুন, বানান পরীক্ষা করুন, বা জেলা বা বিভাগ খুঁজুন।';
+
+  @override
+  String searchNoResultsSemantic(String query) {
+    return '$query-এর জন্য কোনো ফলাফল নেই';
+  }
+
+  @override
+  String get commentInputReplyHint => 'একটি উত্তর লিখুন…';
+
+  @override
+  String get commentInputHint => 'একটি মন্তব্য যোগ করুন…';
+
+  @override
+  String get commentAddFailed => 'মন্তব্য যোগ করতে ব্যর্থ। আবার চেষ্টা করুন।';
+
+  @override
+  String get commentAnonymousAuthor => 'অজ্ঞাতনামা';
+
+  @override
+  String get commentAuthorBadge => 'লেখক';
+
+  @override
+  String get commentModeratedBadge => 'পর্যালোচনাধীন';
+
+  @override
+  String get commentModeratedMessage => 'এই মন্তব্যটি পর্যালোচনাধীন';
+
+  @override
+  String get commentReplyAction => 'উত্তর দিন';
+
+  @override
+  String commentReplyingTo(String user) {
+    return '$user-কে উত্তর দেওয়া হচ্ছে';
+  }
+
+  @override
+  String aboutVersionLabel(String version) {
+    return 'সংস্করণ $version';
+  }
+
+  @override
+  String get aboutTagline => 'আঞ্চলিক সংবাদ, আপনার জন্য তৈরি';
+
+  @override
+  String get aboutDescription =>
+      'Way2News আপনার ভাষায়, আপনার সম্প্রদায়ের জন্য বিশ্বস্ত স্থানীয় ও আঞ্চলিক সাংবাদিকতা পরিবেশন করে।';
+
+  @override
+  String get aboutSupportedLanguages => 'সমর্থিত ভাষা';
+
+  @override
+  String aboutCopyright(String year) {
+    return '© $year Way2News। সর্বস্বত্ব সংরক্ষিত।';
+  }
+
+  @override
+  String get settingsClearCacheDialogTitle => 'ক্যাশ মুছুন';
+
+  @override
+  String get settingsClearCacheDialogMessage =>
+      'এটি ক্যাশ করা নিবন্ধ ও ছবি সরাবে। আপনার বুকমার্ক ও পছন্দগুলি প্রভাবিত হবে না।';
+
+  @override
+  String get settingsClearCacheAction => 'মুছুন';
+
+  @override
+  String get settingsContactEmailValue => 'ইমেইল: support@way2news.com';
+
+  @override
+  String get settingsAutoplayTile => 'স্বয়ংক্রিয় প্লে';
+
+  @override
+  String get settingsParentalControlTile => 'অভিভাবকীয় নিয়ন্ত্রণ';
+
+  @override
+  String get settingsParentalControlDesc =>
+      'অভিভাবকীয় নিয়ন্ত্রণ চালু করলে আপত্তিজনক বিষয়বস্তু ব্লক হয়।';
+
+  @override
+  String get settingsTermsAndConditions => 'শর্তাবলী ও নিয়মকানুন';
+
+  @override
+  String get settingsLearnMore => 'Way2News সম্পর্কে আরো জানুন';
+
+  @override
+  String get settingsAppearanceTitle => 'উপস্থাপনা';
+
+  @override
+  String get settingsAppearanceDescription =>
+      'আপনার ডিভাইসে Way2News কীভাবে দেখাবে তা বেছে নিন।';
+
+  @override
+  String get settingsLanguagePageTitle => 'ভাষা';
+
+  @override
+  String get settingsLanguageUpdated => 'ভাষা আপডেট হয়েছে';
+
+  @override
+  String get settingsNotificationInfo =>
+      'বিজ্ঞপ্তি মিস হলে সব আপডেট পেতে এই পদক্ষেপগুলি অনুসরণ করুন।';
+
+  @override
+  String get settingsNotificationInfoControl =>
+      'এই অ্যাপ পছন্দ নিয়ন্ত্রণ করে। সিস্টেম অনুমতি OS দ্বারা পরিচালিত।';
+
+  @override
+  String get settingsClearDataControlInfo =>
+      'ধ্বংসাত্মক: ক্যাশ অবস্থা মুছে, অ্যাকাউন্ট বা পছন্দ নয়';
+
+  @override
+  String get settingsPrivacySummary =>
+      'বর্তমান ইন-অ্যাপ সারাংশ; নীতি অনুরোধের জন্য সাপোর্টে যোগাযোগ করুন';
+
+  @override
+  String get settingsSignOutDestructiveInfo =>
+      'ধ্বংসাত্মক: এই ডিভাইসে সক্রিয় অ্যাক্সেস সরায়';
+
+  @override
+  String get settingsSignOutDialogContent =>
+      'এটি এই ডিভাইস থেকে সক্রিয় অ্যাকাউন্ট অ্যাক্সেস সরায়। স্থানীয় পছন্দগুলি থাকবে।';
+
+  @override
+  String get settingsClearDataDialogContent =>
+      'এটি ক্যাশ অবস্থা ও ইন-মেমরি ছবি মুছে। অ্যাকাউন্ট ডেটা ও পছন্দ প্রভাবিত হয় না।';
+
+  @override
+  String get settingsContactSupportEmail => 'ইমেইল support@way2news.com';
+
+  @override
+  String get feedShareFailed => 'এই খবর শেয়ার করা যায়নি।';
+
+  @override
+  String get feedStorySaved => 'খবর সংরক্ষিত হয়েছে';
+
+  @override
+  String get feedStoryRemoved => 'খবর সংরক্ষিত থেকে সরানো হয়েছে';
+
+  @override
+  String get feedSaveError => 'সংরক্ষিত খবর আপডেট করা যায়নি।';
+
+  @override
+  String get feedReactionAdded => 'প্রতিক্রিয়া যোগ হয়েছে';
+
+  @override
+  String get feedReactionRemoved => 'প্রতিক্রিয়া সরানো হয়েছে';
+
+  @override
+  String get feedActionClose => 'বন্ধ করুন';
+
+  @override
+  String get feedActionBookmark => 'বুকমার্ক';
+
+  @override
+  String get feedActionRemoveBookmark => 'বুকমার্ক সরান';
+
+  @override
+  String get feedActionSaveOffline => 'অফলাইনে পড়তে সংরক্ষণ করুন';
+
+  @override
+  String get feedActionRemoveSaved => 'সংরক্ষিত থেকে সরান';
+
+  @override
+  String get feedSaveSemantic => 'খবর সংরক্ষণ করুন';
+
+  @override
+  String get feedRemoveSemantic => 'সংরক্ষিত খবর সরান';
+
+  @override
+  String get feedReadMoreLabel => 'আরো পড়ুন';
+
+  @override
+  String get feedReadMoreHint => 'সম্পূর্ণ খবরের জন্য \'আরো পড়ুন\' ট্যাপ করুন।';
+
+  @override
+  String get feedLoadingSummary => 'খবরের সারাংশ লোড হচ্ছে';
+
+  @override
+  String feedStoryCount(int current, int total) {
+    return 'খবর $current এর মধ্যে $total। পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন।';
+  }
+
+  @override
+  String get feedSwipeHint => 'পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন';
+
+  @override
+  String get feedGestureCoach =>
+      'পরবর্তী খবরের জন্য উপরে সোয়াইপ করুন। ফিড নিয়ন্ত্রণের জন্য শীর্ষ বার ব্যবহার করুন।';
+
+  @override
+  String feedImageUnavailableFor(String title) {
+    return '$title-এর ছবি নেই';
+  }
+
+  @override
+  String feedStoryImageFor(String title) {
+    return '$title-এর খবরের ছবি';
+  }
+
+  @override
+  String get feedNoImageLabel => 'কোনো ছবি নেই';
+
+  @override
+  String get feedLoadingStory => 'খবর লোড হচ্ছে';
+
+  @override
+  String get feedLoadingStories => 'খবর লোড হচ্ছে';
+
+  @override
+  String get feedJustNow => 'এইমাত্র';
+
+  @override
+  String get feedSourceVerified => 'যাচাইকৃত খবর';
+
+  @override
+  String get feedDismissTooltip => 'বাতিল করুন';
+
+  @override
+  String get feedRegenerateSummary => 'সারাংশ পুনরায় তৈরি করুন';
+
+  @override
+  String get feedBreakingLabel => 'ব্রেকিং';
+
+  @override
+  String get feedChangeLanguageSemantic => 'ভাষা পরিবর্তন করুন';
+
+  @override
+  String get feedRefreshStoriesSemantic => 'খবর রিফ্রেশ করুন';
+
+  @override
+  String feedAlertsUnreadSemantic(int count) {
+    return 'সতর্কতা, $countটি অপঠিত';
+  }
+
+  @override
+  String get feedAlertsSemantic => 'সতর্কতা';
+
+  @override
+  String get a11yDismiss => 'বাতিল করুন';
+
+  @override
+  String get a11yLoading => 'লোড হচ্ছে';
+
+  @override
+  String get a11yBookmarkSave => 'বুকমার্ক';
+
+  @override
+  String get a11yBookmarkRemove => 'বুকমার্ক সরান';
+
+  @override
+  String get a11yLike => 'পছন্দ';
+
+  @override
+  String get a11yUnlike => 'অপছন্দ';
+
+  @override
+  String a11yCategoryLabel(String label) {
+    return 'বিভাগ: $label';
+  }
+
+  @override
+  String get a11yVideoUnavailable => 'ভিডিও অনুপলব্ধ';
+
+  @override
+  String get a11yBreakingNewsOpen => 'ব্রেকিং খবর খুলুন';
+
+  @override
+  String get a11yBreakingNewsDismiss => 'ব্রেকিং খবর বাতিল করুন';
+
+  @override
+  String get a11yClearSearch => 'অনুসন্ধান মুছুন';
+
+  @override
+  String get a11ySearch => 'অনুসন্ধান';
+
+  @override
+  String get a11yPasswordShow => 'দেখান';
+
+  @override
+  String get a11yPasswordHide => 'লুকান';
+
+  @override
+  String get a11yButtonLoading => 'লোড হচ্ছে';
+
+  @override
+  String get a11yVerifiedSource => 'যাচাইকৃত';
+
+  @override
+  String a11ySourceMeta(String source) {
+    return 'উৎস $source';
+  }
+
+  @override
+  String a11yLocationMeta(String location) {
+    return 'অবস্থান $location';
+  }
+
+  @override
+  String a11yPublishedMeta(String time) {
+    return 'প্রকাশিত $time';
+  }
+
+  @override
+  String get a11yCommentShare => 'শেয়ার';
+
+  @override
+  String get a11yCommentListen => 'শুনুন';
+
+  @override
+  String get a11yCommentMore => 'আরো';
+
+  @override
+  String get a11yStoryComment => 'মন্তব্য';
 }
