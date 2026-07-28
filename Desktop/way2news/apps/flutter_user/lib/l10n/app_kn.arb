@@ -347,20 +347,20 @@
   "privacyYourControls": "ನಿಮ್ಮ ನಿಯಂತ್ರಣಗಳು",
   "privacyServiceOperation": "ಸೇವಾ ಕಾರ್ಯಾಚರಣೆ",
   "aboutTitle": "ಬಗ್ಗೆ",
-  "loginEmailRequired": "Email is required",
-  "loginPhoneNotSupported": "Phone sign-in is not available. Use your account email.",
-  "loginInvalidEmail": "Enter a valid email address",
-  "loginSendFailed": "We could not send a sign-in code. Check the email and try again.",
-  "loginBodyText": "We ask for your account email to send a one-time sign-in code. It helps protect your saved stories, alerts, and preferences.",
-  "loginEmailHelperText": "Use the email tied to your Way2News account.",
-  "loginContractNotice": "This build supports email OTP. Phone-number OTP is not enabled yet.",
-  "loginContractNoticeSemantic": "Email OTP is supported. Phone-number OTP is not enabled in this build.",
-  "loginPrivacyLink": "privacy controls",
-  "loginAboutLink": "app information",
-  "loginConsentPrefix": "By continuing, you agree to receive a one-time sign-in code. See ",
+  "loginEmailRequired": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ",
+  "loginPhoneNotSupported": "ಫೋನ್ ಸೈನ್-ಇನ್ ಲಭ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಖಾತೆ ಇಮೇಲ್ ಬಳಸಿ.",
+  "loginInvalidEmail": "ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ",
+  "loginSendFailed": "ಸೈನ್-ಇನ್ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "loginBodyText": "ಒಂದು-ಬಾರಿ ಸೈನ್-ಇನ್ ಕೋಡ್ ಕಳುಹಿಸಲು ನಾವು ನಿಮ್ಮ ಖಾತೆ ಇಮೇಲ್ ಕೇಳುತ್ತೇವೆ. ಇದು ನಿಮ್ಮ ಖಾತೆ ರಕ್ಷಿಸಲು ಮತ್ತು ಓದುವ ಇತಿಹಾಸ ಖಾಸಗಿಯಾಗಿಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+  "loginEmailHelperText": "ನಿಮ್ಮ Way2News ಖಾತೆಗೆ ಸಂಯೋಜಿತ ಇಮೇಲ್ ಬಳಸಿ.",
+  "loginContractNotice": "ಈ ಬಿಲ್ಡ್ ಇಮೇಲ್ OTP ಬೆಂಬಲಿಸುತ್ತದೆ. ಫೋನ್-ನಂಬರ್ OTP ಇನ್ನೂ ಸಕ್ರಿಯಗೊಳಿಸಿಲ್ಲ.",
+  "loginContractNoticeSemantic": "ಇಮೇಲ್ OTP ಬೆಂಬಲಿತ. ಫೋನ್-ನಂಬರ್ OTP ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸಿಲ್ಲ.",
+  "loginPrivacyLink": "ಗೌಪ್ಯತಾ ನಿಯಂತ್ರಣಗಳು",
+  "loginAboutLink": "ಅಪ್ಲಿಕೇಶನ್ ಮಾಹಿತಿ",
+  "loginConsentPrefix": "ಮುಂದುವರೆಯುವ ಮೂಲಕ, ಒಂದು-ಬಾರಿ ಸೈನ್-ಇನ್ ಕೋಡ್ ಸ್ವೀಕರಿಸಲು ನೀವು ಒಪ್ಪುತ್ತೀರಿ. ನೋಡಿ ",
   "loginConsentSuffix": ".",
-  "otpHeading": "Enter the 6-digit code",
-  "otpSentToEmail": "Sent to {email}",
+  "otpHeading": "6-ಅಂಕಿ ಕೋಡ್ ನಮೂದಿಸಿ",
+  "otpSentToEmail": "{email} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
   "@otpSentToEmail": {
     "placeholders": {
       "email": {
@@ -368,12 +368,12 @@
       }
     }
   },
-  "otpFieldLabel": "One-time code",
-  "otpFieldHint": "6 digits",
-  "otpExpiredPrimary": "Request a new code",
-  "otpVerifyPrimary": "Verify",
-  "otpSendingLabel": "Sending…",
-  "otpResendInLabel": "Resend in {seconds}s",
+  "otpFieldLabel": "ಒಂದು-ಬಾರಿ ಕೋಡ್",
+  "otpFieldHint": "6 ಅಂಕಿಗಳು",
+  "otpExpiredPrimary": "ಹೊಸ ಕೋಡ್ ಕೋರಿ",
+  "otpVerifyPrimary": "ಪರಿಶೀಲಿಸಿ",
+  "otpSendingLabel": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+  "otpResendInLabel": "{seconds}ಸೆ.ನಲ್ಲಿ ಮರಳಿ ಕಳುಹಿಸಿ",
   "@otpResendInLabel": {
     "placeholders": {
       "seconds": {
@@ -381,10 +381,10 @@
       }
     }
   },
-  "otpResendLabel": "Resend code",
-  "otpCodeHint": "If the code is not in your inbox, check spam or request a new code after the countdown. We never ask for your password here.",
-  "otpCodeExpiredStatus": "Code expired",
-  "otpExpiresInStatus": "Expires in {time}",
+  "otpResendLabel": "ಕೋಡ್ ಮರಳಿ ಕಳುಹಿಸಿ",
+  "otpCodeHint": "ಕೋಡ್ ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ, ಸ್ಪ್ಯಾಮ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಕೌಂಟ್‌ಡೌನ್ ನಂತರ ಹೊಸ ಕೋಡ್ ಕೋರಿ.",
+  "otpCodeExpiredStatus": "ಕೋಡ್ ಅವಧಿ ಮೀರಿದೆ",
+  "otpExpiresInStatus": "{time}ನಲ್ಲಿ ಅವಧಿ ಮೀರುತ್ತದೆ",
   "@otpExpiresInStatus": {
     "placeholders": {
       "time": {
@@ -392,7 +392,7 @@
       }
     }
   },
-  "otpResendAvailableInStatus": "Resend available in {seconds}s",
+  "otpResendAvailableInStatus": "{seconds}ಸೆ.ನಲ್ಲಿ ಮರಳಿ ಕಳುಹಿಸಲು ಲಭ್ಯ",
   "@otpResendAvailableInStatus": {
     "placeholders": {
       "seconds": {
@@ -400,8 +400,8 @@
       }
     }
   },
-  "otpResendAvailableStatus": "Resend available now",
-  "otpAttemptsStatus": "{count, plural, =0{No attempts yet} one{{count} attempt used} other{{count} attempts used}}",
+  "otpResendAvailableStatus": "ಈಗ ಮರಳಿ ಕಳುಹಿಸಲು ಲಭ್ಯ",
+  "otpAttemptsStatus": "{count, plural, =0{ಇನ್ನೂ ಯಾವ ಪ್ರಯತ್ನವೂ ಇಲ್ಲ} one{{count} ಪ್ರಯತ್ನ ಬಳಸಲಾಗಿದೆ} other{{count} ಪ್ರಯತ್ನಗಳು ಬಳಸಲಾಗಿದೆ}}",
   "@otpAttemptsStatus": {
     "placeholders": {
       "count": {
@@ -410,22 +410,22 @@
       }
     }
   },
-  "otpCodeExpiredError": "This code expired. Request a new code to continue.",
-  "otpCodeLengthError": "Enter the 6-digit code",
-  "otpCodeInvalidError": "That code did not work. Check the latest code and try again.",
-  "otpResendFailed": "We could not resend the code. Keep this email and try again.",
-  "routerResignIn": "Please sign in again to receive a new code.",
-  "navHome": "Home",
-  "navSearch": "Search",
-  "navAlerts": "Alerts",
-  "navSaved": "Saved",
-  "navProfile": "Profile",
-  "navHomeTab": "Home tab",
-  "navSearchTab": "Search tab",
-  "navAlertsTab": "Alerts tab",
-  "navSavedTab": "Saved stories tab",
-  "navProfileTab": "Profile tab",
-  "navAlertsUnread": "Alerts tab, {count} unread",
+  "otpCodeExpiredError": "ಈ ಕೋಡ್ ಅವಧಿ ಮೀರಿದೆ. ಮುಂದುವರೆಯಲು ಹೊಸ ಕೋಡ್ ಕೋರಿ.",
+  "otpCodeLengthError": "6-ಅಂಕಿ ಕೋಡ್ ನಮೂದಿಸಿ",
+  "otpCodeInvalidError": "ಆ ಕೋಡ್ ಕಾರ್ಯನಿರ್ವಹಿಸಲಿಲ್ಲ. ಇತ್ತೀಚಿನ ಕೋಡ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "otpResendFailed": "ಕೋಡ್ ಮರಳಿ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಈ ಇಮೇಲ್ ಉಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "routerResignIn": "ಹೊಸ ಕೋಡ್ ಪಡೆಯಲು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+  "navHome": "ಮುಖಪುಟ",
+  "navSearch": "ಹುಡುಕಿ",
+  "navAlerts": "ಎಚ್ಚರಿಕೆಗಳು",
+  "navSaved": "ಉಳಿಸಿದವು",
+  "navProfile": "ಪ್ರೊಫೈಲ್",
+  "navHomeTab": "ಮುಖಪುಟ ಟ್ಯಾಬ್",
+  "navSearchTab": "ಹುಡುಕಾಟ ಟ್ಯಾಬ್",
+  "navAlertsTab": "ಎಚ್ಚರಿಕೆಗಳು ಟ್ಯಾಬ್",
+  "navSavedTab": "ಉಳಿಸಿದ ಕಥೆಗಳ ಟ್ಯಾಬ್",
+  "navProfileTab": "ಪ್ರೊಫೈಲ್ ಟ್ಯಾಬ್",
+  "navAlertsUnread": "ಎಚ್ಚರಿಕೆಗಳು ಟ್ಯಾಬ್, {count} ಓದದ",
   "@navAlertsUnread": {
     "placeholders": {
       "count": {
@@ -433,27 +433,27 @@
       }
     }
   },
-  "offlineBannerMessage": "Offline — showing available stories",
-  "offlineBannerSemantic": "Offline. Showing available stories.",
-  "feedNoStoriesTitle": "No stories yet",
-  "feedNoStoriesMessage": "There are no stories for this feed right now. Refresh or try another topic.",
-  "feedRefreshAction": "Refresh",
-  "feedRetryAction": "Retry",
-  "feedOfflineTitle": "You are offline",
-  "feedOfflineMessage": "Connect to the internet to load the latest stories. Cached stories will appear here when available.",
-  "feedTimeoutTitle": "The feed timed out",
-  "feedTimeoutMessage": "The API did not respond in time. We are not showing demo stories as live news.",
-  "feedServerErrorTitle": "News service unavailable",
-  "feedServerErrorMessage": "The server returned an error. Try again in a moment.",
-  "feedErrorTitle": "Could not load stories",
-  "feedOfflineCacheNote": "Offline cache or sample content is clearly marked.",
-  "feedApiTimeoutNote": "API timeout — showing sample stories",
-  "feedServerUnavailableNote": "Server unavailable — showing marked sample stories only.",
-  "feedApiUnavailableNote": "API unavailable — showing marked sample stories only.",
-  "emptyBookmarksTitle": "No saved stories",
-  "emptyBookmarksMessage": "Bookmark stories to find them here later.",
-  "emptySearchTitle": "No results found",
-  "emptySearchQueryMessage": "Nothing matched “{query}”. Try different keywords.",
+  "offlineBannerMessage": "ಆಫ್‌ಲೈನ್ — ಲಭ್ಯ ಕಥೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+  "offlineBannerSemantic": "ಆಫ್‌ಲೈನ್. ಲಭ್ಯ ಕಥೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.",
+  "feedNoStoriesTitle": "ಇನ್ನೂ ಯಾವ ಕಥೆಗಳೂ ಇಲ್ಲ",
+  "feedNoStoriesMessage": "ಈ ಫೀಡ್‌ಗೆ ಈಗ ಯಾವ ಕಥೆಗಳೂ ಇಲ್ಲ. ರಿಫ್ರೆಶ್ ಮಾಡಿ ಅಥವಾ ಬೇರೆ ವಿಷಯ ಪ್ರಯತ್ನಿಸಿ.",
+  "feedRefreshAction": "ರಿಫ್ರೆಶ್",
+  "feedRetryAction": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "feedOfflineTitle": "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ",
+  "feedOfflineMessage": "ಇತ್ತೀಚಿನ ಕಥೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್‌ಗೆ ಸಂಪರ್ಕ ಸಾಧಿಸಿ. ಕ್ಯಾಶ್ ಕಥೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "feedTimeoutTitle": "ಫೀಡ್ ಸಮಯ ಮೀರಿದೆ",
+  "feedTimeoutMessage": "API ಸಮಯಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ. ಡೆಮೋ ಕಥೆಗಳನ್ನು ನೇರ ಸುದ್ದಿಯಾಗಿ ತೋರಿಸುತ್ತಿಲ್ಲ.",
+  "feedServerErrorTitle": "ಸುದ್ದಿ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ",
+  "feedServerErrorMessage": "ಸರ್ವರ್ ದೋಷ ನೀಡಿದೆ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "feedErrorTitle": "ಕಥೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ",
+  "feedOfflineCacheNote": "ಆಫ್‌ಲೈನ್ ಕ್ಯಾಶ್ ಅಥವಾ ಮಾದರಿ ವಿಷಯ ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾಗಿದೆ.",
+  "feedApiTimeoutNote": "API ಸಮಯ ಮೀರಿದೆ — ಮಾದರಿ ಕಥೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+  "feedServerUnavailableNote": "ಸರ್ವರ್ ಲಭ್ಯವಿಲ್ಲ — ಗುರುತಿಸಿದ ಮಾದರಿ ಕಥೆಗಳು ಮಾತ್ರ.",
+  "feedApiUnavailableNote": "API ಲಭ್ಯವಿಲ್ಲ — ಗುರುತಿಸಿದ ಮಾದರಿ ಕಥೆಗಳು ಮಾತ್ರ.",
+  "emptyBookmarksTitle": "ಯಾವ ಉಳಿಸಿದ ಕಥೆಗಳೂ ಇಲ್ಲ",
+  "emptyBookmarksMessage": "ನಂತರ ಇಲ್ಲಿ ಹುಡುಕಲು ಕಥೆಗಳನ್ನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ.",
+  "emptySearchTitle": "ಯಾವ ಫಲಿತಾಂಶಗಳೂ ಸಿಗಲಿಲ್ಲ",
+  "emptySearchQueryMessage": "“{query}” ಗೆ ಏನೂ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಬೇರೆ ಕೀವರ್ಡ್ ಪ್ರಯತ್ನಿಸಿ.",
   "@emptySearchQueryMessage": {
     "placeholders": {
       "query": {
@@ -461,104 +461,104 @@
       }
     }
   },
-  "emptySearchDefaultMessage": "Try searching for topics, places, or reporters.",
-  "emptyNotificationsTitle": "All caught up",
-  "emptyNotificationsMessage": "You have no new notifications.",
-  "emptyFeedTitle": "No stories yet",
-  "emptyFeedMessage": "Pull down to refresh or check back soon.",
-  "emptyCommentsTitle": "Start the conversation",
-  "emptyCommentsMessage": "Be the first to share your thoughts.",
-  "exploreNewsAction": "Explore news",
-  "addCommentAction": "Add comment",
-  "bookmarksPageTitle": "Saved Stories",
-  "bookmarksLoadingMessage": "Loading saved stories",
-  "bookmarksEmptyTitle": "No saved stories",
-  "bookmarksEmptyMessage": "Save stories to build a reading list. Offline reading appears only for stories with a cached copy.",
-  "bookmarksBrowseNews": "Browse news",
-  "bookmarksMissingTitle": "Saved stories unavailable",
-  "bookmarksMissingMessage": "Some saved stories may have expired or been removed. They are no longer available from the current content source.",
-  "bookmarksRefreshAction": "Refresh",
-  "bookmarksErrorTitle": "Saved stories unavailable",
-  "bookmarksErrorMessage": "We could not load saved stories. Please try again.",
-  "bookmarksRemovedMessage": "Removed from Saved",
-  "bookmarksUndoAction": "Undo",
-  "bookmarksSyncingMessage": "Syncing saved stories",
-  "bookmarksRetryMessage": "Try again to refresh saved story details.",
-  "bookmarksSavedStorySemantic": "Saved story",
-  "bookmarksRemoveSemantic": "Remove from Saved",
-  "notificationsPageTitle": "Alerts",
-  "notificationsMarkAllRead": "Mark all read",
-  "notificationsSignInTitle": "Sign in for alerts",
-  "notificationsSignInMessage": "Breaking news and digests are available after you sign in.",
-  "notificationsSignInAction": "Sign in",
-  "notificationsLoadingMessage": "Loading alerts",
-  "notificationsErrorTitle": "Alerts unavailable",
-  "notificationsEmptyTitle": "No alerts yet",
-  "notificationsEmptyMessage": "Breaking news and story updates will appear here after they are sent.",
-  "notificationsBrowseAction": "Browse news",
-  "notificationsUnreadSemantic": "Unread alert",
-  "notificationsReadSemantic": "Read alert",
-  "notificationsOpensSemantic": "Opens story",
-  "notificationsMarkReadSemantic": "Mark alert as read",
-  "notificationsTodayLabel": "Today",
-  "notificationsYesterdayLabel": "Yesterday",
-  "notificationsUnreadFilter": "Unread",
-  "notificationsRetrySyncAction": "Retry read sync",
-  "notificationsReadSyncUnavailable": "Read sync unavailable",
-  "notificationsSyncingRead": "Syncing read state",
-  "profilePageTitle": "Profile",
-  "profileSettingsSemantic": "Settings",
-  "profileNewsPreferences": "News preferences",
-  "profileLanguageTile": "Language",
-  "profileDistrictTile": "District",
-  "profileInterestsTile": "Interests",
-  "profileNotificationsTile": "Notifications",
-  "profileAlertsTile": "Alert preference",
-  "profileAlertsEnabled": "Alerts enabled in this app",
-  "profileAlertsDisabled": "Alerts disabled in this app",
-  "profileAppearanceTile": "Appearance",
-  "profileThemeTile": "Theme",
-  "profilePrivacySection": "Privacy and help",
-  "profilePrivacyTile": "Privacy controls",
-  "profilePrivacySubtitle": "Current app controls and support contact",
-  "profileHelpTile": "Help",
-  "profileHelpSubtitle": "Contact support or review app information",
-  "profileAccountSection": "Account",
-  "profileSignInTile": "Sign in",
-  "profileSignInSubtitle": "Use email OTP for saved account features",
-  "profileSignOutTile": "Sign out",
-  "profileSignOutSubtitle": "Removes active access on this device",
-  "profileSignOutDialogTitle": "Sign out?",
-  "profileSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "profileSignOutConfirm": "Sign out",
-  "profileGuestReader": "Guest reader",
-  "profileSignInPrompt": "Sign in to sync account features.",
-  "profileNotSelected": "Not selected",
-  "profileNoTopics": "No topics selected",
-  "profileThemeSystem": "System default",
-  "profileThemeLight": "Light",
-  "profileThemeDark": "Dark",
-  "historyPageTitle": "Reading history",
-  "historySignInTitle": "Sign in to view history",
-  "historySignInMessage": "Your reading history syncs when you sign in.",
-  "historySignInAction": "Sign in",
-  "historyLoadError": "Could not load reading history. Try again.",
-  "historyEmptyTitle": "No reading history yet",
-  "historyEmptyMessage": "Stories you open will show up here.",
-  "historyExploreAction": "Explore news",
-  "historyDefaultLabel": "Story",
-  "articleLoadingMessage": "Loading story",
-  "articleSavedSemantic": "Saved",
-  "articleSaveSemantic": "Save",
-  "articleMoreActionsSemantic": "More article actions",
-  "articleShareSemantic": "Share",
-  "articleSourceSemantic": "Open source link",
-  "articleReportSemantic": "Report story",
-  "articleReportDialogTitle": "Report story",
-  "articleReportDialogContent": "Choose why this story should be reviewed by the editorial team.",
-  "articleReportOptionIncorrect": "Incorrect or outdated",
-  "articleReportOptionHarmful": "Harmful or misleading",
-  "articleReportConfirm": "Report noted: {reason}",
+  "emptySearchDefaultMessage": "ವಿಷಯಗಳು, ಸ್ಥಳಗಳು, ಅಥವಾ ವರದಿಗಾರರನ್ನು ಹುಡುಕಲು ಪ್ರಯತ್ನಿಸಿ.",
+  "emptyNotificationsTitle": "ಎಲ್ಲವೂ ಓದಾಯಿತು",
+  "emptyNotificationsMessage": "ನಿಮಗೆ ಯಾವ ಹೊಸ ಅಧಿಸೂಚನೆಗಳೂ ಇಲ್ಲ.",
+  "emptyFeedTitle": "ಇನ್ನೂ ಯಾವ ಕಥೆಗಳೂ ಇಲ್ಲ",
+  "emptyFeedMessage": "ರಿಫ್ರೆಶ್ ಮಾಡಲು ಕೆಳಗೆ ಎಳೆಯಿರಿ ಅಥವಾ ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಮರಳಿ ಬನ್ನಿ.",
+  "emptyCommentsTitle": "ಸಂವಾದ ಪ್ರಾರಂಭಿಸಿ",
+  "emptyCommentsMessage": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಹಂಚಿಕೊಳ್ಳಲು ಮೊದಲಿಗರಾಗಿ.",
+  "exploreNewsAction": "ಸುದ್ದಿ ಅನ್ವೇಷಿಸಿ",
+  "addCommentAction": "ಕಾಮೆಂಟ್ ಸೇರಿಸಿ",
+  "bookmarksPageTitle": "ಉಳಿಸಿದ ಕಥೆಗಳು",
+  "bookmarksLoadingMessage": "ಉಳಿಸಿದ ಕಥೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "bookmarksEmptyTitle": "ಯಾವ ಉಳಿಸಿದ ಕಥೆಗಳೂ ಇಲ್ಲ",
+  "bookmarksEmptyMessage": "ಓದುವ ಪಟ್ಟಿ ತಯಾರಿಸಲು ಕಥೆಗಳನ್ನು ಉಳಿಸಿ. ಆಫ್‌ಲೈನ್ ಓದುವಿಕೆ ಕ್ಯಾಶ್ ಕಥೆಗಳಿಗೆ ಮಾತ್ರ.",
+  "bookmarksBrowseNews": "ಸುದ್ದಿ ನೋಡಿ",
+  "bookmarksMissingTitle": "ಉಳಿಸಿದ ಕಥೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+  "bookmarksMissingMessage": "ಕೆಲ ಉಳಿಸಿದ ಕಥೆಗಳು ಅವಧಿ ಮೀರಿರಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಲಾಗಿರಬಹುದು. ಅವು ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ.",
+  "bookmarksRefreshAction": "ರಿಫ್ರೆಶ್",
+  "bookmarksErrorTitle": "ಉಳಿಸಿದ ಕಥೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+  "bookmarksErrorMessage": "ಉಳಿಸಿದ ಕಥೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "bookmarksRemovedMessage": "ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "bookmarksUndoAction": "ರದ್ದುಗೊಳಿಸಿ",
+  "bookmarksSyncingMessage": "ಉಳಿಸಿದ ಕಥೆಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "bookmarksRetryMessage": "ಉಳಿಸಿದ ಕಥೆ ವಿವರ ರಿಫ್ರೆಶ್ ಮಾಡಲು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "bookmarksSavedStorySemantic": "ಉಳಿಸಿದ ಕಥೆ",
+  "bookmarksRemoveSemantic": "ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ",
+  "notificationsPageTitle": "ಎಚ್ಚರಿಕೆಗಳು",
+  "notificationsMarkAllRead": "ಎಲ್ಲ ಓದಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "notificationsSignInTitle": "ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "notificationsSignInMessage": "ಸೈನ್ ಇನ್ ಮಾಡಿದ ನಂತರ ಬ್ರೇಕಿಂಗ್ ಸುದ್ದಿ ಮತ್ತು ಡೈಜೆಸ್ಟ್ ಲಭ್ಯ.",
+  "notificationsSignInAction": "ಸೈನ್ ಇನ್",
+  "notificationsLoadingMessage": "ಎಚ್ಚರಿಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "notificationsErrorTitle": "ಎಚ್ಚರಿಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+  "notificationsEmptyTitle": "ಇನ್ನೂ ಯಾವ ಎಚ್ಚರಿಕೆಗಳೂ ಇಲ್ಲ",
+  "notificationsEmptyMessage": "ಕಳುಹಿಸಿದ ನಂತರ ಬ್ರೇಕಿಂಗ್ ಸುದ್ದಿ ಮತ್ತು ಕಥೆ ನವೀಕರಣಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "notificationsBrowseAction": "ಸುದ್ದಿ ನೋಡಿ",
+  "notificationsUnreadSemantic": "ಓದದ ಎಚ್ಚರಿಕೆ",
+  "notificationsReadSemantic": "ಓದಿದ ಎಚ್ಚರಿಕೆ",
+  "notificationsOpensSemantic": "ಕಥೆ ತೆರೆಯುತ್ತದೆ",
+  "notificationsMarkReadSemantic": "ಎಚ್ಚರಿಕೆ ಓದಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "notificationsTodayLabel": "ಇಂದು",
+  "notificationsYesterdayLabel": "ನಿನ್ನೆ",
+  "notificationsUnreadFilter": "ಓದದ",
+  "notificationsRetrySyncAction": "ಓದಿದ ಸಿಂಕ್ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "notificationsReadSyncUnavailable": "ಓದಿದ ಸಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ",
+  "notificationsSyncingRead": "ಓದಿದ ಸ್ಥಿತಿ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ",
+  "profilePageTitle": "ಪ್ರೊಫೈಲ್",
+  "profileSettingsSemantic": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "profileNewsPreferences": "ಸುದ್ದಿ ಆದ್ಯತೆಗಳು",
+  "profileLanguageTile": "ಭಾಷೆ",
+  "profileDistrictTile": "ಜಿಲ್ಲೆ",
+  "profileInterestsTile": "ಆಸಕ್ತಿಗಳು",
+  "profileNotificationsTile": "ಅಧಿಸೂಚನೆಗಳು",
+  "profileAlertsTile": "ಎಚ್ಚರಿಕೆ ಆದ್ಯತೆ",
+  "profileAlertsEnabled": "ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು ಸಕ್ರಿಯ",
+  "profileAlertsDisabled": "ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು ನಿಷ್ಕ್ರಿಯ",
+  "profileAppearanceTile": "ನೋಟ",
+  "profileThemeTile": "ಥೀಮ್",
+  "profilePrivacySection": "ಗೌಪ್ಯತೆ ಮತ್ತು ಸಹಾಯ",
+  "profilePrivacyTile": "ಗೌಪ್ಯತಾ ನಿಯಂತ್ರಣಗಳು",
+  "profilePrivacySubtitle": "ಪ್ರಸ್ತುತ ಅಪ್ಲಿಕೇಶನ್ ನಿಯಂತ್ರಣ ಮತ್ತು ಬೆಂಬಲ ಸಂಪರ್ಕ",
+  "profileHelpTile": "ಸಹಾಯ",
+  "profileHelpSubtitle": "ಬೆಂಬಲ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್ ಮಾಹಿತಿ ನೋಡಿ",
+  "profileAccountSection": "ಖಾತೆ",
+  "profileSignInTile": "ಸೈನ್ ಇನ್",
+  "profileSignInSubtitle": "ಉಳಿಸಿದ ಖಾತೆ ವೈಶಿಷ್ಟ್ಯಗಳಿಗೆ ಇಮೇಲ್ OTP ಬಳಸಿ",
+  "profileSignOutTile": "ಸೈನ್ ಔಟ್",
+  "profileSignOutSubtitle": "ಈ ಸಾಧನದಿಂದ ಸಕ್ರಿಯ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕುತ್ತದೆ",
+  "profileSignOutDialogTitle": "ಸೈನ್ ಔಟ್?",
+  "profileSignOutDialogContent": "ಈ ಸಾಧನದಿಂದ ಸಕ್ರಿಯ ಖಾತೆ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು ಉಳಿಯುತ್ತವೆ.",
+  "profileSignOutConfirm": "ಸೈನ್ ಔಟ್",
+  "profileGuestReader": "ಅತಿಥಿ ಓದುಗ",
+  "profileSignInPrompt": "ಖಾತೆ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+  "profileNotSelected": "ಆರಿಸಿಲ್ಲ",
+  "profileNoTopics": "ಯಾವ ವಿಷಯಗಳೂ ಆರಿಸಿಲ್ಲ",
+  "profileThemeSystem": "ಸಿಸ್ಟಮ್ ಡಿಫಾಲ್ಟ್",
+  "profileThemeLight": "ತಿಳಿ",
+  "profileThemeDark": "ಗಾಢ",
+  "historyPageTitle": "ಓದುವ ಇತಿಹಾಸ",
+  "historySignInTitle": "ಇತಿಹಾಸ ನೋಡಲು ಸೈನ್ ಇನ್",
+  "historySignInMessage": "ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ಓದುವ ಇತಿಹಾಸ ಸಿಂಕ್ ಆಗುತ್ತದೆ.",
+  "historySignInAction": "ಸೈನ್ ಇನ್",
+  "historyLoadError": "ಓದುವ ಇತಿಹಾಸ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "historyEmptyTitle": "ಇನ್ನೂ ಯಾವ ಓದುವ ಇತಿಹಾಸವೂ ಇಲ್ಲ",
+  "historyEmptyMessage": "ನೀವು ತೆರೆದ ಕಥೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "historyExploreAction": "ಸುದ್ದಿ ಅನ್ವೇಷಿಸಿ",
+  "historyDefaultLabel": "ಕಥೆ",
+  "articleLoadingMessage": "ಕಥೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "articleSavedSemantic": "ಉಳಿಸಲಾಗಿದೆ",
+  "articleSaveSemantic": "ಉಳಿಸಿ",
+  "articleMoreActionsSemantic": "ಇನ್ನಷ್ಟು ಲೇಖನ ಕ್ರಿಯೆಗಳು",
+  "articleShareSemantic": "ಹಂಚಿ",
+  "articleSourceSemantic": "ಮೂಲ ಲಿಂಕ್ ತೆರೆಯಿರಿ",
+  "articleReportSemantic": "ಕಥೆ ವರದಿ ಮಾಡಿ",
+  "articleReportDialogTitle": "ಕಥೆ ವರದಿ ಮಾಡಿ",
+  "articleReportDialogContent": "ಸಂಪಾದಕೀಯ ತಂಡ ಈ ಕಥೆ ಏಕೆ ಪರಿಶೀಲಿಸಬೇಕು ಎಂದು ಆರಿಸಿ.",
+  "articleReportOptionIncorrect": "ತಪ್ಪು ಅಥವಾ ಹಳೆಯ",
+  "articleReportOptionHarmful": "ಹಾನಿಕಾರಕ ಅಥವಾ ತಪ್ಪುದಾರಿ ಮಾಡುವ",
+  "articleReportConfirm": "ವರದಿ ನೋಂದಾಯಿಸಲಾಗಿದೆ: {reason}",
   "@articleReportConfirm": {
     "placeholders": {
       "reason": {
@@ -566,8 +566,8 @@
       }
     }
   },
-  "articleOpenSourceTitle": "Open external source?",
-  "articleOpenSourceContent": "This opens {host} outside Way2News. External links are not managed by this app.",
+  "articleOpenSourceTitle": "ಬಾಹ್ಯ ಮೂಲ ತೆರೆಯುವುದೇ?",
+  "articleOpenSourceContent": "ಇದು Way2News ಹೊರಗೆ {host} ತೆರೆಯುತ್ತದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -575,28 +575,28 @@
       }
     }
   },
-  "articleOpenSourceAction": "Open source",
-  "articleSourceLinkError": "Could not open the source link.",
-  "articleNoConnectionTitle": "No connection",
-  "articleServerErrorTitle": "Server error",
-  "articleTimeoutTitle": "Story timed out",
-  "articleUnavailableTitle": "Story unavailable",
-  "articleUnavailableMessage": "This story isn’t available anymore.",
-  "articleBodySemantic": "Article body",
-  "articleImageSemantic": "Article image",
-  "articleBreakingLabel": "Breaking",
-  "articleMissingBody": "Story text is unavailable for this article.",
-  "articleCloseTooltip": "Close story",
-  "articleTextSizeTooltip": "Reading text size",
-  "searchPageTitle": "Search",
-  "searchInputSemantic": "Search news",
-  "searchInputHint": "Search topics, districts, or headlines",
-  "searchInputSemanticLabel": "Search news input",
-  "searchTypeHint": "Type in English, Telugu, or both.",
-  "searchSearchingNow": "Searching as you type…",
-  "searchCategoriesTitle": "Categories",
-  "searchCategoriesUnavailable": "Categories are unavailable right now.",
-  "searchResultsForQuery": "Searching for “{query}”…",
+  "articleOpenSourceAction": "ಮೂಲ ತೆರೆಯಿರಿ",
+  "articleSourceLinkError": "ಮೂಲ ಲಿಂಕ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
+  "articleNoConnectionTitle": "ಸಂಪರ್ಕ ಇಲ್ಲ",
+  "articleServerErrorTitle": "ಸರ್ವರ್ ದೋಷ",
+  "articleTimeoutTitle": "ಕಥೆ ಸಮಯ ಮೀರಿದೆ",
+  "articleUnavailableTitle": "ಕಥೆ ಲಭ್ಯವಿಲ್ಲ",
+  "articleUnavailableMessage": "ಈ ಕಥೆ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ.",
+  "articleBodySemantic": "ಲೇಖನ ಮುಖ್ಯ ಭಾಗ",
+  "articleImageSemantic": "ಲೇಖನ ಚಿತ್ರ",
+  "articleBreakingLabel": "ಬ್ರೇಕಿಂಗ್",
+  "articleMissingBody": "ಈ ಲೇಖನಕ್ಕೆ ಕಥೆ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
+  "articleCloseTooltip": "ಕಥೆ ಮುಚ್ಚಿ",
+  "articleTextSizeTooltip": "ಓದುವ ಅಕ್ಷರ ಗಾತ್ರ",
+  "searchPageTitle": "ಹುಡುಕಿ",
+  "searchInputSemantic": "ಸುದ್ದಿ ಹುಡುಕಿ",
+  "searchInputHint": "ವಿಷಯಗಳು, ಜಿಲ್ಲೆಗಳು, ಅಥವಾ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಹುಡುಕಿ",
+  "searchInputSemanticLabel": "ಸುದ್ದಿ ಹುಡುಕಾಟ ಇನ್‌ಪುಟ್",
+  "searchTypeHint": "ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಅಥವಾ ಎರಡರಲ್ಲೂ ಟೈಪ್ ಮಾಡಿ.",
+  "searchSearchingNow": "ಟೈಪ್ ಮಾಡುತ್ತ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+  "searchCategoriesTitle": "ವಿಭಾಗಗಳು",
+  "searchCategoriesUnavailable": "ವಿಭಾಗಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ.",
+  "searchResultsForQuery": "“{query}” ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
   "@searchResultsForQuery": {
     "placeholders": {
       "query": {
@@ -604,8 +604,8 @@
       }
     }
   },
-  "searchSuggestionsTitle": "Suggestions",
-  "searchSuggestionsHint": "Press Search to look for “{query}”.",
+  "searchSuggestionsTitle": "ಸಲಹೆಗಳು",
+  "searchSuggestionsHint": "“{query}” ಹುಡುಕಲು ಹುಡುಕಿ ಒತ್ತಿ.",
   "@searchSuggestionsHint": {
     "placeholders": {
       "query": {
@@ -613,10 +613,10 @@
       }
     }
   },
-  "searchRecentTitle": "Recent searches",
-  "searchNoRecentMessage": "Your searches will appear here after you use Search.",
-  "searchClearAll": "Clear all",
-  "searchRecentItemSemantic": "Recent search {query}",
+  "searchRecentTitle": "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು",
+  "searchNoRecentMessage": "ಹುಡುಕಾಟ ಬಳಸಿದ ನಂತರ ನಿಮ್ಮ ಹುಡುಕಾಟಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "searchClearAll": "ಎಲ್ಲ ತೆರವುಗೊಳಿಸಿ",
+  "searchRecentItemSemantic": "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟ {query}",
   "@searchRecentItemSemantic": {
     "placeholders": {
       "query": {
@@ -624,12 +624,12 @@
       }
     }
   },
-  "searchRemoveRecentSemantic": "Remove recent search",
-  "searchDistrictTitle": "District",
-  "searchDistrictHint": "Choose a district in onboarding or profile to search it here.",
-  "searchResultsUnavailableTitle": "Search unavailable",
-  "searchResultsUnavailableMessage": "We could not load search results. Please try again.",
-  "searchNoResultsTitle": "No results for “{query}”",
+  "searchRemoveRecentSemantic": "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟ ತೆಗೆದುಹಾಕಿ",
+  "searchDistrictTitle": "ಜಿಲ್ಲೆ",
+  "searchDistrictHint": "ಇಲ್ಲಿ ಹುಡುಕಲು ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಅಥವಾ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಜಿಲ್ಲೆ ಆರಿಸಿ.",
+  "searchResultsUnavailableTitle": "ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ",
+  "searchResultsUnavailableMessage": "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "searchNoResultsTitle": "“{query}” ಗೆ ಯಾವ ಫಲಿತಾಂಶಗಳೂ ಇಲ್ಲ",
   "@searchNoResultsTitle": {
     "placeholders": {
       "query": {
@@ -637,8 +637,8 @@
       }
     }
   },
-  "searchNoResultsMessage": "Try a shorter phrase, check spelling, or search for a district, category, or broader topic.",
-  "searchNoResultsSemantic": "No search results for {query}",
+  "searchNoResultsMessage": "ಚಿಕ್ಕ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ, ಅಥವಾ ಜಿಲ್ಲೆ, ವಿಭಾಗ, ಅಥವಾ ವಿಶಾಲ ವಿಷಯ ಹುಡುಕಿ.",
+  "searchNoResultsSemantic": "{query} ಗೆ ಯಾವ ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳೂ ಇಲ್ಲ",
   "@searchNoResultsSemantic": {
     "placeholders": {
       "query": {
@@ -646,15 +646,15 @@
       }
     }
   },
-  "commentInputReplyHint": "Write a reply…",
-  "commentInputHint": "Add a comment…",
-  "commentAddFailed": "Failed to add comment. Please try again.",
-  "commentAnonymousAuthor": "Anonymous",
-  "commentAuthorBadge": "Author",
-  "commentModeratedBadge": "Moderated",
-  "commentModeratedMessage": "This comment is under review",
-  "commentReplyAction": "Reply",
-  "commentReplyingTo": "Replying to {user}",
+  "commentInputReplyHint": "ಉತ್ತರ ಬರೆಯಿರಿ…",
+  "commentInputHint": "ಕಾಮೆಂಟ್ ಸೇರಿಸಿ…",
+  "commentAddFailed": "ಕಾಮೆಂಟ್ ಸೇರಿಸಲು ವಿಫಲವಾಯಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "commentAnonymousAuthor": "ಅನಾಮಧೇಯ",
+  "commentAuthorBadge": "ಲೇಖಕ",
+  "commentModeratedBadge": "ನಿಯಂತ್ರಿಸಲಾಗಿದೆ",
+  "commentModeratedMessage": "ಈ ಕಾಮೆಂಟ್ ಪರಿಶೀಲನೆ ಅಡಿ ಇದೆ",
+  "commentReplyAction": "ಉತ್ತರಿಸಿ",
+  "commentReplyingTo": "{user} ಗೆ ಉತ್ತರಿಸುತ್ತಿದ್ದೀರಿ",
   "@commentReplyingTo": {
     "placeholders": {
       "user": {
@@ -662,7 +662,7 @@
       }
     }
   },
-  "aboutVersionLabel": "Version {version}",
+  "aboutVersionLabel": "ಆವೃತ್ತಿ {version}",
   "@aboutVersionLabel": {
     "placeholders": {
       "version": {
@@ -670,10 +670,10 @@
       }
     }
   },
-  "aboutTagline": "Regional news, built for you",
-  "aboutDescription": "Way2News delivers trusted local and regional journalism in your language, for your community.",
-  "aboutSupportedLanguages": "Supported languages",
-  "aboutCopyright": "© {year} Way2News. All rights reserved.",
+  "aboutTagline": "ಪ್ರಾದೇಶಿಕ ಸುದ್ದಿ, ನಿಮಗಾಗಿ",
+  "aboutDescription": "Way2News ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳೀಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಪತ್ರಿಕೋದ್ಯಮ ತಲುಪಿಸುತ್ತದೆ.",
+  "aboutSupportedLanguages": "ಬೆಂಬಲಿತ ಭಾಷೆಗಳು",
+  "aboutCopyright": "© {year} Way2News. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -681,44 +681,44 @@
       }
     }
   },
-  "settingsClearCacheDialogTitle": "Clear Cache",
-  "settingsClearCacheDialogMessage": "This will remove cached articles and images. Your bookmarks and preferences will be kept.",
-  "settingsClearCacheAction": "Clear",
+  "settingsClearCacheDialogTitle": "ಕ್ಯಾಶ್ ತೆರವುಗೊಳಿಸಿ",
+  "settingsClearCacheDialogMessage": "ಇದು ಕ್ಯಾಶ್ ಲೇಖನಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ಆದ್ಯತೆಗಳು ಪ್ರಭಾವಿತವಾಗುವುದಿಲ್ಲ.",
+  "settingsClearCacheAction": "ತೆರವುಗೊಳಿಸಿ",
   "settingsContactEmailValue": "Email: support@way2news.com",
-  "settingsAutoplayTile": "Auto-play",
-  "settingsParentalControlTile": "Parental Control",
-  "settingsParentalControlDesc": "Enabling parental controls blocks abusive content from your view.",
-  "settingsTermsAndConditions": "Terms & Conditions",
-  "settingsLearnMore": "Learn more about Way2News",
-  "settingsAppearanceTitle": "Appearance",
-  "settingsAppearanceDescription": "Choose how Way2News looks on your device.",
-  "settingsLanguagePageTitle": "Language",
-  "settingsLanguageUpdated": "Language updated",
-  "settingsNotificationInfo": "If you think you are missing notifications, follow these steps to receive all updates instantly.",
-  "settingsNotificationInfoControl": "Controls this app preference. System permission is managed by the OS.",
-  "settingsClearDataControlInfo": "Destructive: clears cache status, not account or preferences",
-  "settingsPrivacySummary": "Current in-app summary; contact support for policy requests",
-  "settingsSignOutDestructiveInfo": "Destructive: removes active access on this device",
-  "settingsSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "settingsClearDataDialogContent": "This clears cache status and in-memory images. Account data and preferences are not affected.",
+  "settingsAutoplayTile": "ಸ್ವಯಂ-ಪ್ಲೇ",
+  "settingsParentalControlTile": "ಪೋಷಕ ನಿಯಂತ್ರಣ",
+  "settingsParentalControlDesc": "ಪೋಷಕ ನಿಯಂತ್ರಣ ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ ಅಶ್ಲೀಲ ವಿಷಯ ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ.",
+  "settingsTermsAndConditions": "ನಿಯಮಗಳು & ಷರತ್ತುಗಳು",
+  "settingsLearnMore": "Way2News ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+  "settingsAppearanceTitle": "ನೋಟ",
+  "settingsAppearanceDescription": "Way2News ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಹೇಗೆ ಕಾಣಬೇಕು ಎಂದು ಆರಿಸಿ.",
+  "settingsLanguagePageTitle": "ಭಾಷೆ",
+  "settingsLanguageUpdated": "ಭಾಷೆ ನವೀಕರಿಸಲಾಗಿದೆ",
+  "settingsNotificationInfo": "ಅಧಿಸೂಚನೆಗಳು ತಪ್ಪಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದರೆ, ಎಲ್ಲ ನವೀಕರಣಗಳು ಪಡೆಯಲು ಈ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ.",
+  "settingsNotificationInfoControl": "ಈ ಅಪ್ಲಿಕೇಶನ್ ಆದ್ಯತೆ ನಿಯಂತ್ರಿಸುತ್ತದೆ. ಸಿಸ್ಟಮ್ ಅನುಮತಿ OS ನಿರ್ವಹಿಸುತ್ತದೆ.",
+  "settingsClearDataControlInfo": "ವಿನಾಶಕ: ಕ್ಯಾಶ್ ಸ್ಥಿತಿ ತೆರವು, ಖಾತೆ ಅಥವಾ ಆದ್ಯತೆಗಳಲ್ಲ",
+  "settingsPrivacySummary": "ಪ್ರಸ್ತುತ ಇನ್-ಅಪ್ ಸಾರಾಂಶ; ನೀತಿ ವಿನಂತಿಗಳಿಗೆ ಬೆಂಬಲ ಸಂಪರ್ಕಿಸಿ",
+  "settingsSignOutDestructiveInfo": "ವಿನಾಶಕ: ಈ ಸಾಧನದಲ್ಲಿ ಸಕ್ರಿಯ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ",
+  "settingsSignOutDialogContent": "ಈ ಸಾಧನದಿಂದ ಸಕ್ರಿಯ ಖಾತೆ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು ಉಳಿಯುತ್ತವೆ.",
+  "settingsClearDataDialogContent": "ಇದು ಕ್ಯಾಶ್ ಸ್ಥಿತಿ ಮತ್ತು ಮೆಮರಿ ಚಿತ್ರಗಳನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ. ಖಾತೆ ಡೇಟಾ ಮತ್ತು ಆದ್ಯತೆಗಳು ಪ್ರಭಾವಿತವಾಗುವುದಿಲ್ಲ.",
   "settingsContactSupportEmail": "Email support@way2news.com",
-  "feedShareFailed": "Could not share this story.",
-  "feedStorySaved": "Story saved",
-  "feedStoryRemoved": "Story removed from Saved",
-  "feedSaveError": "Could not update saved story.",
-  "feedReactionAdded": "Reaction added",
-  "feedReactionRemoved": "Reaction removed",
-  "feedActionClose": "Close",
-  "feedActionBookmark": "Bookmark",
-  "feedActionRemoveBookmark": "Remove Bookmark",
-  "feedActionSaveOffline": "Save to read offline",
-  "feedActionRemoveSaved": "Remove from saved",
-  "feedSaveSemantic": "Save story",
-  "feedRemoveSemantic": "Remove saved story",
-  "feedReadMoreLabel": "Read more",
-  "feedReadMoreHint": "Tap Read more for the full story.",
-  "feedLoadingSummary": "Loading story summary",
-  "feedStoryCount": "Story {current} of {total}. Swipe up for next story.",
+  "feedShareFailed": "ಈ ಕಥೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ.",
+  "feedStorySaved": "ಕಥೆ ಉಳಿಸಲಾಗಿದೆ",
+  "feedStoryRemoved": "ಉಳಿಸಿದವುಗಳಿಂದ ಕಥೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "feedSaveError": "ಉಳಿಸಿದ ಕಥೆ ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ.",
+  "feedReactionAdded": "ಪ್ರತಿಕ್ರಿಯೆ ಸೇರಿಸಲಾಗಿದೆ",
+  "feedReactionRemoved": "ಪ್ರತಿಕ್ರಿಯೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "feedActionClose": "ಮುಚ್ಚಿ",
+  "feedActionBookmark": "ಬುಕ್‌ಮಾರ್ಕ್",
+  "feedActionRemoveBookmark": "ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆದುಹಾಕಿ",
+  "feedActionSaveOffline": "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಲು ಉಳಿಸಿ",
+  "feedActionRemoveSaved": "ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆಹಾಕಿ",
+  "feedSaveSemantic": "ಕಥೆ ಉಳಿಸಿ",
+  "feedRemoveSemantic": "ಉಳಿಸಿದ ಕಥೆ ತೆಗೆದುಹಾಕಿ",
+  "feedReadMoreLabel": "ಇನ್ನಷ್ಟು ಓದಿ",
+  "feedReadMoreHint": "ಪೂರ್ಣ ಕಥೆಗೆ 'ಇನ್ನಷ್ಟು ಓದಿ' ಒತ್ತಿ.",
+  "feedLoadingSummary": "ಕಥೆ ಸಾರಾಂಶ ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "feedStoryCount": "ಕಥೆ {total}ರಲ್ಲಿ {current}. ಮುಂದಿನ ಕಥೆಗೆ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ.",
   "@feedStoryCount": {
     "placeholders": {
       "current": {
@@ -729,9 +729,9 @@
       }
     }
   },
-  "feedSwipeHint": "Swipe up for next story",
-  "feedGestureCoach": "Swipe up for the next story. Use the top bar for feed controls.",
-  "feedImageUnavailableFor": "Image unavailable for {title}",
+  "feedSwipeHint": "ಮುಂದಿನ ಕಥೆಗೆ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ",
+  "feedGestureCoach": "ಮುಂದಿನ ಕಥೆಗೆ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಫೀಡ್ ನಿಯಂತ್ರಣಕ್ಕೆ ಮೇಲಿನ ಬಾರ್ ಬಳಸಿ.",
+  "feedImageUnavailableFor": "{title} ಗೆ ಚಿತ್ರ ಲಭ್ಯವಿಲ್ಲ",
   "@feedImageUnavailableFor": {
     "placeholders": {
       "title": {
@@ -739,7 +739,7 @@
       }
     }
   },
-  "feedStoryImageFor": "Story image for {title}",
+  "feedStoryImageFor": "{title} ಗೆ ಕಥೆ ಚಿತ್ರ",
   "@feedStoryImageFor": {
     "placeholders": {
       "title": {
@@ -747,17 +747,17 @@
       }
     }
   },
-  "feedNoImageLabel": "No image available",
-  "feedLoadingStory": "Loading story",
-  "feedLoadingStories": "Loading stories",
-  "feedJustNow": "Just now",
-  "feedSourceVerified": "Verified story",
-  "feedDismissTooltip": "Dismiss",
-  "feedRegenerateSummary": "Regenerate summary",
-  "feedBreakingLabel": "Breaking",
-  "feedChangeLanguageSemantic": "Change language",
-  "feedRefreshStoriesSemantic": "Refresh stories",
-  "feedAlertsUnreadSemantic": "Alerts, {count} unread",
+  "feedNoImageLabel": "ಯಾವ ಚಿತ್ರವೂ ಲಭ್ಯವಿಲ್ಲ",
+  "feedLoadingStory": "ಕಥೆ ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "feedLoadingStories": "ಕಥೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "feedJustNow": "ಈಗಷ್ಟೇ",
+  "feedSourceVerified": "ಪರಿಶೀಲಿಸಿದ ಕಥೆ",
+  "feedDismissTooltip": "ವಜಾ ಮಾಡಿ",
+  "feedRegenerateSummary": "ಸಾರಾಂಶ ಮರುಉತ್ಪಾದಿಸಿ",
+  "feedBreakingLabel": "ಬ್ರೇಕಿಂಗ್",
+  "feedChangeLanguageSemantic": "ಭಾಷೆ ಬದಲಿಸಿ",
+  "feedRefreshStoriesSemantic": "ಕಥೆಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+  "feedAlertsUnreadSemantic": "ಎಚ್ಚರಿಕೆಗಳು, {count} ಓದದ",
   "@feedAlertsUnreadSemantic": {
     "placeholders": {
       "count": {
@@ -765,14 +765,14 @@
       }
     }
   },
-  "feedAlertsSemantic": "Alerts",
-  "a11yDismiss": "Dismiss",
-  "a11yLoading": "Loading",
-  "a11yBookmarkSave": "Bookmark",
-  "a11yBookmarkRemove": "Remove bookmark",
-  "a11yLike": "Like",
-  "a11yUnlike": "Unlike",
-  "a11yCategoryLabel": "Category: {label}",
+  "feedAlertsSemantic": "ಎಚ್ಚರಿಕೆಗಳು",
+  "a11yDismiss": "ವಜಾ ಮಾಡಿ",
+  "a11yLoading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "a11yBookmarkSave": "ಬುಕ್‌ಮಾರ್ಕ್",
+  "a11yBookmarkRemove": "ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆದುಹಾಕಿ",
+  "a11yLike": "ಇಷ್ಟ",
+  "a11yUnlike": "ಇಷ್ಟವಿಲ್ಲ",
+  "a11yCategoryLabel": "ವಿಭಾಗ: {label}",
   "@a11yCategoryLabel": {
     "placeholders": {
       "label": {
@@ -780,16 +780,16 @@
       }
     }
   },
-  "a11yVideoUnavailable": "Video unavailable",
-  "a11yBreakingNewsOpen": "Open breaking story",
-  "a11yBreakingNewsDismiss": "Dismiss breaking story",
-  "a11yClearSearch": "Clear search",
-  "a11ySearch": "Search",
-  "a11yPasswordShow": "Show",
-  "a11yPasswordHide": "Hide",
-  "a11yButtonLoading": "Loading",
-  "a11yVerifiedSource": "Verified",
-  "a11ySourceMeta": "Source {source}",
+  "a11yVideoUnavailable": "ವಿಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ",
+  "a11yBreakingNewsOpen": "ಬ್ರೇಕಿಂಗ್ ಕಥೆ ತೆರೆಯಿರಿ",
+  "a11yBreakingNewsDismiss": "ಬ್ರೇಕಿಂಗ್ ಕಥೆ ವಜಾ ಮಾಡಿ",
+  "a11yClearSearch": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
+  "a11ySearch": "ಹುಡುಕಿ",
+  "a11yPasswordShow": "ತೋರಿಸಿ",
+  "a11yPasswordHide": "ಮರೆಮಾಡಿ",
+  "a11yButtonLoading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "a11yVerifiedSource": "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+  "a11ySourceMeta": "ಮೂಲ {source}",
   "@a11ySourceMeta": {
     "placeholders": {
       "source": {
@@ -797,7 +797,7 @@
       }
     }
   },
-  "a11yLocationMeta": "Location {location}",
+  "a11yLocationMeta": "ಸ್ಥಳ {location}",
   "@a11yLocationMeta": {
     "placeholders": {
       "location": {
@@ -805,7 +805,7 @@
       }
     }
   },
-  "a11yPublishedMeta": "Published {time}",
+  "a11yPublishedMeta": "ಪ್ರಕಟಿಸಲಾಗಿದೆ {time}",
   "@a11yPublishedMeta": {
     "placeholders": {
       "time": {
@@ -813,8 +813,8 @@
       }
     }
   },
-  "a11yCommentShare": "Share",
-  "a11yCommentListen": "Listen",
-  "a11yCommentMore": "More",
-  "a11yStoryComment": "Comment"
+  "a11yCommentShare": "ಹಂಚಿ",
+  "a11yCommentListen": "ಕೇಳಿ",
+  "a11yCommentMore": "ಇನ್ನಷ್ಟು",
+  "a11yStoryComment": "ಕಾಮೆಂಟ್"
 }

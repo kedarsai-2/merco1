@@ -347,20 +347,20 @@
   "privacyYourControls": "നിങ്ങളുടെ നിയന്ത്രണങ്ങൾ",
   "privacyServiceOperation": "സേവന പ്രവർത്തനം",
   "aboutTitle": "കുറിച്ച്",
-  "loginEmailRequired": "Email is required",
-  "loginPhoneNotSupported": "Phone sign-in is not available. Use your account email.",
-  "loginInvalidEmail": "Enter a valid email address",
-  "loginSendFailed": "We could not send a sign-in code. Check the email and try again.",
-  "loginBodyText": "We ask for your account email to send a one-time sign-in code. It helps protect your saved stories, alerts, and preferences.",
-  "loginEmailHelperText": "Use the email tied to your Way2News account.",
-  "loginContractNotice": "This build supports email OTP. Phone-number OTP is not enabled yet.",
-  "loginContractNoticeSemantic": "Email OTP is supported. Phone-number OTP is not enabled in this build.",
-  "loginPrivacyLink": "privacy controls",
-  "loginAboutLink": "app information",
-  "loginConsentPrefix": "By continuing, you agree to receive a one-time sign-in code. See ",
+  "loginEmailRequired": "ഇമെയിൽ ആവശ്യമാണ്",
+  "loginPhoneNotSupported": "ഫോൺ സൈൻ-ഇൻ ലഭ്യമല്ല. നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ ഉപയോഗിക്കൂ.",
+  "loginInvalidEmail": "സാധുവായ ഇമെയിൽ വിലാസം നൽകൂ",
+  "loginSendFailed": "സൈൻ-ഇൻ കോഡ് അയക്കാൻ കഴിഞ്ഞില്ല. ഇമെയിൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.",
+  "loginBodyText": "ഒറ്റത്തവണ സൈൻ-ഇൻ കോഡ് അയക്കാൻ ഞങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ ആവശ്യപ്പെടുന്നു. ഇത് നിങ്ങളുടെ അക്കൗണ്ട് സംരക്ഷിക്കാനും വായനാ ചരിത്രം സ്വകാര്യമായി സൂക്ഷിക്കാനും സഹായിക്കുന്നു.",
+  "loginEmailHelperText": "നിങ്ങളുടെ Way2News അക്കൗണ്ടുമായി ബന്ധിപ്പിച്ച ഇമെയിൽ ഉപയോഗിക്കൂ.",
+  "loginContractNotice": "ഈ ബിൽഡ് ഇമെയിൽ OTP പിന്തുണയ്ക്കുന്നു. ഫോൺ-നമ്പർ OTP ഇതുവരെ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.",
+  "loginContractNoticeSemantic": "ഇമെയിൽ OTP പിന്തുണയ്ക്കുന്നു. ഈ ബിൽഡിൽ ഫോൺ-നമ്പർ OTP പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.",
+  "loginPrivacyLink": "സ്വകാര്യതാ നിയന്ത്രണങ്ങൾ",
+  "loginAboutLink": "ആപ്പ് വിവരം",
+  "loginConsentPrefix": "തുടരുന്നതിലൂടെ, ഒറ്റത്തവണ സൈൻ-ഇൻ കോഡ് സ്വീകരിക്കാൻ നിങ്ങൾ സമ്മതിക്കുന്നു. കാണുക ",
   "loginConsentSuffix": ".",
-  "otpHeading": "Enter the 6-digit code",
-  "otpSentToEmail": "Sent to {email}",
+  "otpHeading": "6 അക്ക കോഡ് നൽകൂ",
+  "otpSentToEmail": "{email} ലേക്ക് അയച്ചു",
   "@otpSentToEmail": {
     "placeholders": {
       "email": {
@@ -368,12 +368,12 @@
       }
     }
   },
-  "otpFieldLabel": "One-time code",
-  "otpFieldHint": "6 digits",
-  "otpExpiredPrimary": "Request a new code",
-  "otpVerifyPrimary": "Verify",
-  "otpSendingLabel": "Sending…",
-  "otpResendInLabel": "Resend in {seconds}s",
+  "otpFieldLabel": "ഒറ്റത്തവണ കോഡ്",
+  "otpFieldHint": "6 അക്കങ്ങൾ",
+  "otpExpiredPrimary": "പുതിയ കോഡ് അഭ്യർത്ഥിക്കൂ",
+  "otpVerifyPrimary": "സ്ഥിരീകരിക്കൂ",
+  "otpSendingLabel": "അയക്കുന്നു…",
+  "otpResendInLabel": "{seconds}സെ. ൽ വീണ്ടും അയക്കൂ",
   "@otpResendInLabel": {
     "placeholders": {
       "seconds": {
@@ -381,10 +381,10 @@
       }
     }
   },
-  "otpResendLabel": "Resend code",
-  "otpCodeHint": "If the code is not in your inbox, check spam or request a new code after the countdown. We never ask for your password here.",
-  "otpCodeExpiredStatus": "Code expired",
-  "otpExpiresInStatus": "Expires in {time}",
+  "otpResendLabel": "കോഡ് വീണ്ടും അയക്കൂ",
+  "otpCodeHint": "കോഡ് ഇൻബോക്സിൽ ഇല്ലെങ്കിൽ, സ്പാം പരിശോധിക്കൂ അല്ലെങ്കിൽ കൗണ്ട്ഡൗൺ കഴിഞ്ഞ് പുതിയ കോഡ് അഭ്യർത്ഥിക്കൂ.",
+  "otpCodeExpiredStatus": "കോഡ് കാലഹരണപ്പെട്ടു",
+  "otpExpiresInStatus": "{time} ൽ കാലഹരണപ്പെടും",
   "@otpExpiresInStatus": {
     "placeholders": {
       "time": {
@@ -392,7 +392,7 @@
       }
     }
   },
-  "otpResendAvailableInStatus": "Resend available in {seconds}s",
+  "otpResendAvailableInStatus": "{seconds}സെ. ൽ വീണ്ടും അയക്കാൻ ലഭ്യം",
   "@otpResendAvailableInStatus": {
     "placeholders": {
       "seconds": {
@@ -400,8 +400,8 @@
       }
     }
   },
-  "otpResendAvailableStatus": "Resend available now",
-  "otpAttemptsStatus": "{count, plural, =0{No attempts yet} one{{count} attempt used} other{{count} attempts used}}",
+  "otpResendAvailableStatus": "ഇപ്പോൾ വീണ്ടും അയക്കാൻ ലഭ്യം",
+  "otpAttemptsStatus": "{count, plural, =0{ഇനിയും ഒരു ശ്രമവും ഇല്ല} one{{count} ശ്രമം ഉപയോഗിച്ചു} other{{count} ശ്രമങ്ങൾ ഉപയോഗിച്ചു}}",
   "@otpAttemptsStatus": {
     "placeholders": {
       "count": {
@@ -410,22 +410,22 @@
       }
     }
   },
-  "otpCodeExpiredError": "This code expired. Request a new code to continue.",
-  "otpCodeLengthError": "Enter the 6-digit code",
-  "otpCodeInvalidError": "That code did not work. Check the latest code and try again.",
-  "otpResendFailed": "We could not resend the code. Keep this email and try again.",
-  "routerResignIn": "Please sign in again to receive a new code.",
-  "navHome": "Home",
-  "navSearch": "Search",
-  "navAlerts": "Alerts",
-  "navSaved": "Saved",
-  "navProfile": "Profile",
-  "navHomeTab": "Home tab",
-  "navSearchTab": "Search tab",
-  "navAlertsTab": "Alerts tab",
-  "navSavedTab": "Saved stories tab",
-  "navProfileTab": "Profile tab",
-  "navAlertsUnread": "Alerts tab, {count} unread",
+  "otpCodeExpiredError": "ഈ കോഡ് കാലഹരണപ്പെട്ടു. തുടരാൻ പുതിയ കോഡ് അഭ്യർത്ഥിക്കൂ.",
+  "otpCodeLengthError": "6 അക്ക കോഡ് നൽകൂ",
+  "otpCodeInvalidError": "ആ കോഡ് പ്രവർത്തിച്ചില്ല. ഏറ്റവും പുതിയ കോഡ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.",
+  "otpResendFailed": "കോഡ് വീണ്ടും അയക്കാൻ കഴിഞ്ഞില്ല. ഈ ഇമെയിൽ സൂക്ഷിക്കൂ, വീണ്ടും ശ്രമിക്കൂ.",
+  "routerResignIn": "പുതിയ കോഡ് ലഭിക്കാൻ വീണ്ടും സൈൻ ഇൻ ചെയ്യൂ.",
+  "navHome": "ഹോം",
+  "navSearch": "തിരയൂ",
+  "navAlerts": "അലേർട്ടുകൾ",
+  "navSaved": "സംരക്ഷിച്ചത്",
+  "navProfile": "പ്രൊഫൈൽ",
+  "navHomeTab": "ഹോം ടാബ്",
+  "navSearchTab": "തിരയൽ ടാബ്",
+  "navAlertsTab": "അലേർട്ടുകൾ ടാബ്",
+  "navSavedTab": "സംരക്ഷിച്ച കഥകൾ ടാബ്",
+  "navProfileTab": "പ്രൊഫൈൽ ടാബ്",
+  "navAlertsUnread": "അലേർട്ടുകൾ ടാബ്, {count} വായിക്കാത്തത്",
   "@navAlertsUnread": {
     "placeholders": {
       "count": {
@@ -433,27 +433,27 @@
       }
     }
   },
-  "offlineBannerMessage": "Offline — showing available stories",
-  "offlineBannerSemantic": "Offline. Showing available stories.",
-  "feedNoStoriesTitle": "No stories yet",
-  "feedNoStoriesMessage": "There are no stories for this feed right now. Refresh or try another topic.",
-  "feedRefreshAction": "Refresh",
-  "feedRetryAction": "Retry",
-  "feedOfflineTitle": "You are offline",
-  "feedOfflineMessage": "Connect to the internet to load the latest stories. Cached stories will appear here when available.",
-  "feedTimeoutTitle": "The feed timed out",
-  "feedTimeoutMessage": "The API did not respond in time. We are not showing demo stories as live news.",
-  "feedServerErrorTitle": "News service unavailable",
-  "feedServerErrorMessage": "The server returned an error. Try again in a moment.",
-  "feedErrorTitle": "Could not load stories",
-  "feedOfflineCacheNote": "Offline cache or sample content is clearly marked.",
-  "feedApiTimeoutNote": "API timeout — showing sample stories",
-  "feedServerUnavailableNote": "Server unavailable — showing marked sample stories only.",
-  "feedApiUnavailableNote": "API unavailable — showing marked sample stories only.",
-  "emptyBookmarksTitle": "No saved stories",
-  "emptyBookmarksMessage": "Bookmark stories to find them here later.",
-  "emptySearchTitle": "No results found",
-  "emptySearchQueryMessage": "Nothing matched “{query}”. Try different keywords.",
+  "offlineBannerMessage": "ഓഫ്‌ലൈൻ — ലഭ്യമായ കഥകൾ കാണിക്കുന്നു",
+  "offlineBannerSemantic": "ഓഫ്‌ലൈൻ. ലഭ്യമായ കഥകൾ കാണിക്കുന്നു.",
+  "feedNoStoriesTitle": "ഇതുവരെ കഥകളൊന്നുമില്ല",
+  "feedNoStoriesMessage": "ഈ ഫീഡിൽ ഇപ്പോൾ കഥകളൊന്നുമില്ല. പുതുക്കൂ അല്ലെങ്കിൽ മറ്റൊരു വിഷയം ശ്രമിക്കൂ.",
+  "feedRefreshAction": "പുതുക്കൂ",
+  "feedRetryAction": "വീണ്ടും ശ്രമിക്കൂ",
+  "feedOfflineTitle": "നിങ്ങൾ ഓഫ്‌ലൈൻ ആണ്",
+  "feedOfflineMessage": "ഏറ്റവും പുതിയ കഥകൾ ലോഡ് ചെയ്യാൻ ഇന്റർനെറ്റിലേക്ക് ബന്ധിപ്പിക്കൂ. കാഷ്ഡ് കഥകൾ ഇവിടെ കാണിക്കും.",
+  "feedTimeoutTitle": "ഫീഡ് സമയ പരിധി കഴിഞ്ഞു",
+  "feedTimeoutMessage": "API സമയത്ത് പ്രതികരിച്ചില്ല. ഡെമോ കഥകൾ തത്സമയ വാർത്തകളായി കാണിക്കുന്നില്ല.",
+  "feedServerErrorTitle": "വാർത്താ സേവനം ലഭ്യമല്ല",
+  "feedServerErrorMessage": "സർവർ ഒരു പിശക് നൽകി. ഒരു നിമിഷത്തിൽ വീണ്ടും ശ്രമിക്കൂ.",
+  "feedErrorTitle": "കഥകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല",
+  "feedOfflineCacheNote": "ഓഫ്‌ലൈൻ കാഷ് അല്ലെങ്കിൽ സാമ്പിൾ ഉള്ളടക്കം വ്യക്തമായി അടയാളപ്പെടുത്തിയിട്ടുണ്ട്.",
+  "feedApiTimeoutNote": "API സമയ പരിധി കഴിഞ്ഞു — സാമ്പിൾ കഥകൾ കാണിക്കുന്നു",
+  "feedServerUnavailableNote": "സർവർ ലഭ്യമല്ല — അടയാളപ്പെടുത്തിയ സാമ്പിൾ കഥകൾ മാത്രം.",
+  "feedApiUnavailableNote": "API ലഭ്യമല്ല — അടയാളപ്പെടുത്തിയ സാമ്പിൾ കഥകൾ മാത്രം.",
+  "emptyBookmarksTitle": "സംരക്ഷിച്ച കഥകളൊന്നുമില്ല",
+  "emptyBookmarksMessage": "പിന്നീട് ഇവിടെ കണ്ടെത്താൻ കഥകൾ ബുക്ക്‌മാർക്ക് ചെയ്യൂ.",
+  "emptySearchTitle": "ഫലങ്ങളൊന്നും കിട്ടിയില്ല",
+  "emptySearchQueryMessage": "“{query}” ന് ഒന്നും പൊരുത്തപ്പെട്ടില്ല. വ്യത്യസ്ത കീവേഡുകൾ ശ്രമിക്കൂ.",
   "@emptySearchQueryMessage": {
     "placeholders": {
       "query": {
@@ -461,104 +461,104 @@
       }
     }
   },
-  "emptySearchDefaultMessage": "Try searching for topics, places, or reporters.",
-  "emptyNotificationsTitle": "All caught up",
-  "emptyNotificationsMessage": "You have no new notifications.",
-  "emptyFeedTitle": "No stories yet",
-  "emptyFeedMessage": "Pull down to refresh or check back soon.",
-  "emptyCommentsTitle": "Start the conversation",
-  "emptyCommentsMessage": "Be the first to share your thoughts.",
-  "exploreNewsAction": "Explore news",
-  "addCommentAction": "Add comment",
-  "bookmarksPageTitle": "Saved Stories",
-  "bookmarksLoadingMessage": "Loading saved stories",
-  "bookmarksEmptyTitle": "No saved stories",
-  "bookmarksEmptyMessage": "Save stories to build a reading list. Offline reading appears only for stories with a cached copy.",
-  "bookmarksBrowseNews": "Browse news",
-  "bookmarksMissingTitle": "Saved stories unavailable",
-  "bookmarksMissingMessage": "Some saved stories may have expired or been removed. They are no longer available from the current content source.",
-  "bookmarksRefreshAction": "Refresh",
-  "bookmarksErrorTitle": "Saved stories unavailable",
-  "bookmarksErrorMessage": "We could not load saved stories. Please try again.",
-  "bookmarksRemovedMessage": "Removed from Saved",
-  "bookmarksUndoAction": "Undo",
-  "bookmarksSyncingMessage": "Syncing saved stories",
-  "bookmarksRetryMessage": "Try again to refresh saved story details.",
-  "bookmarksSavedStorySemantic": "Saved story",
-  "bookmarksRemoveSemantic": "Remove from Saved",
-  "notificationsPageTitle": "Alerts",
-  "notificationsMarkAllRead": "Mark all read",
-  "notificationsSignInTitle": "Sign in for alerts",
-  "notificationsSignInMessage": "Breaking news and digests are available after you sign in.",
-  "notificationsSignInAction": "Sign in",
-  "notificationsLoadingMessage": "Loading alerts",
-  "notificationsErrorTitle": "Alerts unavailable",
-  "notificationsEmptyTitle": "No alerts yet",
-  "notificationsEmptyMessage": "Breaking news and story updates will appear here after they are sent.",
-  "notificationsBrowseAction": "Browse news",
-  "notificationsUnreadSemantic": "Unread alert",
-  "notificationsReadSemantic": "Read alert",
-  "notificationsOpensSemantic": "Opens story",
-  "notificationsMarkReadSemantic": "Mark alert as read",
-  "notificationsTodayLabel": "Today",
-  "notificationsYesterdayLabel": "Yesterday",
-  "notificationsUnreadFilter": "Unread",
-  "notificationsRetrySyncAction": "Retry read sync",
-  "notificationsReadSyncUnavailable": "Read sync unavailable",
-  "notificationsSyncingRead": "Syncing read state",
-  "profilePageTitle": "Profile",
-  "profileSettingsSemantic": "Settings",
-  "profileNewsPreferences": "News preferences",
-  "profileLanguageTile": "Language",
-  "profileDistrictTile": "District",
-  "profileInterestsTile": "Interests",
-  "profileNotificationsTile": "Notifications",
-  "profileAlertsTile": "Alert preference",
-  "profileAlertsEnabled": "Alerts enabled in this app",
-  "profileAlertsDisabled": "Alerts disabled in this app",
-  "profileAppearanceTile": "Appearance",
-  "profileThemeTile": "Theme",
-  "profilePrivacySection": "Privacy and help",
-  "profilePrivacyTile": "Privacy controls",
-  "profilePrivacySubtitle": "Current app controls and support contact",
-  "profileHelpTile": "Help",
-  "profileHelpSubtitle": "Contact support or review app information",
-  "profileAccountSection": "Account",
-  "profileSignInTile": "Sign in",
-  "profileSignInSubtitle": "Use email OTP for saved account features",
-  "profileSignOutTile": "Sign out",
-  "profileSignOutSubtitle": "Removes active access on this device",
-  "profileSignOutDialogTitle": "Sign out?",
-  "profileSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "profileSignOutConfirm": "Sign out",
-  "profileGuestReader": "Guest reader",
-  "profileSignInPrompt": "Sign in to sync account features.",
-  "profileNotSelected": "Not selected",
-  "profileNoTopics": "No topics selected",
-  "profileThemeSystem": "System default",
-  "profileThemeLight": "Light",
-  "profileThemeDark": "Dark",
-  "historyPageTitle": "Reading history",
-  "historySignInTitle": "Sign in to view history",
-  "historySignInMessage": "Your reading history syncs when you sign in.",
-  "historySignInAction": "Sign in",
-  "historyLoadError": "Could not load reading history. Try again.",
-  "historyEmptyTitle": "No reading history yet",
-  "historyEmptyMessage": "Stories you open will show up here.",
-  "historyExploreAction": "Explore news",
-  "historyDefaultLabel": "Story",
-  "articleLoadingMessage": "Loading story",
-  "articleSavedSemantic": "Saved",
-  "articleSaveSemantic": "Save",
-  "articleMoreActionsSemantic": "More article actions",
-  "articleShareSemantic": "Share",
-  "articleSourceSemantic": "Open source link",
-  "articleReportSemantic": "Report story",
-  "articleReportDialogTitle": "Report story",
-  "articleReportDialogContent": "Choose why this story should be reviewed by the editorial team.",
-  "articleReportOptionIncorrect": "Incorrect or outdated",
-  "articleReportOptionHarmful": "Harmful or misleading",
-  "articleReportConfirm": "Report noted: {reason}",
+  "emptySearchDefaultMessage": "വിഷയങ്ങൾ, സ്ഥലങ്ങൾ, അല്ലെങ്കിൽ റിപ്പോർട്ടർമാരെ തിരയൂ.",
+  "emptyNotificationsTitle": "എല്ലാം വായിച്ചു",
+  "emptyNotificationsMessage": "നിങ്ങൾക്ക് പുതിയ അറിയിപ്പുകളൊന്നുമില്ല.",
+  "emptyFeedTitle": "ഇതുവരെ കഥകളൊന്നുമില്ല",
+  "emptyFeedMessage": "പുതുക്കാൻ താഴേക്ക് വലിക്കൂ അല്ലെങ്കിൽ ഉടൻ തിരിച്ചുവരൂ.",
+  "emptyCommentsTitle": "സംഭാഷണം ആരംഭിക്കൂ",
+  "emptyCommentsMessage": "നിങ്ങളുടെ ചിന്തകൾ ആദ്യം പങ്കുവെക്കൂ.",
+  "exploreNewsAction": "വാർത്തകൾ പര്യവേക്ഷണം ചെയ്യൂ",
+  "addCommentAction": "അഭിപ്രായം ചേർക്കൂ",
+  "bookmarksPageTitle": "സംരക്ഷിച്ച കഥകൾ",
+  "bookmarksLoadingMessage": "സംരക്ഷിച്ച കഥകൾ ലോഡ് ചെയ്യുന്നു",
+  "bookmarksEmptyTitle": "സംരക്ഷിച്ച കഥകളൊന്നുമില്ല",
+  "bookmarksEmptyMessage": "വായനാ ലിസ്റ്റ് ഉണ്ടാക്കാൻ കഥകൾ സംരക്ഷിക്കൂ. ഓഫ്‌ലൈൻ വായന കാഷ്ഡ് കഥകൾക്ക് മാത്രം.",
+  "bookmarksBrowseNews": "വാർത്തകൾ കാണൂ",
+  "bookmarksMissingTitle": "സംരക്ഷിച്ച കഥകൾ ലഭ്യമല്ല",
+  "bookmarksMissingMessage": "ചില സംരക്ഷിച്ച കഥകൾ കാലഹരണപ്പെട്ടിരിക്കാം അല്ലെങ്കിൽ നീക്കം ചെയ്‌തിരിക്കാം. അവ ഇനി ലഭ്യമല്ല.",
+  "bookmarksRefreshAction": "പുതുക്കൂ",
+  "bookmarksErrorTitle": "സംരക്ഷിച്ച കഥകൾ ലഭ്യമല്ല",
+  "bookmarksErrorMessage": "സംരക്ഷിച്ച കഥകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
+  "bookmarksRemovedMessage": "സംരക്ഷിച്ചതിൽ നിന്ന് നീക്കം ചെയ്തു",
+  "bookmarksUndoAction": "പഴയപടിയാക്കൂ",
+  "bookmarksSyncingMessage": "സംരക്ഷിച്ച കഥകൾ സിങ്ക് ചെയ്യുന്നു",
+  "bookmarksRetryMessage": "സംരക്ഷിച്ച കഥ വിശദാംശങ്ങൾ പുതുക്കാൻ വീണ്ടും ശ്രമിക്കൂ.",
+  "bookmarksSavedStorySemantic": "സംരക്ഷിച്ച കഥ",
+  "bookmarksRemoveSemantic": "സംരക്ഷിച്ചതിൽ നിന്ന് നീക്കം ചെയ്യൂ",
+  "notificationsPageTitle": "അലേർട്ടുകൾ",
+  "notificationsMarkAllRead": "എല്ലാം വായിച്ചതായി അടയാളപ്പെടുത്തൂ",
+  "notificationsSignInTitle": "അലേർട്ടുകൾക്ക് സൈൻ ഇൻ ചെയ്യൂ",
+  "notificationsSignInMessage": "സൈൻ ഇൻ ചെയ്ത ശേഷം ബ്രേക്കിങ് വാർത്തകളും ഡൈജസ്റ്റുകളും ലഭ്യം.",
+  "notificationsSignInAction": "സൈൻ ഇൻ",
+  "notificationsLoadingMessage": "അലേർട്ടുകൾ ലോഡ് ചെയ്യുന്നു",
+  "notificationsErrorTitle": "അലേർട്ടുകൾ ലഭ്യമല്ല",
+  "notificationsEmptyTitle": "ഇതുവരെ അലേർട്ടുകളൊന്നുമില്ല",
+  "notificationsEmptyMessage": "അയച്ചതിന് ശേഷം ബ്രേക്കിങ് വാർത്തകളും കഥ അപ്ഡേറ്റുകളും ഇവിടെ കാണിക്കും.",
+  "notificationsBrowseAction": "വാർത്തകൾ കാണൂ",
+  "notificationsUnreadSemantic": "വായിക്കാത്ത അലേർട്ട്",
+  "notificationsReadSemantic": "വായിച്ച അലേർട്ട്",
+  "notificationsOpensSemantic": "കഥ തുറക്കുന്നു",
+  "notificationsMarkReadSemantic": "അലേർട്ട് വായിച്ചതായി അടയാളപ്പെടുത്തൂ",
+  "notificationsTodayLabel": "ഇന്ന്",
+  "notificationsYesterdayLabel": "ഇന്നലെ",
+  "notificationsUnreadFilter": "വായിക്കാത്തത്",
+  "notificationsRetrySyncAction": "വായനാ സിങ്ക് വീണ്ടും ശ്രമിക്കൂ",
+  "notificationsReadSyncUnavailable": "വായനാ സിങ്ക് ലഭ്യമല്ല",
+  "notificationsSyncingRead": "വായനാ നില സിങ്ക് ചെയ്യുന്നു",
+  "profilePageTitle": "പ്രൊഫൈൽ",
+  "profileSettingsSemantic": "ക്രമീകരണങ്ങൾ",
+  "profileNewsPreferences": "വാർത്ത മുൻഗണനകൾ",
+  "profileLanguageTile": "ഭാഷ",
+  "profileDistrictTile": "ജില്ല",
+  "profileInterestsTile": "താൽപ്പര്യങ്ങൾ",
+  "profileNotificationsTile": "അറിയിപ്പുകൾ",
+  "profileAlertsTile": "അലേർട്ട് മുൻഗണന",
+  "profileAlertsEnabled": "ഈ ആപ്പിൽ അലേർട്ടുകൾ പ്രവർത്തനക്ഷമം",
+  "profileAlertsDisabled": "ഈ ആപ്പിൽ അലേർട്ടുകൾ പ്രവർത്തനരഹിതം",
+  "profileAppearanceTile": "രൂപം",
+  "profileThemeTile": "തീം",
+  "profilePrivacySection": "സ്വകാര്യതയും സഹായവും",
+  "profilePrivacyTile": "സ്വകാര്യതാ നിയന്ത്രണങ്ങൾ",
+  "profilePrivacySubtitle": "നിലവിലെ ആപ്പ് നിയന്ത്രണങ്ങളും സഹായ കേന്ദ്ര ബന്ധപ്പെടലും",
+  "profileHelpTile": "സഹായം",
+  "profileHelpSubtitle": "സഹായ കേന്ദ്രം ബന്ധപ്പെടൂ അല്ലെങ്കിൽ ആപ്പ് വിവരം കാണൂ",
+  "profileAccountSection": "അക്കൗണ്ട്",
+  "profileSignInTile": "സൈൻ ഇൻ",
+  "profileSignInSubtitle": "സംരക്ഷിച്ച അക്കൗണ്ട് സവിശേഷതകൾക്ക് ഇമെയിൽ OTP ഉപയോഗിക്കൂ",
+  "profileSignOutTile": "സൈൻ ഔട്ട്",
+  "profileSignOutSubtitle": "ഈ ഉപകരണത്തിൽ നിന്ന് സജീവ ആക്സസ് നീക്കം ചെയ്യുന്നു",
+  "profileSignOutDialogTitle": "സൈൻ ഔട്ട് ചെയ്യണോ?",
+  "profileSignOutDialogContent": "ഈ ഉപകരണത്തിൽ നിന്ന് സജീവ അക്കൗണ്ട് ആക്സസ് നീക്കം ചെയ്യും. തദ്ദേശ മുൻഗണനകൾ നിലനിൽക്കും.",
+  "profileSignOutConfirm": "സൈൻ ഔട്ട്",
+  "profileGuestReader": "അതിഥി വായനക്കാരൻ",
+  "profileSignInPrompt": "അക്കൗണ്ട് സവിശേഷതകൾ സിങ്ക് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യൂ.",
+  "profileNotSelected": "തിരഞ്ഞെടുത്തിട്ടില്ല",
+  "profileNoTopics": "വിഷയങ്ങളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല",
+  "profileThemeSystem": "സിസ്റ്റം ഡിഫോൾട്ട്",
+  "profileThemeLight": "ലൈറ്റ്",
+  "profileThemeDark": "ഡാർക്ക്",
+  "historyPageTitle": "വായനാ ചരിത്രം",
+  "historySignInTitle": "ചരിത്രം കാണാൻ സൈൻ ഇൻ ചെയ്യൂ",
+  "historySignInMessage": "സൈൻ ഇൻ ചെയ്യുമ്പോൾ നിങ്ങളുടെ വായനാ ചരിത്രം സിങ്ക് ആകുന്നു.",
+  "historySignInAction": "സൈൻ ഇൻ",
+  "historyLoadError": "വായനാ ചരിത്രം ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കൂ.",
+  "historyEmptyTitle": "ഇതുവരെ വായനാ ചരിത്രമൊന്നുമില്ല",
+  "historyEmptyMessage": "നിങ്ങൾ തുറന്ന കഥകൾ ഇവിടെ കാണിക്കും.",
+  "historyExploreAction": "വാർത്തകൾ പര്യവേക്ഷണം ചെയ്യൂ",
+  "historyDefaultLabel": "കഥ",
+  "articleLoadingMessage": "കഥ ലോഡ് ചെയ്യുന്നു",
+  "articleSavedSemantic": "സംരക്ഷിച്ചു",
+  "articleSaveSemantic": "സംരക്ഷിക്കൂ",
+  "articleMoreActionsSemantic": "കൂടുതൽ ലേഖന പ്രവർത്തനങ്ങൾ",
+  "articleShareSemantic": "പങ്കുവെക്കൂ",
+  "articleSourceSemantic": "ഉറവിടം ലിങ്ക് തുറക്കൂ",
+  "articleReportSemantic": "കഥ റിപ്പോർട്ട് ചെയ്യൂ",
+  "articleReportDialogTitle": "കഥ റിപ്പോർട്ട് ചെയ്യൂ",
+  "articleReportDialogContent": "എഡിറ്റോറിയൽ ടീം ഈ കഥ എന്തുകൊണ്ട് അവലോകനം ചെയ്യണം എന്ന് തിരഞ്ഞെടുക്കൂ.",
+  "articleReportOptionIncorrect": "തെറ്റ് അല്ലെങ്കിൽ പഴകിയത്",
+  "articleReportOptionHarmful": "ദോഷകരം അല്ലെങ്കിൽ തെറ്റിദ്ധരിപ്പിക്കുന്നത്",
+  "articleReportConfirm": "റിപ്പോർട്ട് രേഖപ്പെടുത്തി: {reason}",
   "@articleReportConfirm": {
     "placeholders": {
       "reason": {
@@ -566,8 +566,8 @@
       }
     }
   },
-  "articleOpenSourceTitle": "Open external source?",
-  "articleOpenSourceContent": "This opens {host} outside Way2News. External links are not managed by this app.",
+  "articleOpenSourceTitle": "ബാഹ്യ ഉറവിടം തുറക്കണോ?",
+  "articleOpenSourceContent": "ഇത് Way2News ന് പുറത്ത് {host} തുറക്കുന്നു. ബാഹ്യ ലിങ്കുകൾ ഈ ആപ്പ് നിയന്ത്രിക്കുന്നില്ല.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -575,28 +575,28 @@
       }
     }
   },
-  "articleOpenSourceAction": "Open source",
-  "articleSourceLinkError": "Could not open the source link.",
-  "articleNoConnectionTitle": "No connection",
-  "articleServerErrorTitle": "Server error",
-  "articleTimeoutTitle": "Story timed out",
-  "articleUnavailableTitle": "Story unavailable",
-  "articleUnavailableMessage": "This story isn’t available anymore.",
-  "articleBodySemantic": "Article body",
-  "articleImageSemantic": "Article image",
-  "articleBreakingLabel": "Breaking",
-  "articleMissingBody": "Story text is unavailable for this article.",
-  "articleCloseTooltip": "Close story",
-  "articleTextSizeTooltip": "Reading text size",
-  "searchPageTitle": "Search",
-  "searchInputSemantic": "Search news",
-  "searchInputHint": "Search topics, districts, or headlines",
-  "searchInputSemanticLabel": "Search news input",
-  "searchTypeHint": "Type in English, Telugu, or both.",
-  "searchSearchingNow": "Searching as you type…",
-  "searchCategoriesTitle": "Categories",
-  "searchCategoriesUnavailable": "Categories are unavailable right now.",
-  "searchResultsForQuery": "Searching for “{query}”…",
+  "articleOpenSourceAction": "ഉറവിടം തുറക്കൂ",
+  "articleSourceLinkError": "ഉറവിടം ലിങ്ക് തുറക്കാൻ കഴിഞ്ഞില്ല.",
+  "articleNoConnectionTitle": "കണക്ഷൻ ഇല്ല",
+  "articleServerErrorTitle": "സർവർ പിശക്",
+  "articleTimeoutTitle": "കഥ സമയ പരിധി കഴിഞ്ഞു",
+  "articleUnavailableTitle": "കഥ ലഭ്യമല്ല",
+  "articleUnavailableMessage": "ഈ കഥ ഇനി ലഭ്യമല്ല.",
+  "articleBodySemantic": "ലേഖന ഉള്ളടക്കം",
+  "articleImageSemantic": "ലേഖന ചിത്രം",
+  "articleBreakingLabel": "ബ്രേക്കിങ്",
+  "articleMissingBody": "ഈ ലേഖനത്തിന്റെ കഥ വാചകം ലഭ്യമല്ല.",
+  "articleCloseTooltip": "കഥ അടയ്ക്കൂ",
+  "articleTextSizeTooltip": "വായനാ അക്ഷര വലിപ്പം",
+  "searchPageTitle": "തിരയൂ",
+  "searchInputSemantic": "വാർത്ത തിരയൂ",
+  "searchInputHint": "വിഷയങ്ങൾ, ജില്ലകൾ, അല്ലെങ്കിൽ തലക്കെട്ടുകൾ തിരയൂ",
+  "searchInputSemanticLabel": "വാർത്ത തിരയൽ ഇൻപുട്ട്",
+  "searchTypeHint": "മലയാളം, ഇംഗ്ലീഷ്, അല്ലെങ്കിൽ രണ്ടിലും ടൈപ്പ് ചെയ്യൂ.",
+  "searchSearchingNow": "ടൈപ്പ് ചെയ്യുന്നതോടെ തിരയുന്നു…",
+  "searchCategoriesTitle": "വിഭാഗങ്ങൾ",
+  "searchCategoriesUnavailable": "വിഭാഗങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല.",
+  "searchResultsForQuery": "“{query}” തിരയുന്നു…",
   "@searchResultsForQuery": {
     "placeholders": {
       "query": {
@@ -604,8 +604,8 @@
       }
     }
   },
-  "searchSuggestionsTitle": "Suggestions",
-  "searchSuggestionsHint": "Press Search to look for “{query}”.",
+  "searchSuggestionsTitle": "നിർദ്ദേശങ്ങൾ",
+  "searchSuggestionsHint": "“{query}” തിരയാൻ തിരയൂ അമർത്തൂ.",
   "@searchSuggestionsHint": {
     "placeholders": {
       "query": {
@@ -613,10 +613,10 @@
       }
     }
   },
-  "searchRecentTitle": "Recent searches",
-  "searchNoRecentMessage": "Your searches will appear here after you use Search.",
-  "searchClearAll": "Clear all",
-  "searchRecentItemSemantic": "Recent search {query}",
+  "searchRecentTitle": "സമീപകാല തിരയലുകൾ",
+  "searchNoRecentMessage": "തിരയൽ ഉപയോഗിച്ച ശേഷം നിങ്ങളുടെ തിരയലുകൾ ഇവിടെ കാണിക്കും.",
+  "searchClearAll": "എല്ലാം മായ്ക്കൂ",
+  "searchRecentItemSemantic": "സമീപകാല തിരയൽ {query}",
   "@searchRecentItemSemantic": {
     "placeholders": {
       "query": {
@@ -624,12 +624,12 @@
       }
     }
   },
-  "searchRemoveRecentSemantic": "Remove recent search",
-  "searchDistrictTitle": "District",
-  "searchDistrictHint": "Choose a district in onboarding or profile to search it here.",
-  "searchResultsUnavailableTitle": "Search unavailable",
-  "searchResultsUnavailableMessage": "We could not load search results. Please try again.",
-  "searchNoResultsTitle": "No results for “{query}”",
+  "searchRemoveRecentSemantic": "സമീപകാല തിരയൽ നീക്കം ചെയ്യൂ",
+  "searchDistrictTitle": "ജില്ല",
+  "searchDistrictHint": "ഇവിടെ തിരയാൻ ഓൺബോർഡിങ്ങിലോ പ്രൊഫൈലിലോ ഒരു ജില്ല തിരഞ്ഞെടുക്കൂ.",
+  "searchResultsUnavailableTitle": "തിരയൽ ലഭ്യമല്ല",
+  "searchResultsUnavailableMessage": "തിരയൽ ഫലങ്ങൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
+  "searchNoResultsTitle": "“{query}” ന് ഫലങ്ങളൊന്നുമില്ല",
   "@searchNoResultsTitle": {
     "placeholders": {
       "query": {
@@ -637,8 +637,8 @@
       }
     }
   },
-  "searchNoResultsMessage": "Try a shorter phrase, check spelling, or search for a district, category, or broader topic.",
-  "searchNoResultsSemantic": "No search results for {query}",
+  "searchNoResultsMessage": "ചെറിയ ശൈലി ശ്രമിക്കൂ, അക്ഷരവിന്യാസം പരിശോധിക്കൂ, അല്ലെങ്കിൽ ജില്ല, വിഭാഗം, അല്ലെങ്കിൽ വിശാലമായ വിഷയം തിരയൂ.",
+  "searchNoResultsSemantic": "{query} ന് തിരയൽ ഫലങ്ങളൊന്നുമില്ല",
   "@searchNoResultsSemantic": {
     "placeholders": {
       "query": {
@@ -646,15 +646,15 @@
       }
     }
   },
-  "commentInputReplyHint": "Write a reply…",
-  "commentInputHint": "Add a comment…",
-  "commentAddFailed": "Failed to add comment. Please try again.",
-  "commentAnonymousAuthor": "Anonymous",
-  "commentAuthorBadge": "Author",
-  "commentModeratedBadge": "Moderated",
-  "commentModeratedMessage": "This comment is under review",
-  "commentReplyAction": "Reply",
-  "commentReplyingTo": "Replying to {user}",
+  "commentInputReplyHint": "മറുപടി എഴുതൂ…",
+  "commentInputHint": "അഭിപ്രായം ചേർക്കൂ…",
+  "commentAddFailed": "അഭിപ്രായം ചേർക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
+  "commentAnonymousAuthor": "അജ്ഞാതൻ",
+  "commentAuthorBadge": "രചയിതാവ്",
+  "commentModeratedBadge": "നിയന്ത്രിക്കപ്പെട്ടത്",
+  "commentModeratedMessage": "ഈ അഭിപ്രായം അവലോകനത്തിൽ ആണ്",
+  "commentReplyAction": "മറുപടി",
+  "commentReplyingTo": "{user} ന് മറുപടി നൽകുന്നു",
   "@commentReplyingTo": {
     "placeholders": {
       "user": {
@@ -662,7 +662,7 @@
       }
     }
   },
-  "aboutVersionLabel": "Version {version}",
+  "aboutVersionLabel": "പതിപ്പ് {version}",
   "@aboutVersionLabel": {
     "placeholders": {
       "version": {
@@ -670,10 +670,10 @@
       }
     }
   },
-  "aboutTagline": "Regional news, built for you",
-  "aboutDescription": "Way2News delivers trusted local and regional journalism in your language, for your community.",
-  "aboutSupportedLanguages": "Supported languages",
-  "aboutCopyright": "© {year} Way2News. All rights reserved.",
+  "aboutTagline": "പ്രാദേശിക വാർത്ത, നിങ്ങൾക്കായി",
+  "aboutDescription": "Way2News നിങ്ങളുടെ ഭാഷയിൽ, നിങ്ങളുടെ സമൂഹത്തിന് വിശ്വസനീയ പ്രാദേശിക ജേർണലിസം നൽകുന്നു.",
+  "aboutSupportedLanguages": "പിന്തുണയ്ക്കുന്ന ഭാഷകൾ",
+  "aboutCopyright": "© {year} Way2News. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -681,44 +681,44 @@
       }
     }
   },
-  "settingsClearCacheDialogTitle": "Clear Cache",
-  "settingsClearCacheDialogMessage": "This will remove cached articles and images. Your bookmarks and preferences will be kept.",
-  "settingsClearCacheAction": "Clear",
+  "settingsClearCacheDialogTitle": "കാഷ് മായ്ക്കൂ",
+  "settingsClearCacheDialogMessage": "ഇത് കാഷ്ഡ് ലേഖനങ്ങളും ചിത്രങ്ങളും നീക്കം ചെയ്യും. നിങ്ങളുടെ ബുക്ക്‌മാർക്കുകളും മുൻഗണനകളും ബാധിക്കില്ല.",
+  "settingsClearCacheAction": "മായ്ക്കൂ",
   "settingsContactEmailValue": "Email: support@way2news.com",
-  "settingsAutoplayTile": "Auto-play",
-  "settingsParentalControlTile": "Parental Control",
-  "settingsParentalControlDesc": "Enabling parental controls blocks abusive content from your view.",
-  "settingsTermsAndConditions": "Terms & Conditions",
-  "settingsLearnMore": "Learn more about Way2News",
-  "settingsAppearanceTitle": "Appearance",
-  "settingsAppearanceDescription": "Choose how Way2News looks on your device.",
-  "settingsLanguagePageTitle": "Language",
-  "settingsLanguageUpdated": "Language updated",
-  "settingsNotificationInfo": "If you think you are missing notifications, follow these steps to receive all updates instantly.",
-  "settingsNotificationInfoControl": "Controls this app preference. System permission is managed by the OS.",
-  "settingsClearDataControlInfo": "Destructive: clears cache status, not account or preferences",
-  "settingsPrivacySummary": "Current in-app summary; contact support for policy requests",
-  "settingsSignOutDestructiveInfo": "Destructive: removes active access on this device",
-  "settingsSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "settingsClearDataDialogContent": "This clears cache status and in-memory images. Account data and preferences are not affected.",
+  "settingsAutoplayTile": "ഓട്ടോ-പ്ലേ",
+  "settingsParentalControlTile": "രക്ഷകർതൃ നിയന്ത്രണം",
+  "settingsParentalControlDesc": "രക്ഷകർതൃ നിയന്ത്രണം പ്രവർത്തനക്ഷമമാക്കിയാൽ അശ്ലീല ഉള്ളടക്കം തടയും.",
+  "settingsTermsAndConditions": "നിബന്ധനകളും വ്യവസ്ഥകളും",
+  "settingsLearnMore": "Way2News നെ കുറിച്ച് കൂടുതൽ അറിയൂ",
+  "settingsAppearanceTitle": "രൂപം",
+  "settingsAppearanceDescription": "Way2News നിങ്ങളുടെ ഉപകരണത്തിൽ എങ്ങനെ കാണണം എന്ന് തിരഞ്ഞെടുക്കൂ.",
+  "settingsLanguagePageTitle": "ഭാഷ",
+  "settingsLanguageUpdated": "ഭാഷ അപ്ഡേറ്റ് ചെയ്തു",
+  "settingsNotificationInfo": "അറിയിപ്പുകൾ നഷ്ടമാകുന്നുണ്ടെന്ന് തോന്നിയാൽ, എല്ലാ അപ്ഡേറ്റുകളും ലഭിക്കാൻ ഈ ഘട്ടങ്ങൾ പിന്തുടരൂ.",
+  "settingsNotificationInfoControl": "ഈ ആപ്പ് മുൻഗണന നിയന്ത്രിക്കുന്നു. സിസ്റ്റം അനുമതി OS നിർവ്വഹിക്കുന്നു.",
+  "settingsClearDataControlInfo": "നാശകരം: കാഷ് നില മായ്ക്കുന്നു, അക്കൗണ്ടോ മുൻഗണനകളോ അല്ല",
+  "settingsPrivacySummary": "നിലവിലെ ഇൻ-ആപ്പ് സംഗ്രഹം; നയ അഭ്യർത്ഥനകൾക്ക് സഹായ കേന്ദ്രം ബന്ധപ്പെടൂ",
+  "settingsSignOutDestructiveInfo": "നാശകരം: ഈ ഉപകരണത്തിൽ സജീവ ആക്സസ് നീക്കം ചെയ്യുന്നു",
+  "settingsSignOutDialogContent": "ഈ ഉപകരണത്തിൽ നിന്ന് സജീവ അക്കൗണ്ട് ആക്സസ് നീക്കം ചെയ്യും. തദ്ദേശ മുൻഗണനകൾ നിലനിൽക്കും.",
+  "settingsClearDataDialogContent": "ഇത് കാഷ് നില, ഇൻ-മെമ്മറി ചിത്രങ്ങൾ മായ്ക്കുന്നു. അക്കൗണ്ട് ഡേറ്റയും മുൻഗണനകളും ബാധിക്കില്ല.",
   "settingsContactSupportEmail": "Email support@way2news.com",
-  "feedShareFailed": "Could not share this story.",
-  "feedStorySaved": "Story saved",
-  "feedStoryRemoved": "Story removed from Saved",
-  "feedSaveError": "Could not update saved story.",
-  "feedReactionAdded": "Reaction added",
-  "feedReactionRemoved": "Reaction removed",
-  "feedActionClose": "Close",
-  "feedActionBookmark": "Bookmark",
-  "feedActionRemoveBookmark": "Remove Bookmark",
-  "feedActionSaveOffline": "Save to read offline",
-  "feedActionRemoveSaved": "Remove from saved",
-  "feedSaveSemantic": "Save story",
-  "feedRemoveSemantic": "Remove saved story",
-  "feedReadMoreLabel": "Read more",
-  "feedReadMoreHint": "Tap Read more for the full story.",
-  "feedLoadingSummary": "Loading story summary",
-  "feedStoryCount": "Story {current} of {total}. Swipe up for next story.",
+  "feedShareFailed": "ഈ കഥ പങ്കുവെക്കാൻ കഴിഞ്ഞില്ല.",
+  "feedStorySaved": "കഥ സംരക്ഷിച്ചു",
+  "feedStoryRemoved": "സംരക്ഷിച്ചതിൽ നിന്ന് കഥ നീക്കം ചെയ്തു",
+  "feedSaveError": "സംരക്ഷിച്ച കഥ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+  "feedReactionAdded": "പ്രതികരണം ചേർത്തു",
+  "feedReactionRemoved": "പ്രതികരണം നീക്കം ചെയ്തു",
+  "feedActionClose": "അടയ്ക്കൂ",
+  "feedActionBookmark": "ബുക്ക്‌മാർക്ക്",
+  "feedActionRemoveBookmark": "ബുക്ക്‌മാർക്ക് നീക്കം ചെയ്യൂ",
+  "feedActionSaveOffline": "ഓഫ്‌ലൈനിൽ വായിക്കാൻ സംരക്ഷിക്കൂ",
+  "feedActionRemoveSaved": "സംരക്ഷിച്ചതിൽ നിന്ന് നീക്കം ചെയ്യൂ",
+  "feedSaveSemantic": "കഥ സംരക്ഷിക്കൂ",
+  "feedRemoveSemantic": "സംരക്ഷിച്ച കഥ നീക്കം ചെയ്യൂ",
+  "feedReadMoreLabel": "കൂടുതൽ വായിക്കൂ",
+  "feedReadMoreHint": "പൂർണ്ണ കഥയ്ക്ക് 'കൂടുതൽ വായിക്കൂ' ടാപ്പ് ചെയ്യൂ.",
+  "feedLoadingSummary": "കഥ സംഗ്രഹം ലോഡ് ചെയ്യുന്നു",
+  "feedStoryCount": "കഥ {total} ൽ {current}. അടുത്ത കഥയ്ക്ക് മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യൂ.",
   "@feedStoryCount": {
     "placeholders": {
       "current": {
@@ -729,9 +729,9 @@
       }
     }
   },
-  "feedSwipeHint": "Swipe up for next story",
-  "feedGestureCoach": "Swipe up for the next story. Use the top bar for feed controls.",
-  "feedImageUnavailableFor": "Image unavailable for {title}",
+  "feedSwipeHint": "അടുത്ത കഥയ്ക്ക് മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യൂ",
+  "feedGestureCoach": "അടുത്ത കഥയ്ക്ക് മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യൂ. ഫീഡ് നിയന്ത്രണത്തിന് മുകളിലെ ബാർ ഉപയോഗിക്കൂ.",
+  "feedImageUnavailableFor": "{title} ന് ചിത്രം ലഭ്യമല്ല",
   "@feedImageUnavailableFor": {
     "placeholders": {
       "title": {
@@ -739,7 +739,7 @@
       }
     }
   },
-  "feedStoryImageFor": "Story image for {title}",
+  "feedStoryImageFor": "{title} ന്റെ കഥ ചിത്രം",
   "@feedStoryImageFor": {
     "placeholders": {
       "title": {
@@ -747,17 +747,17 @@
       }
     }
   },
-  "feedNoImageLabel": "No image available",
-  "feedLoadingStory": "Loading story",
-  "feedLoadingStories": "Loading stories",
-  "feedJustNow": "Just now",
-  "feedSourceVerified": "Verified story",
-  "feedDismissTooltip": "Dismiss",
-  "feedRegenerateSummary": "Regenerate summary",
-  "feedBreakingLabel": "Breaking",
-  "feedChangeLanguageSemantic": "Change language",
-  "feedRefreshStoriesSemantic": "Refresh stories",
-  "feedAlertsUnreadSemantic": "Alerts, {count} unread",
+  "feedNoImageLabel": "ചിത്രം ലഭ്യമല്ല",
+  "feedLoadingStory": "കഥ ലോഡ് ചെയ്യുന്നു",
+  "feedLoadingStories": "കഥകൾ ലോഡ് ചെയ്യുന്നു",
+  "feedJustNow": "ഇപ്പോൾ",
+  "feedSourceVerified": "സ്ഥിരീകരിച്ച കഥ",
+  "feedDismissTooltip": "നിരസിക്കൂ",
+  "feedRegenerateSummary": "സംഗ്രഹം പുനർനിർമ്മിക്കൂ",
+  "feedBreakingLabel": "ബ്രേക്കിങ്",
+  "feedChangeLanguageSemantic": "ഭാഷ മാറ്റൂ",
+  "feedRefreshStoriesSemantic": "കഥകൾ പുതുക്കൂ",
+  "feedAlertsUnreadSemantic": "അലേർട്ടുകൾ, {count} വായിക്കാത്തത്",
   "@feedAlertsUnreadSemantic": {
     "placeholders": {
       "count": {
@@ -765,14 +765,14 @@
       }
     }
   },
-  "feedAlertsSemantic": "Alerts",
-  "a11yDismiss": "Dismiss",
-  "a11yLoading": "Loading",
-  "a11yBookmarkSave": "Bookmark",
-  "a11yBookmarkRemove": "Remove bookmark",
-  "a11yLike": "Like",
-  "a11yUnlike": "Unlike",
-  "a11yCategoryLabel": "Category: {label}",
+  "feedAlertsSemantic": "അലേർട്ടുകൾ",
+  "a11yDismiss": "നിരസിക്കൂ",
+  "a11yLoading": "ലോഡ് ചെയ്യുന്നു",
+  "a11yBookmarkSave": "ബുക്ക്‌മാർക്ക്",
+  "a11yBookmarkRemove": "ബുക്ക്‌മാർക്ക് നീക്കം ചെയ്യൂ",
+  "a11yLike": "ഇഷ്ടം",
+  "a11yUnlike": "ഇഷ്ടമില്ല",
+  "a11yCategoryLabel": "വിഭാഗം: {label}",
   "@a11yCategoryLabel": {
     "placeholders": {
       "label": {
@@ -780,16 +780,16 @@
       }
     }
   },
-  "a11yVideoUnavailable": "Video unavailable",
-  "a11yBreakingNewsOpen": "Open breaking story",
-  "a11yBreakingNewsDismiss": "Dismiss breaking story",
-  "a11yClearSearch": "Clear search",
-  "a11ySearch": "Search",
-  "a11yPasswordShow": "Show",
-  "a11yPasswordHide": "Hide",
-  "a11yButtonLoading": "Loading",
-  "a11yVerifiedSource": "Verified",
-  "a11ySourceMeta": "Source {source}",
+  "a11yVideoUnavailable": "വീഡിയോ ലഭ്യമല്ല",
+  "a11yBreakingNewsOpen": "ബ്രേക്കിങ് കഥ തുറക്കൂ",
+  "a11yBreakingNewsDismiss": "ബ്രേക്കിങ് കഥ നിരസിക്കൂ",
+  "a11yClearSearch": "തിരയൽ മായ്ക്കൂ",
+  "a11ySearch": "തിരയൂ",
+  "a11yPasswordShow": "കാണിക്കൂ",
+  "a11yPasswordHide": "മറയ്ക്കൂ",
+  "a11yButtonLoading": "ലോഡ് ചെയ്യുന്നു",
+  "a11yVerifiedSource": "സ്ഥിരീകരിച്ചത്",
+  "a11ySourceMeta": "ഉറവിടം {source}",
   "@a11ySourceMeta": {
     "placeholders": {
       "source": {
@@ -797,7 +797,7 @@
       }
     }
   },
-  "a11yLocationMeta": "Location {location}",
+  "a11yLocationMeta": "സ്ഥലം {location}",
   "@a11yLocationMeta": {
     "placeholders": {
       "location": {
@@ -805,7 +805,7 @@
       }
     }
   },
-  "a11yPublishedMeta": "Published {time}",
+  "a11yPublishedMeta": "പ്രസിദ്ധീകരിച്ചത് {time}",
   "@a11yPublishedMeta": {
     "placeholders": {
       "time": {
@@ -813,8 +813,8 @@
       }
     }
   },
-  "a11yCommentShare": "Share",
-  "a11yCommentListen": "Listen",
-  "a11yCommentMore": "More",
-  "a11yStoryComment": "Comment"
+  "a11yCommentShare": "പങ്കുവെക്കൂ",
+  "a11yCommentListen": "കേൾക്കൂ",
+  "a11yCommentMore": "കൂടുതൽ",
+  "a11yStoryComment": "അഭിപ്രായം"
 }

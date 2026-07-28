@@ -697,87 +697,94 @@ class AppLocalizationsGu extends AppLocalizations {
   String get loginEmailRequired => 'ઈ-મેઈલ જરૂરી છે';
 
   @override
-  String get loginPhoneNotSupported => 'ફોન સાઈન-ઈન ઉ. નથી. તમારો ઈ-મેઈલ વ.';
+  String get loginPhoneNotSupported =>
+      'ફોન સાઈન-ઈન ઉપલબ્ધ નથી. તમારો ખાતા ઈ-મેઈલ વાપરો.';
 
   @override
-  String get loginInvalidEmail => 'માન્ય ઈ-મેઈલ ઠ. દ.';
+  String get loginInvalidEmail => 'માન્ય ઈ-મેઈલ સરનામું દાખલ કરો';
 
   @override
-  String get loginSendFailed => 'OTP ન. ઈ. ચ. ફ. પ.';
+  String get loginSendFailed =>
+      'સાઈન-ઈન કોડ મોકલી શક્યા નહીં. ઈ-મેઈલ તપાસો અને ફરી પ્રયાસ કરો.';
 
   @override
-  String get loginBodyText => 'OTP ક. ઈ. મ. ત. ખ. ર. ઇ. ખ.';
+  String get loginBodyText =>
+      'અમે એક-વખત સાઈન-ઈન કોડ મોકલવા માટે તમારો ખાતા ઈ-મેઈલ માગીએ છીએ. તે તમારા ખાતાને સુરક્ષિત રાખે છે અને તમારો વાંચન ઇતિહાસ ગુપ્ત રાખે છે.';
 
   @override
-  String get loginEmailHelperText => 'Way2News ઈ. ઈ. વ.';
+  String get loginEmailHelperText => 'Way2News ખાતા સાથે જોડાયેલ ઈ-મેઈલ વાપરો.';
 
   @override
-  String get loginContractNotice => 'ઈ. OTP. ફ. OTP ન.';
+  String get loginContractNotice =>
+      'આ બિલ્ડ ઈ-મેઈલ OTP ને સપોર્ટ કરે છે. ફોન-નંબર OTP હજુ સક્ષમ નથી.';
 
   @override
-  String get loginContractNoticeSemantic => 'ઈ. OTP ટ. ફ. OTP ન.';
+  String get loginContractNoticeSemantic =>
+      'ઈ-મેઈલ OTP સપોર્ટ છે. ફોન-નંબર OTP આ બિલ્ડમાં સક્ષમ નથી.';
 
   @override
-  String get loginPrivacyLink => 'ગ. ન.';
+  String get loginPrivacyLink => 'ગોપનીયતા નિયંત્રણો';
 
   @override
-  String get loginAboutLink => 'એ. મ.';
+  String get loginAboutLink => 'એપ માહિતી';
 
   @override
-  String get loginConsentPrefix => 'ચ., OTP ક. સ. ';
+  String get loginConsentPrefix =>
+      'આગળ ચાલુ રાખવાથી, તમે એક-વખત સાઈન-ઈન કોડ મેળવવા સંમત છો. જુઓ ';
 
   @override
   String get loginConsentSuffix => '.';
 
   @override
-  String get otpHeading => '6-અ. ક. દ.';
+  String get otpHeading => '6-આંકડાનો કોડ દાખલ કરો';
 
   @override
   String otpSentToEmail(String email) {
-    return '$email પ. મ.';
+    return '$email પર મોકલ્યો';
   }
 
   @override
-  String get otpFieldLabel => 'એ. ક.';
+  String get otpFieldLabel => 'એક-વખત કોડ';
 
   @override
-  String get otpFieldHint => '6 અ.';
+  String get otpFieldHint => '6 આંકડા';
 
   @override
-  String get otpExpiredPrimary => 'ન. ક. મ.';
+  String get otpExpiredPrimary => 'નવો કોડ માગો';
 
   @override
-  String get otpVerifyPrimary => 'ચ.';
+  String get otpVerifyPrimary => 'ચકાસો';
 
   @override
-  String get otpSendingLabel => 'મ. ર.…';
+  String get otpSendingLabel => 'મોકલી રહ્યા છીએ…';
 
   @override
   String otpResendInLabel(int seconds) {
-    return '$secondsસ.માં ફ. મ.';
+    return '$secondsસે.માં ફરી મોકલો';
   }
 
   @override
-  String get otpResendLabel => 'ક. ફ. મ.';
+  String get otpResendLabel => 'કોડ ફરી મોકલો';
 
   @override
-  String get otpCodeHint => 'ઈ. ન. સ. ચ. ગ. ન. ક. મ.';
+  String get otpCodeHint =>
+      'જો કોડ ઇનબૉક્સમાં ન હોય, સ્પૅમ તપાસો અથવા કાઉન્ટડાઉન પછી નવો કોડ માગો.';
 
   @override
-  String get otpCodeExpiredStatus => 'ક. સ.';
+  String get otpCodeExpiredStatus => 'કોડ સમાપ્ત';
 
   @override
   String otpExpiresInStatus(String time) {
-    return '$timeમાં સ.';
+    return '$timeમાં સમાપ્ત';
   }
 
   @override
   String otpResendAvailableInStatus(int seconds) {
-    return '$secondsસ.માં ફ. શ.';
+    return '$secondsસે.માં ફરી મોકલી શકાશે';
   }
 
   @override
-  String get otpResendAvailableStatus => 'હ. ફ. શ.';
+  String get otpResendAvailableStatus => 'હવે ફરી મોકલી શકાય છે';
 
   @override
   String otpAttemptsStatus(num count) {
@@ -788,842 +795,881 @@ class AppLocalizationsGu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString પ.',
-      one: '$countString પ.',
-      zero: 'ક. ન.',
+      other: '$countString પ્રયાસ વપરાયા',
+      one: '$countString પ્રયાસ વપરાયો',
+      zero: 'હજુ કોઈ પ્રયાસ નહીં',
     );
     return '$_temp0';
   }
 
   @override
-  String get otpCodeExpiredError => 'ક. સ. ન. ક. મ.';
+  String get otpCodeExpiredError =>
+      'આ કોડ સમાપ્ત થઈ ગયો. ચાલુ રાખવા નવો કોડ માગો.';
 
   @override
-  String get otpCodeLengthError => '6-અ. ક. દ.';
+  String get otpCodeLengthError => '6-આંકડાનો કોડ દાખલ કરો';
 
   @override
-  String get otpCodeInvalidError => 'ક. ન. ક. ચ. ફ. પ.';
+  String get otpCodeInvalidError =>
+      'આ કોડ કામ ન આવ્યો. નવીનત્તમ કોડ તપાસો અને ફરી પ્રયાસ કરો.';
 
   @override
-  String get otpResendFailed => 'ક. ફ. ન. ઈ. ર. ફ. પ.';
+  String get otpResendFailed =>
+      'કોડ ફરી મોકલી શક્યા નહીં. આ ઈ-મેઈલ રાખો અને ફરી પ્રયાસ કરો.';
 
   @override
-  String get routerResignIn => 'ઉ.';
+  String get routerResignIn => 'નવો કોડ મેળવવા ફરી સાઈન ઈન કરો.';
 
   @override
-  String get navHome => 'હ.';
+  String get navHome => 'હોમ';
 
   @override
-  String get navSearch => 'શ.';
+  String get navSearch => 'શોધ';
 
   @override
-  String get navAlerts => 'ચ.';
+  String get navAlerts => 'ચેતવણીઓ';
 
   @override
-  String get navSaved => 'સ.';
+  String get navSaved => 'સાચવેલ';
 
   @override
-  String get navProfile => 'પ.';
+  String get navProfile => 'પ્રોફાઇલ';
 
   @override
-  String get navHomeTab => 'હ. ટ.';
+  String get navHomeTab => 'હોમ ટૅબ';
 
   @override
-  String get navSearchTab => 'શ. ટ.';
+  String get navSearchTab => 'શોધ ટૅબ';
 
   @override
-  String get navAlertsTab => 'ચ. ટ.';
+  String get navAlertsTab => 'ચેતવણીઓ ટૅબ';
 
   @override
-  String get navSavedTab => 'સ. ટ.';
+  String get navSavedTab => 'સાચવેલ વાર્તાઓ ટૅબ';
 
   @override
-  String get navProfileTab => 'પ. ટ.';
+  String get navProfileTab => 'પ્રોફાઇલ ટૅબ';
 
   @override
   String navAlertsUnread(int count) {
-    return 'ચ. ટ., $count વ.';
+    return 'ચેતવણીઓ ટૅબ, $count અણવાંચ્યી';
   }
 
   @override
-  String get offlineBannerMessage => 'ઉ.';
+  String get offlineBannerMessage => 'ઓફ્લાઈન — ઉપલબ્ધ વાર્તાઓ દર્શાવી રહ્યા';
 
   @override
-  String get offlineBannerSemantic => 'ઉ.';
+  String get offlineBannerSemantic => 'ઓફ્લાઈન. ઉપલબ્ધ વાર્તાઓ દર્શાવી રહ્યા.';
 
   @override
-  String get feedNoStoriesTitle => 'ખ. ન.';
+  String get feedNoStoriesTitle => 'હજુ કોઈ વાર્તા નથી';
 
   @override
-  String get feedNoStoriesMessage => 'ખ. ઉ. ન. RI. ઉ.';
+  String get feedNoStoriesMessage =>
+      'આ ફીડ માટે અત્યારે કોઈ વાર્તા નથી. રિફ્રેશ કરો અથવા બીજો વિષય અજમાવો.';
 
   @override
-  String get feedRefreshAction => 'ઉ.';
+  String get feedRefreshAction => 'રિફ્રેશ';
 
   @override
-  String get feedRetryAction => 'ઉ.';
+  String get feedRetryAction => 'ફરી પ્રયાસ';
 
   @override
-  String get feedOfflineTitle => 'ઑ.';
+  String get feedOfflineTitle => 'તમે ઓફ્લાઈન છો';
 
   @override
-  String get feedOfflineMessage => 'ઈ. ઉ.';
+  String get feedOfflineMessage =>
+      'નવીનત્તમ વાર્તાઓ લોડ કરવા ઇન્ટરનેટ સાથે કનેક્ટ થાઓ. કૅશ થયેલી વાર્તાઓ અહીં દેખાશે.';
 
   @override
-  String get feedTimeoutTitle => 'ઉ. ઉ.';
+  String get feedTimeoutTitle => 'ફીડ સમય સમાપ્ત';
 
   @override
-  String get feedTimeoutMessage => 'API ઉ. ઉ.';
+  String get feedTimeoutMessage =>
+      'API સમયસર જવાબ ન આપ્યો. ડેમો વાર્તાઓ લાઇવ સમાચાર તરીકે દર્શાવી રહ્યા નથી.';
 
   @override
-  String get feedServerErrorTitle => 'સ. ઉ.';
+  String get feedServerErrorTitle => 'સમાચાર સેવા અનુપલબ્ધ';
 
   @override
-  String get feedServerErrorMessage => 'સ. ભ. ઉ.';
+  String get feedServerErrorMessage =>
+      'સર્વરે ભૂલ આપી. ક્ષણ પછી ફરી પ્રયાસ કરો.';
 
   @override
-  String get feedErrorTitle => 'ખ. ઉ.';
+  String get feedErrorTitle => 'વાર્તાઓ લોડ ન થઈ';
 
   @override
-  String get feedOfflineCacheNote => 'ઑ. ઉ.';
+  String get feedOfflineCacheNote =>
+      'ઓફ્લાઈન કૅશ અથવા નમૂના સામગ્રી સ્પષ્ટ રીતે ચિહ્નિત છે.';
 
   @override
-  String get feedApiTimeoutNote => 'API ઉ. — ન. ઉ.';
+  String get feedApiTimeoutNote =>
+      'API સમય સમાપ્ત — નમૂના વાર્તાઓ દર્શાવી રહ્યા છીએ';
 
   @override
-  String get feedServerUnavailableNote => 'સ. ઉ. — ન. ઉ.';
+  String get feedServerUnavailableNote =>
+      'સર્વર અનુપલબ્ધ — ફક્ત ચિહ્નિત નમૂના વાર્તાઓ.';
 
   @override
-  String get feedApiUnavailableNote => 'API ઉ. — ન. ઉ.';
+  String get feedApiUnavailableNote =>
+      'API અનુપલબ્ધ — ફક્ત ચિહ્નિત નમૂના વાર્તાઓ.';
 
   @override
-  String get emptyBookmarksTitle => 'ઉ.';
+  String get emptyBookmarksTitle => 'કોઈ સાચવેલ વાર્તા નથી';
 
   @override
-  String get emptyBookmarksMessage => 'ઉ.';
+  String get emptyBookmarksMessage => 'પાછળ ઝડપથી શોધવા વાર્તાઓ બુકમાર્ક કરો.';
 
   @override
-  String get emptySearchTitle => 'ઉ.';
+  String get emptySearchTitle => 'કોઈ પરિણામ મળ્યું નહીં';
 
   @override
   String emptySearchQueryMessage(String query) {
-    return '“$query” ઉ.';
+    return '“$query” સાથે કશું મળ્યું નહીં. અલગ કીવર્ડ અજમાવો.';
   }
 
   @override
-  String get emptySearchDefaultMessage => 'ઉ.';
+  String get emptySearchDefaultMessage =>
+      'વિષયો, સ્થળો, અથવા પત્રકારો શોધવાનો પ્રયાસ કરો.';
 
   @override
-  String get emptyNotificationsTitle => 'ઉ.';
+  String get emptyNotificationsTitle => 'બધું વંચાઈ ગયું';
 
   @override
-  String get emptyNotificationsMessage => 'ઉ.';
+  String get emptyNotificationsMessage => 'તમારી પાસે કોઈ નવી સૂચના નથી.';
 
   @override
-  String get emptyFeedTitle => 'ઉ.';
+  String get emptyFeedTitle => 'હજુ કોઈ વાર્તા નથી';
 
   @override
-  String get emptyFeedMessage => 'ઉ.';
+  String get emptyFeedMessage =>
+      'રિફ્રેશ કરવા નીચે ખેંચો અથવા ટૂંક સમયમાં ફરી જુઓ.';
 
   @override
-  String get emptyCommentsTitle => 'ઉ.';
+  String get emptyCommentsTitle => 'વાર્તાલાપ શરૂ કરો';
 
   @override
-  String get emptyCommentsMessage => 'ઉ.';
+  String get emptyCommentsMessage => 'તમારા વિચાર શૅર કરનાર પ્રથમ બનો.';
 
   @override
-  String get exploreNewsAction => 'ઉ.';
+  String get exploreNewsAction => 'સમાચાર શોધો';
 
   @override
-  String get addCommentAction => 'ઉ.';
+  String get addCommentAction => 'ટિપ્પણી ઉમેરો';
 
   @override
-  String get bookmarksPageTitle => 'ઉ.';
+  String get bookmarksPageTitle => 'સાચવેલ વાર્તાઓ';
 
   @override
-  String get bookmarksLoadingMessage => 'ઉ.';
+  String get bookmarksLoadingMessage => 'સાચવેલ વાર્તાઓ લોડ થઈ રહી છે';
 
   @override
-  String get bookmarksEmptyTitle => 'ઉ.';
+  String get bookmarksEmptyTitle => 'કોઈ સાચવેલ વાર્તા નથી';
 
   @override
-  String get bookmarksEmptyMessage => 'ઉ.';
+  String get bookmarksEmptyMessage =>
+      'વાંચવાની સૂચિ બનાવવા વાર્તાઓ સાચવો. ઓફ્લાઈન વાંચન ફક્ત કૅશ કૉપી ધરાવતી વાર્તાઓ માટે.';
 
   @override
-  String get bookmarksBrowseNews => 'ઉ.';
+  String get bookmarksBrowseNews => 'સમાચાર જુઓ';
 
   @override
-  String get bookmarksMissingTitle => 'ઉ.';
+  String get bookmarksMissingTitle => 'સાચવેલ વાર્તાઓ અનુપલબ્ધ';
 
   @override
-  String get bookmarksMissingMessage => 'ઉ.';
+  String get bookmarksMissingMessage =>
+      'કેટલીક સાચવેલ વાર્તાઓ સમાપ્ત અથવા દૂર થઈ ગઈ હોઈ શકે. તે હવે ઉપલબ્ધ નથી.';
 
   @override
-  String get bookmarksRefreshAction => 'ઉ.';
+  String get bookmarksRefreshAction => 'રિફ્રેશ';
 
   @override
-  String get bookmarksErrorTitle => 'ઉ.';
+  String get bookmarksErrorTitle => 'સાચવેલ વાર્તાઓ અનુપલબ્ધ';
 
   @override
-  String get bookmarksErrorMessage => 'ઉ.';
+  String get bookmarksErrorMessage =>
+      'સાચવેલ વાર્તાઓ લોડ ન થઈ. ફરી પ્રયાસ કરો.';
 
   @override
-  String get bookmarksRemovedMessage => 'ઉ.';
+  String get bookmarksRemovedMessage => 'સાચવેલ માંથી દૂર થઈ';
 
   @override
-  String get bookmarksUndoAction => 'ઉ.';
+  String get bookmarksUndoAction => 'પૂર્વવત્';
 
   @override
-  String get bookmarksSyncingMessage => 'ઉ.';
+  String get bookmarksSyncingMessage => 'સાચવેલ વાર્તાઓ સિંક';
 
   @override
-  String get bookmarksRetryMessage => 'ઉ.';
+  String get bookmarksRetryMessage =>
+      'સાચવેલ વાર્તાની વિગત રિફ્રેશ કરવા ફરી પ્રયાસ.';
 
   @override
-  String get bookmarksSavedStorySemantic => 'ઉ.';
+  String get bookmarksSavedStorySemantic => 'સાચવેલ વાર્તા';
 
   @override
-  String get bookmarksRemoveSemantic => 'ઉ.';
+  String get bookmarksRemoveSemantic => 'સાચવેલ માંથી કાઢો';
 
   @override
-  String get notificationsPageTitle => 'ઉ.';
+  String get notificationsPageTitle => 'ચેતવણીઓ';
 
   @override
-  String get notificationsMarkAllRead => 'ઉ.';
+  String get notificationsMarkAllRead => 'બધું વાંચ્યું ચિહ્નિત';
 
   @override
-  String get notificationsSignInTitle => 'ઉ.';
+  String get notificationsSignInTitle => 'ચેતવણી માટે સાઈન ઈન કરો';
 
   @override
-  String get notificationsSignInMessage => 'ઉ.';
+  String get notificationsSignInMessage =>
+      'સાઈન ઈન કર્યા પછી બ્રેકિંગ સમાચાર અને ડાઈજેસ્ટ ઉપલબ્ધ.';
 
   @override
-  String get notificationsSignInAction => 'ઉ.';
+  String get notificationsSignInAction => 'સાઈન ઈન';
 
   @override
-  String get notificationsLoadingMessage => 'ઉ.';
+  String get notificationsLoadingMessage => 'ચેતવણીઓ લોડ થઈ રહી છે';
 
   @override
-  String get notificationsErrorTitle => 'ઉ.';
+  String get notificationsErrorTitle => 'ચેતવણીઓ અનુપલબ્ધ';
 
   @override
-  String get notificationsEmptyTitle => 'ઉ.';
+  String get notificationsEmptyTitle => 'હજુ કોઈ ચેતવણી નથી';
 
   @override
-  String get notificationsEmptyMessage => 'ઉ.';
+  String get notificationsEmptyMessage =>
+      'મોકલ્યા પછી બ્રેકિંગ સમાચાર અને વાર્તા અપડેટ્સ અહીં દેખાશે.';
 
   @override
-  String get notificationsBrowseAction => 'ઉ.';
+  String get notificationsBrowseAction => 'સમાચાર જુઓ';
 
   @override
-  String get notificationsUnreadSemantic => 'ઉ.';
+  String get notificationsUnreadSemantic => 'અણવાંચ્યી ચેતવણી';
 
   @override
-  String get notificationsReadSemantic => 'ઉ.';
+  String get notificationsReadSemantic => 'વાંચેલ ચેતવણી';
 
   @override
-  String get notificationsOpensSemantic => 'ઉ.';
+  String get notificationsOpensSemantic => 'વાર્તા ખોલે છે';
 
   @override
-  String get notificationsMarkReadSemantic => 'ઉ.';
+  String get notificationsMarkReadSemantic => 'ચેતવણી વાંચ્યું ચિહ્નિત';
 
   @override
-  String get notificationsTodayLabel => 'ઉ.';
+  String get notificationsTodayLabel => 'આજ';
 
   @override
-  String get notificationsYesterdayLabel => 'ઉ.';
+  String get notificationsYesterdayLabel => 'ગઈ કાલ';
 
   @override
-  String get notificationsUnreadFilter => 'ઉ.';
+  String get notificationsUnreadFilter => 'અણવાંચ્યી';
 
   @override
-  String get notificationsRetrySyncAction => 'ઉ.';
+  String get notificationsRetrySyncAction => 'વાંચ સિંક ફરી પ્રયાસ';
 
   @override
-  String get notificationsReadSyncUnavailable => 'ઉ.';
+  String get notificationsReadSyncUnavailable => 'વાંચ્યું સિંક અનુપલબ્ધ';
 
   @override
-  String get notificationsSyncingRead => 'ઉ.';
+  String get notificationsSyncingRead => 'વાંચ્યું સ્થિતિ સિંક';
 
   @override
-  String get profilePageTitle => 'ઉ.';
+  String get profilePageTitle => 'પ્રોફાઇલ';
 
   @override
-  String get profileSettingsSemantic => 'ઉ.';
+  String get profileSettingsSemantic => 'સેટિંગ્સ';
 
   @override
-  String get profileNewsPreferences => 'ઉ.';
+  String get profileNewsPreferences => 'સમાચાર પ્રાધાન્ય';
 
   @override
-  String get profileLanguageTile => 'ઉ.';
+  String get profileLanguageTile => 'ભાષા';
 
   @override
-  String get profileDistrictTile => 'ઉ.';
+  String get profileDistrictTile => 'જિલ્લો';
 
   @override
-  String get profileInterestsTile => 'ઉ.';
+  String get profileInterestsTile => 'રુચિઓ';
 
   @override
-  String get profileNotificationsTile => 'ઉ.';
+  String get profileNotificationsTile => 'સૂચનાઓ';
 
   @override
-  String get profileAlertsTile => 'ઉ.';
+  String get profileAlertsTile => 'ચેતવણી પ્રાધાન્ય';
 
   @override
-  String get profileAlertsEnabled => 'ઉ.';
+  String get profileAlertsEnabled => 'આ એપમાં ચેતવણીઓ સક્ષમ';
 
   @override
-  String get profileAlertsDisabled => 'ઉ.';
+  String get profileAlertsDisabled => 'આ એપમાં ચેતવણીઓ અક્ષમ';
 
   @override
-  String get profileAppearanceTile => 'ઉ.';
+  String get profileAppearanceTile => 'દેખાવ';
 
   @override
-  String get profileThemeTile => 'ઉ.';
+  String get profileThemeTile => 'થીમ';
 
   @override
-  String get profilePrivacySection => 'ઉ.';
+  String get profilePrivacySection => 'ગોપનીયતા અને સહાય';
 
   @override
-  String get profilePrivacyTile => 'ઉ.';
+  String get profilePrivacyTile => 'ગોપનીયતા નિયંત્રણો';
 
   @override
-  String get profilePrivacySubtitle => 'ઉ.';
+  String get profilePrivacySubtitle => 'વર્તમાન એપ નિયંત્રણ અને સપોર્ટ સંપર્ક';
 
   @override
-  String get profileHelpTile => 'ઉ.';
+  String get profileHelpTile => 'સહાય';
 
   @override
-  String get profileHelpSubtitle => 'ઉ.';
+  String get profileHelpSubtitle => 'સપોર્ટ સંપર્ક કરો અથવા એપ માહિતી જુઓ';
 
   @override
-  String get profileAccountSection => 'ઉ.';
+  String get profileAccountSection => 'ખાતું';
 
   @override
-  String get profileSignInTile => 'ઉ.';
+  String get profileSignInTile => 'સાઈન ઈન';
 
   @override
-  String get profileSignInSubtitle => 'ઉ.';
+  String get profileSignInSubtitle =>
+      'સાચવેલ ખાતા સુવિધા માટે ઈ-મેઈલ OTP વાપરો';
 
   @override
-  String get profileSignOutTile => 'ઉ.';
+  String get profileSignOutTile => 'સાઈન આઉટ';
 
   @override
-  String get profileSignOutSubtitle => 'ઉ.';
+  String get profileSignOutSubtitle => 'આ ઉપકરણ પરથી સક્રિય ઍક્સેસ દૂર કરે છે';
 
   @override
-  String get profileSignOutDialogTitle => 'ઉ.';
+  String get profileSignOutDialogTitle => 'સાઈન આઉટ?';
 
   @override
-  String get profileSignOutDialogContent => 'ઉ.';
+  String get profileSignOutDialogContent =>
+      'આ ઉપકરણ પરથી સક્રિય ખાતા ઍક્સેસ દૂર થાય છે. સ્થાનિક પ્રાધાન્ય રહે છે.';
 
   @override
-  String get profileSignOutConfirm => 'ઉ.';
+  String get profileSignOutConfirm => 'સાઈન આઉટ';
 
   @override
-  String get profileGuestReader => 'ઉ.';
+  String get profileGuestReader => 'મહેમાન વાચક';
 
   @override
-  String get profileSignInPrompt => 'ઉ.';
+  String get profileSignInPrompt => 'ખાતા સુવિધા સિંક કરવા સાઈન ઈન કરો.';
 
   @override
-  String get profileNotSelected => 'ઉ.';
+  String get profileNotSelected => 'પસંદ નથી';
 
   @override
-  String get profileNoTopics => 'ઉ.';
+  String get profileNoTopics => 'કોઈ વિષય પસંદ નથી';
 
   @override
-  String get profileThemeSystem => 'ઉ.';
+  String get profileThemeSystem => 'સિસ્ટમ ડિફૉલ્ટ';
 
   @override
-  String get profileThemeLight => 'ઉ.';
+  String get profileThemeLight => 'હળવો';
 
   @override
-  String get profileThemeDark => 'ઉ.';
+  String get profileThemeDark => 'ઘેરો';
 
   @override
-  String get historyPageTitle => 'ઉ.';
+  String get historyPageTitle => 'વાંચન ઇતિહાસ';
 
   @override
-  String get historySignInTitle => 'ઉ.';
+  String get historySignInTitle => 'ઇતિહાસ જોવા સાઈન ઈન';
 
   @override
-  String get historySignInMessage => 'ઉ.';
+  String get historySignInMessage =>
+      'સાઈન ઈન કર્યે તમારો વાંચન ઇતિહાસ સિંક થાય.';
 
   @override
-  String get historySignInAction => 'ઉ.';
+  String get historySignInAction => 'સાઈન ઈન';
 
   @override
-  String get historyLoadError => 'ઉ.';
+  String get historyLoadError => 'વાંચન ઇતિહાસ લોડ ન થયો. ફરી પ્રયાસ.';
 
   @override
-  String get historyEmptyTitle => 'ઉ.';
+  String get historyEmptyTitle => 'હજુ કોઈ વાંચન ઇતિહાસ નથી';
 
   @override
-  String get historyEmptyMessage => 'ઉ.';
+  String get historyEmptyMessage => 'તમે ખોલેલ વાર્તાઓ અહીં દેખાશે.';
 
   @override
-  String get historyExploreAction => 'ઉ.';
+  String get historyExploreAction => 'સમાચાર શોધો';
 
   @override
-  String get historyDefaultLabel => 'ઉ.';
+  String get historyDefaultLabel => 'વાર્તા';
 
   @override
-  String get articleLoadingMessage => 'ઉ.';
+  String get articleLoadingMessage => 'વાર્તા લોડ થઈ રહી છે';
 
   @override
-  String get articleSavedSemantic => 'ઉ.';
+  String get articleSavedSemantic => 'સાચવ્યું';
 
   @override
-  String get articleSaveSemantic => 'ઉ.';
+  String get articleSaveSemantic => 'સાચવો';
 
   @override
-  String get articleMoreActionsSemantic => 'ઉ.';
+  String get articleMoreActionsSemantic => 'વધુ લેખ ક્રિયાઓ';
 
   @override
-  String get articleShareSemantic => 'ઉ.';
+  String get articleShareSemantic => 'શૅર';
 
   @override
-  String get articleSourceSemantic => 'ઉ.';
+  String get articleSourceSemantic => 'સ્રોત લિંક ખોલો';
 
   @override
-  String get articleReportSemantic => 'ઉ.';
+  String get articleReportSemantic => 'વાર્તા રિપોર્ટ કરો';
 
   @override
-  String get articleReportDialogTitle => 'ઉ.';
+  String get articleReportDialogTitle => 'વાર્તા રિપોર્ટ કરો';
 
   @override
-  String get articleReportDialogContent => 'ઉ.';
+  String get articleReportDialogContent =>
+      'સંપાદકીય ટીમ આ વાર્તા કેમ સમીક્ષા કરે તે પસંદ કરો.';
 
   @override
-  String get articleReportOptionIncorrect => 'ઉ.';
+  String get articleReportOptionIncorrect => 'ખોટું અથવા જૂનું';
 
   @override
-  String get articleReportOptionHarmful => 'ઉ.';
+  String get articleReportOptionHarmful => 'હાનિકારક અથવા ભ્રામક';
 
   @override
   String articleReportConfirm(String reason) {
-    return 'ઉ. $reason';
+    return 'રિપોર્ટ નોંધ્યો: $reason';
   }
 
   @override
-  String get articleOpenSourceTitle => 'ઉ.';
+  String get articleOpenSourceTitle => 'બાહ્ય સ્રોત ખોલવો?';
 
   @override
   String articleOpenSourceContent(String host) {
-    return 'ઉ. $host ઉ.';
+    return 'આ Way2News ની બહાર $host ખોલે છે. બાહ્ય લિંક્સ આ એપ દ્વારા સંચાલિત નથી.';
   }
 
   @override
-  String get articleOpenSourceAction => 'ઉ.';
+  String get articleOpenSourceAction => 'સ્રોત ખોલો';
 
   @override
-  String get articleSourceLinkError => 'ઉ.';
+  String get articleSourceLinkError => 'સ્રોત લિંક ખોલી ન શક્યા.';
 
   @override
-  String get articleNoConnectionTitle => 'ઉ.';
+  String get articleNoConnectionTitle => 'કોઈ કનેક્શન નથી';
 
   @override
-  String get articleServerErrorTitle => 'ઉ.';
+  String get articleServerErrorTitle => 'સર્વર ભૂલ';
 
   @override
-  String get articleTimeoutTitle => 'ઉ.';
+  String get articleTimeoutTitle => 'વાર્તા સમય સમાપ્ત';
 
   @override
-  String get articleUnavailableTitle => 'ઉ.';
+  String get articleUnavailableTitle => 'વાર્તા અનુપલબ્ધ';
 
   @override
-  String get articleUnavailableMessage => 'ઉ.';
+  String get articleUnavailableMessage => 'આ વાર્તા હવે ઉપલબ્ધ નથી.';
 
   @override
-  String get articleBodySemantic => 'ઉ.';
+  String get articleBodySemantic => 'લેખ મુખ્ય ભાગ';
 
   @override
-  String get articleImageSemantic => 'ઉ.';
+  String get articleImageSemantic => 'લેખ છબી';
 
   @override
-  String get articleBreakingLabel => 'ઉ.';
+  String get articleBreakingLabel => 'બ્રેકિંગ';
 
   @override
-  String get articleMissingBody => 'ઉ.';
+  String get articleMissingBody => 'આ લેખ માટે વાર્તા લખાણ અનુપલબ્ધ છે.';
 
   @override
-  String get articleCloseTooltip => 'ઉ.';
+  String get articleCloseTooltip => 'વાર્તા બંધ કરો';
 
   @override
-  String get articleTextSizeTooltip => 'ઉ.';
+  String get articleTextSizeTooltip => 'વાંચન ટેક્સ્ટ કદ';
 
   @override
-  String get searchPageTitle => 'ઉ.';
+  String get searchPageTitle => 'શોધ';
 
   @override
-  String get searchInputSemantic => 'ઉ.';
+  String get searchInputSemantic => 'સમાચાર શોધ';
 
   @override
-  String get searchInputHint => 'ઉ.';
+  String get searchInputHint => 'વિષયો, જિલ્લા, અથવા મથાળા શોધો';
 
   @override
-  String get searchInputSemanticLabel => 'ઉ.';
+  String get searchInputSemanticLabel => 'સમાચાર શોધ ઇનપુટ';
 
   @override
-  String get searchTypeHint => 'ઉ.';
+  String get searchTypeHint => 'ગુજરાતી, અંગ્રેજી, અથવા બંનેમાં ટાઇપ કરો.';
 
   @override
-  String get searchSearchingNow => 'ઉ.…';
+  String get searchSearchingNow => 'ટાઈપ કરતા-કરતા શોધ…';
 
   @override
-  String get searchCategoriesTitle => 'ઉ.';
+  String get searchCategoriesTitle => 'શ્રેણીઓ';
 
   @override
-  String get searchCategoriesUnavailable => 'ઉ.';
+  String get searchCategoriesUnavailable => 'શ્રેણીઓ અત્યારે અનુપલબ્ધ છે.';
 
   @override
   String searchResultsForQuery(String query) {
-    return '“$query” ઉ.…';
+    return '“$query” શોધી રહ્યા છીએ…';
   }
 
   @override
-  String get searchSuggestionsTitle => 'ઉ.';
+  String get searchSuggestionsTitle => 'સૂચનો';
 
   @override
   String searchSuggestionsHint(String query) {
-    return '“$query” ઉ.';
+    return '“$query” શોધવા Search દબાવો.';
   }
 
   @override
-  String get searchRecentTitle => 'ઉ.';
+  String get searchRecentTitle => 'તાજેતરની શોધ';
 
   @override
-  String get searchNoRecentMessage => 'ઉ.';
+  String get searchNoRecentMessage =>
+      'શોધ ઉપયોગ કર્યા પછી તમારી શોધ અહીં દેખાશે.';
 
   @override
-  String get searchClearAll => 'ઉ.';
+  String get searchClearAll => 'બધું સાફ કરો';
 
   @override
   String searchRecentItemSemantic(String query) {
-    return 'ઉ. $query';
+    return 'તાજેતરની શોધ $query';
   }
 
   @override
-  String get searchRemoveRecentSemantic => 'ઉ.';
+  String get searchRemoveRecentSemantic => 'તાજેતરની શોધ કાઢો';
 
   @override
-  String get searchDistrictTitle => 'ઉ.';
+  String get searchDistrictTitle => 'જિલ્લો';
 
   @override
-  String get searchDistrictHint => 'ઉ.';
+  String get searchDistrictHint =>
+      'અહીં શોધવા ઓનબોર્ડિંગ અથવા પ્રોફાઇલમાં જિલ્લો પસંદ કરો.';
 
   @override
-  String get searchResultsUnavailableTitle => 'ઉ.';
+  String get searchResultsUnavailableTitle => 'શોધ અનુપલબ્ધ';
 
   @override
-  String get searchResultsUnavailableMessage => 'ઉ.';
+  String get searchResultsUnavailableMessage =>
+      'શોધ પરિણામો લોડ ન થઈ. ફરી પ્રયાસ કરો.';
 
   @override
   String searchNoResultsTitle(String query) {
-    return '“$query” ઉ.';
+    return '“$query” માટે કોઈ પરિણામ નહીં';
   }
 
   @override
-  String get searchNoResultsMessage => 'ઉ.';
+  String get searchNoResultsMessage =>
+      'ટૂંકો શબ્દ અજમાવો, જોડણી તપાસો, અથવા જિલ્લો, શ્રેણી, કે વ્યાપક વિષય શોધો.';
 
   @override
   String searchNoResultsSemantic(String query) {
-    return 'ઉ. $query';
+    return '$query માટે કોઈ શોધ પરિણામ નહીં';
   }
 
   @override
-  String get commentInputReplyHint => 'ઉ.';
+  String get commentInputReplyHint => 'જવાબ લખો…';
 
   @override
-  String get commentInputHint => 'ઉ.';
+  String get commentInputHint => 'ટિપ્પણી ઉમેરો…';
 
   @override
-  String get commentAddFailed => 'ઉ.';
+  String get commentAddFailed => 'ટિપ્પણી ઉમેરવામાં નિષ્ફળ. ફરી પ્રયાસ કરો.';
 
   @override
-  String get commentAnonymousAuthor => 'ઉ.';
+  String get commentAnonymousAuthor => 'અજ્ઞાત';
 
   @override
-  String get commentAuthorBadge => 'ઉ.';
+  String get commentAuthorBadge => 'લેખક';
 
   @override
-  String get commentModeratedBadge => 'ઉ.';
+  String get commentModeratedBadge => 'સમીક્ષા હેઠળ';
 
   @override
-  String get commentModeratedMessage => 'ઉ.';
+  String get commentModeratedMessage => 'આ ટિપ્પણી સમીક્ષા હેઠળ છે';
 
   @override
-  String get commentReplyAction => 'ઉ.';
+  String get commentReplyAction => 'જવાબ';
 
   @override
   String commentReplyingTo(String user) {
-    return 'ઉ. $user';
+    return '$user ને જવાબ';
   }
 
   @override
   String aboutVersionLabel(String version) {
-    return 'ઉ. $version';
+    return 'સંસ્કરણ $version';
   }
 
   @override
-  String get aboutTagline => 'ઉ.';
+  String get aboutTagline => 'પ્રાદેશિક સમાચાર, તમારા માટે';
 
   @override
-  String get aboutDescription => 'ઉ.';
+  String get aboutDescription =>
+      'Way2News તમારી ભાષામાં, તમારા સમુદાય માટે વિશ્વસ્ત સ્થાનિક અને પ્રાદેશિક પત્રકારત્વ પ્રદાન કરે છે.';
 
   @override
-  String get aboutSupportedLanguages => 'ઉ.';
+  String get aboutSupportedLanguages => 'સમર્થિત ભાષાઓ';
 
   @override
   String aboutCopyright(String year) {
-    return '© $year ઉ.';
+    return '© $year Way2News. સર્વ અધિકાર સુરક્ષિત.';
   }
 
   @override
-  String get settingsClearCacheDialogTitle => 'ઉ.';
+  String get settingsClearCacheDialogTitle => 'કૅશ સાફ કરો';
 
   @override
-  String get settingsClearCacheDialogMessage => 'ઉ.';
+  String get settingsClearCacheDialogMessage =>
+      'આ કૅશ થયેલ લેખ અને છબીઓ દૂર કરશે. તમારા બુકમાર્ક અને પ્રાધાન્ય પ્રભાવિત નહીં થાય.';
 
   @override
-  String get settingsClearCacheAction => 'ઉ.';
+  String get settingsClearCacheAction => 'સાફ';
 
   @override
-  String get settingsContactEmailValue => 'ઉ.';
+  String get settingsContactEmailValue => 'Email: support@way2news.com';
 
   @override
-  String get settingsAutoplayTile => 'ઉ.';
+  String get settingsAutoplayTile => 'ઑટો-પ્લે';
 
   @override
-  String get settingsParentalControlTile => 'ઉ.';
+  String get settingsParentalControlTile => 'વાલી નિયંત્રણ';
 
   @override
-  String get settingsParentalControlDesc => 'ઉ.';
+  String get settingsParentalControlDesc =>
+      'વાલી નિયંત્રણ સક્ષમ કરવાથી અભદ્ર સામગ્રી બ્લૉક થાય છે.';
 
   @override
-  String get settingsTermsAndConditions => 'ઉ.';
+  String get settingsTermsAndConditions => 'નિયમો & શરતો';
 
   @override
-  String get settingsLearnMore => 'ઉ.';
+  String get settingsLearnMore => 'Way2News વિશે વધુ જાણો';
 
   @override
-  String get settingsAppearanceTitle => 'ઉ.';
+  String get settingsAppearanceTitle => 'દેખાવ';
 
   @override
-  String get settingsAppearanceDescription => 'ઉ.';
+  String get settingsAppearanceDescription =>
+      'Way2News તમારા ઉપકરણ પર કઈ રીતે દેખાય તે પસંદ કરો.';
 
   @override
-  String get settingsLanguagePageTitle => 'ઉ.';
+  String get settingsLanguagePageTitle => 'ભાષા';
 
   @override
-  String get settingsLanguageUpdated => 'ઉ.';
+  String get settingsLanguageUpdated => 'ભાષા અપડેટ થઈ';
 
   @override
-  String get settingsNotificationInfo => 'ઉ.';
+  String get settingsNotificationInfo =>
+      'સૂચના ચૂકી રહ્યા લાગે, તો બધાં અપડેટ તરત મેળવવા આ પગલાં અનુસરો.';
 
   @override
-  String get settingsNotificationInfoControl => 'ઉ.';
+  String get settingsNotificationInfoControl =>
+      'આ એપ પ્રાધાન્ય નિયંત્રિત કરે. સિસ્ટમ પ્રવેશ OS દ્વારા સંચાલિત.';
 
   @override
-  String get settingsClearDataControlInfo => 'ઉ.';
+  String get settingsClearDataControlInfo =>
+      'વિઘ્નકારક: કૅશ સ્થિતિ સાફ, ખાતા અથવા પ્રાધાન્ય નહીં';
 
   @override
-  String get settingsPrivacySummary => 'ઉ.';
+  String get settingsPrivacySummary =>
+      'વર્તમાન ઇન-એપ સારાંશ; નીતિ વિનંતી માટે સપોર્ટ સંપર્ક';
 
   @override
-  String get settingsSignOutDestructiveInfo => 'ઉ.';
+  String get settingsSignOutDestructiveInfo =>
+      'વિઘ્નકારક: આ ઉપકરણ પર સક્રિય ઍક્સેસ દૂર';
 
   @override
-  String get settingsSignOutDialogContent => 'ઉ.';
+  String get settingsSignOutDialogContent =>
+      'આ ઉપકરણ પરથી સક્રિય ખાતા ઍક્સેસ દૂર થાય છે. સ્થાનિક પ્રાધાન્ય રહે છે.';
 
   @override
-  String get settingsClearDataDialogContent => 'ઉ.';
+  String get settingsClearDataDialogContent =>
+      'આ કૅશ સ્થિતિ અને ઇન-મૅમરી છબીઓ સાફ કરે છે. ખાતા ડેટા અને પ્રાધાન્ય પ્રભાવિત નહીં.';
 
   @override
-  String get settingsContactSupportEmail => 'ઉ.';
+  String get settingsContactSupportEmail => 'Email support@way2news.com';
 
   @override
-  String get feedShareFailed => 'ઉ.';
+  String get feedShareFailed => 'આ વાર્તા શૅર ન થઈ.';
 
   @override
-  String get feedStorySaved => 'ઉ.';
+  String get feedStorySaved => 'વાર્તા સાચવાઈ';
 
   @override
-  String get feedStoryRemoved => 'ઉ.';
+  String get feedStoryRemoved => 'વાર્તા સાચવેલ માંથી દૂર થઈ';
 
   @override
-  String get feedSaveError => 'ઉ.';
+  String get feedSaveError => 'સાચવેલ વાર્તા અપડેટ ન થઈ.';
 
   @override
-  String get feedReactionAdded => 'ઉ.';
+  String get feedReactionAdded => 'પ્રતિક્રિયા ઉમેરાઈ';
 
   @override
-  String get feedReactionRemoved => 'ઉ.';
+  String get feedReactionRemoved => 'પ્રતિક્રિયા દૂર થઈ';
 
   @override
-  String get feedActionClose => 'ઉ.';
+  String get feedActionClose => 'બંધ';
 
   @override
-  String get feedActionBookmark => 'ઉ.';
+  String get feedActionBookmark => 'બુકમાર્ક';
 
   @override
-  String get feedActionRemoveBookmark => 'ઉ.';
+  String get feedActionRemoveBookmark => 'બુકમાર્ક કાઢો';
 
   @override
-  String get feedActionSaveOffline => 'ઉ.';
+  String get feedActionSaveOffline => 'ઓફ્લાઈન વાંચવા સાચવો';
 
   @override
-  String get feedActionRemoveSaved => 'ઉ.';
+  String get feedActionRemoveSaved => 'સાચવેલ માંથી કાઢો';
 
   @override
-  String get feedSaveSemantic => 'ઉ.';
+  String get feedSaveSemantic => 'વાર્તા સાચવો';
 
   @override
-  String get feedRemoveSemantic => 'ઉ.';
+  String get feedRemoveSemantic => 'સાચવેલ વાર્તા કાઢો';
 
   @override
-  String get feedReadMoreLabel => 'વ. ઉ.';
+  String get feedReadMoreLabel => 'વધુ વાંચો';
 
   @override
-  String get feedReadMoreHint => 'ઉ. ઉ.';
+  String get feedReadMoreHint => 'પૂરી વાર્તા માટે \'વધુ વાંચો\' ટૅપ કરો.';
 
   @override
-  String get feedLoadingSummary => 'સ. લ.';
+  String get feedLoadingSummary => 'વાર્તા સારાંશ લોડ થઈ રહ્યો છે';
 
   @override
   String feedStoryCount(int current, int total) {
-    return 'ઉ. $current of $total. ઉ.';
+    return 'વાર્તા $totalમાંની $current. આગળ માટે ઉપર સ્વાઇપ કરો.';
   }
 
   @override
-  String get feedSwipeHint => 'ઉ.';
+  String get feedSwipeHint => 'આગળની વાર્તા માટે ઉપર સ્વાઇપ કરો';
 
   @override
-  String get feedGestureCoach => 'ઉ. ઉ. ઉ.';
+  String get feedGestureCoach =>
+      'આગળની વાર્તા માટે ઉપર સ્વાઇપ કરો. ફીડ નિયંત્રણ માટે ટોચ બાર વાપરો.';
 
   @override
   String feedImageUnavailableFor(String title) {
-    return '$title ન. છ.';
+    return '$title માટે છબી અનુપલબ્ધ';
   }
 
   @override
   String feedStoryImageFor(String title) {
-    return '$title ખ. છ.';
+    return '$title માટે વાર્તા છબી';
   }
 
   @override
-  String get feedNoImageLabel => 'છ. ન.';
+  String get feedNoImageLabel => 'કોઈ છબી ઉપલબ્ધ નથી';
 
   @override
-  String get feedLoadingStory => 'ખ. લ.';
+  String get feedLoadingStory => 'વાર્તા લોડ થઈ રહી છે';
 
   @override
-  String get feedLoadingStories => 'ખ. લ.';
+  String get feedLoadingStories => 'વાર્તાઓ લોડ થઈ રહી છે';
 
   @override
-  String get feedJustNow => 'હ.';
+  String get feedJustNow => 'હમણાં જ';
 
   @override
-  String get feedSourceVerified => 'ઉ.';
+  String get feedSourceVerified => 'ચકાસાયેલ વાર્તા';
 
   @override
-  String get feedDismissTooltip => 'ઉ.';
+  String get feedDismissTooltip => 'બંધ કરો';
 
   @override
-  String get feedRegenerateSummary => 'ઉ.';
+  String get feedRegenerateSummary => 'સારાંશ ફરી બનાવો';
 
   @override
-  String get feedBreakingLabel => 'ત. ખ.';
+  String get feedBreakingLabel => 'બ્રેકિંગ';
 
   @override
-  String get feedChangeLanguageSemantic => 'ઉ.';
+  String get feedChangeLanguageSemantic => 'ભાષા બદલો';
 
   @override
-  String get feedRefreshStoriesSemantic => 'ઉ.';
+  String get feedRefreshStoriesSemantic => 'વાર્તાઓ રિફ્રેશ કરો';
 
   @override
   String feedAlertsUnreadSemantic(int count) {
-    return 'ઉ. $count ઉ.';
+    return 'ચેતવણીઓ, $count અણવાંચ્યી';
   }
 
   @override
-  String get feedAlertsSemantic => 'ઉ.';
+  String get feedAlertsSemantic => 'ચેતવણીઓ';
 
   @override
-  String get a11yDismiss => 'ઉ.';
+  String get a11yDismiss => 'બંધ કરો';
 
   @override
-  String get a11yLoading => 'ઉ.';
+  String get a11yLoading => 'લોડ થઈ રહ્યું છે';
 
   @override
-  String get a11yBookmarkSave => 'ઉ.';
+  String get a11yBookmarkSave => 'બુકમાર્ક';
 
   @override
-  String get a11yBookmarkRemove => 'ઉ.';
+  String get a11yBookmarkRemove => 'બુકમાર્ક કાઢો';
 
   @override
-  String get a11yLike => 'ઉ.';
+  String get a11yLike => 'પસંદ';
 
   @override
-  String get a11yUnlike => 'ઉ.';
+  String get a11yUnlike => 'નાપસંદ';
 
   @override
   String a11yCategoryLabel(String label) {
-    return 'ઉ. $label';
+    return 'શ્રેણી: $label';
   }
 
   @override
-  String get a11yVideoUnavailable => 'ઉ.';
+  String get a11yVideoUnavailable => 'વીડિઓ અનુપલબ્ધ';
 
   @override
-  String get a11yBreakingNewsOpen => 'ઉ.';
+  String get a11yBreakingNewsOpen => 'બ્રેકિંગ વાર્તા ખોલો';
 
   @override
-  String get a11yBreakingNewsDismiss => 'ઉ.';
+  String get a11yBreakingNewsDismiss => 'બ્રેકિંગ વાર્તા બંધ કરો';
 
   @override
-  String get a11yClearSearch => 'ઉ.';
+  String get a11yClearSearch => 'શોધ સાફ કરો';
 
   @override
-  String get a11ySearch => 'ઉ.';
+  String get a11ySearch => 'શોધ';
 
   @override
-  String get a11yPasswordShow => 'ઉ.';
+  String get a11yPasswordShow => 'બતાવો';
 
   @override
-  String get a11yPasswordHide => 'ઉ.';
+  String get a11yPasswordHide => 'છુપાવો';
 
   @override
-  String get a11yButtonLoading => 'ઉ.';
+  String get a11yButtonLoading => 'લોડ થઈ રહ્યું છે';
 
   @override
-  String get a11yVerifiedSource => 'ઉ.';
+  String get a11yVerifiedSource => 'ચકાસાયેલ';
 
   @override
   String a11ySourceMeta(String source) {
-    return 'ઉ. $source';
+    return 'સ્રોત $source';
   }
 
   @override
   String a11yLocationMeta(String location) {
-    return 'ઉ. $location';
+    return 'સ્થાન $location';
   }
 
   @override
   String a11yPublishedMeta(String time) {
-    return 'ઉ. $time';
+    return 'પ્રકાશિત $time';
   }
 
   @override
-  String get a11yCommentShare => 'ઉ.';
+  String get a11yCommentShare => 'શૅર';
 
   @override
-  String get a11yCommentListen => 'ઉ.';
+  String get a11yCommentListen => 'સાંભળો';
 
   @override
-  String get a11yCommentMore => 'ઉ.';
+  String get a11yCommentMore => 'વધુ';
 
   @override
-  String get a11yStoryComment => 'ઉ.';
+  String get a11yStoryComment => 'ટિપ્પણી';
 }

@@ -347,20 +347,20 @@
   "privacyYourControls": "உங்கள் கட்டுப்பாடுகள்",
   "privacyServiceOperation": "சேவை செயல்பாடு",
   "aboutTitle": "பற்றி",
-  "loginEmailRequired": "Email is required",
-  "loginPhoneNotSupported": "Phone sign-in is not available. Use your account email.",
-  "loginInvalidEmail": "Enter a valid email address",
-  "loginSendFailed": "We could not send a sign-in code. Check the email and try again.",
-  "loginBodyText": "We ask for your account email to send a one-time sign-in code. It helps protect your saved stories, alerts, and preferences.",
-  "loginEmailHelperText": "Use the email tied to your Way2News account.",
-  "loginContractNotice": "This build supports email OTP. Phone-number OTP is not enabled yet.",
-  "loginContractNoticeSemantic": "Email OTP is supported. Phone-number OTP is not enabled in this build.",
-  "loginPrivacyLink": "privacy controls",
-  "loginAboutLink": "app information",
-  "loginConsentPrefix": "By continuing, you agree to receive a one-time sign-in code. See ",
+  "loginEmailRequired": "மின்னஞ்சல் தேவை",
+  "loginPhoneNotSupported": "தொலைபேசி உள்நுழைவு கிடைக்கவில்லை. உங்கள் கணக்கு மின்னஞ்சலை பயன்படுத்துங்கள்.",
+  "loginInvalidEmail": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்",
+  "loginSendFailed": "உள்நுழைவு குறியீட்டை அனுப்ப முடியவில்லை. மின்னஞ்சலை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "loginBodyText": "ஒரு முறை உள்நுழைவு குறியீட்டை அனுப்ப நாங்கள் உங்கள் கணக்கு மின்னஞ்சலை கேட்கிறோம். இது உங்கள் கணக்கை பாதுகாக்கவும் வாசிப்பு வரலாற்றை தனிப்பட்டதாக வைக்கவும் உதவுகிறது.",
+  "loginEmailHelperText": "உங்கள் Way2News கணக்குடன் இணைக்கப்பட்ட மின்னஞ்சலை பயன்படுத்துங்கள்.",
+  "loginContractNotice": "இந்த பிரிவு மின்னஞ்சல் OTP ஐ ஆதரிக்கிறது. தொலைபேசி எண் OTP இன்னும் செயல்படுத்தப்படவில்லை.",
+  "loginContractNoticeSemantic": "மின்னஞ்சல் OTP ஆதரிக்கப்படுகிறது. இந்த பிரிவில் தொலைபேசி எண் OTP செயல்படுத்தப்படவில்லை.",
+  "loginPrivacyLink": "தனியுரிமை கட்டுப்பாடுகள்",
+  "loginAboutLink": "பயன்பாட்டு தகவல்",
+  "loginConsentPrefix": "தொடர்வதன் மூலம், ஒரு முறை உள்நுழைவு குறியீட்டை பெற நீங்கள் ஒப்புக்கொள்கிறீர்கள். பார்க்கவும் ",
   "loginConsentSuffix": ".",
-  "otpHeading": "Enter the 6-digit code",
-  "otpSentToEmail": "Sent to {email}",
+  "otpHeading": "6 இலக்க குறியீட்டை உள்ளிடுங்கள்",
+  "otpSentToEmail": "{email} க்கு அனுப்பப்பட்டது",
   "@otpSentToEmail": {
     "placeholders": {
       "email": {
@@ -368,12 +368,12 @@
       }
     }
   },
-  "otpFieldLabel": "One-time code",
-  "otpFieldHint": "6 digits",
-  "otpExpiredPrimary": "Request a new code",
-  "otpVerifyPrimary": "Verify",
-  "otpSendingLabel": "Sending…",
-  "otpResendInLabel": "Resend in {seconds}s",
+  "otpFieldLabel": "ஒரு முறை குறியீடு",
+  "otpFieldHint": "6 இலக்கங்கள்",
+  "otpExpiredPrimary": "புதிய குறியீட்டை கோருங்கள்",
+  "otpVerifyPrimary": "சரிபார்க்கவும்",
+  "otpSendingLabel": "அனுப்புகிறது…",
+  "otpResendInLabel": "{seconds}வி. இல் மீண்டும் அனுப்பு",
   "@otpResendInLabel": {
     "placeholders": {
       "seconds": {
@@ -381,10 +381,10 @@
       }
     }
   },
-  "otpResendLabel": "Resend code",
-  "otpCodeHint": "If the code is not in your inbox, check spam or request a new code after the countdown. We never ask for your password here.",
-  "otpCodeExpiredStatus": "Code expired",
-  "otpExpiresInStatus": "Expires in {time}",
+  "otpResendLabel": "குறியீட்டை மீண்டும் அனுப்பு",
+  "otpCodeHint": "குறியீடு இன்பாக்ஸில் இல்லையென்றால், ஸ்பேமை சரிபார்க்கவும் அல்லது கவுண்ட்டவுனுக்கு பிறகு புதிய குறியீட்டை கோருங்கள்.",
+  "otpCodeExpiredStatus": "குறியீடு காலாவதி",
+  "otpExpiresInStatus": "{time} இல் காலாவதியாகும்",
   "@otpExpiresInStatus": {
     "placeholders": {
       "time": {
@@ -392,7 +392,7 @@
       }
     }
   },
-  "otpResendAvailableInStatus": "Resend available in {seconds}s",
+  "otpResendAvailableInStatus": "{seconds}வி. இல் மீண்டும் அனுப்ப கிடைக்கும்",
   "@otpResendAvailableInStatus": {
     "placeholders": {
       "seconds": {
@@ -400,8 +400,8 @@
       }
     }
   },
-  "otpResendAvailableStatus": "Resend available now",
-  "otpAttemptsStatus": "{count, plural, =0{No attempts yet} one{{count} attempt used} other{{count} attempts used}}",
+  "otpResendAvailableStatus": "இப்போது மீண்டும் அனுப்ப கிடைக்கும்",
+  "otpAttemptsStatus": "{count, plural, =0{இன்னும் எந்த முயற்சியும் இல்லை} one{{count} முயற்சி பயன்படுத்தப்பட்டது} other{{count} முயற்சிகள் பயன்படுத்தப்பட்டன}}",
   "@otpAttemptsStatus": {
     "placeholders": {
       "count": {
@@ -410,22 +410,22 @@
       }
     }
   },
-  "otpCodeExpiredError": "This code expired. Request a new code to continue.",
-  "otpCodeLengthError": "Enter the 6-digit code",
-  "otpCodeInvalidError": "That code did not work. Check the latest code and try again.",
-  "otpResendFailed": "We could not resend the code. Keep this email and try again.",
-  "routerResignIn": "Please sign in again to receive a new code.",
-  "navHome": "Home",
-  "navSearch": "Search",
-  "navAlerts": "Alerts",
-  "navSaved": "Saved",
-  "navProfile": "Profile",
-  "navHomeTab": "Home tab",
-  "navSearchTab": "Search tab",
-  "navAlertsTab": "Alerts tab",
-  "navSavedTab": "Saved stories tab",
-  "navProfileTab": "Profile tab",
-  "navAlertsUnread": "Alerts tab, {count} unread",
+  "otpCodeExpiredError": "இந்த குறியீடு காலாவதியானது. தொடர புதிய குறியீட்டை கோருங்கள்.",
+  "otpCodeLengthError": "6 இலக்க குறியீட்டை உள்ளிடுங்கள்",
+  "otpCodeInvalidError": "அந்த குறியீடு வேலை செய்யவில்லை. சமீபத்திய குறியீட்டை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "otpResendFailed": "குறியீட்டை மீண்டும் அனுப்ப முடியவில்லை. இந்த மின்னஞ்சலை வைத்திருங்கள் மீண்டும் முயற்சிக்கவும்.",
+  "routerResignIn": "புதிய குறியீட்டை பெற மீண்டும் உள்நுழையுங்கள்.",
+  "navHome": "முகப்பு",
+  "navSearch": "தேடு",
+  "navAlerts": "எச்சரிக்கைகள்",
+  "navSaved": "சேமித்தவை",
+  "navProfile": "சுயவிவரம்",
+  "navHomeTab": "முகப்பு தாவல்",
+  "navSearchTab": "தேடல் தாவல்",
+  "navAlertsTab": "எச்சரிக்கைகள் தாவல்",
+  "navSavedTab": "சேமித்த கதைகள் தாவல்",
+  "navProfileTab": "சுயவிவரம் தாவல்",
+  "navAlertsUnread": "எச்சரிக்கைகள் தாவல், {count} படிக்காதவை",
   "@navAlertsUnread": {
     "placeholders": {
       "count": {
@@ -433,27 +433,27 @@
       }
     }
   },
-  "offlineBannerMessage": "Offline — showing available stories",
-  "offlineBannerSemantic": "Offline. Showing available stories.",
-  "feedNoStoriesTitle": "No stories yet",
-  "feedNoStoriesMessage": "There are no stories for this feed right now. Refresh or try another topic.",
-  "feedRefreshAction": "Refresh",
-  "feedRetryAction": "Retry",
-  "feedOfflineTitle": "You are offline",
-  "feedOfflineMessage": "Connect to the internet to load the latest stories. Cached stories will appear here when available.",
-  "feedTimeoutTitle": "The feed timed out",
-  "feedTimeoutMessage": "The API did not respond in time. We are not showing demo stories as live news.",
-  "feedServerErrorTitle": "News service unavailable",
-  "feedServerErrorMessage": "The server returned an error. Try again in a moment.",
-  "feedErrorTitle": "Could not load stories",
-  "feedOfflineCacheNote": "Offline cache or sample content is clearly marked.",
-  "feedApiTimeoutNote": "API timeout — showing sample stories",
-  "feedServerUnavailableNote": "Server unavailable — showing marked sample stories only.",
-  "feedApiUnavailableNote": "API unavailable — showing marked sample stories only.",
-  "emptyBookmarksTitle": "No saved stories",
-  "emptyBookmarksMessage": "Bookmark stories to find them here later.",
-  "emptySearchTitle": "No results found",
-  "emptySearchQueryMessage": "Nothing matched “{query}”. Try different keywords.",
+  "offlineBannerMessage": "ஆஃப்லைன் — கிடைக்கக்கூடிய கதைகளை காட்டுகிறது",
+  "offlineBannerSemantic": "ஆஃப்லைன். கிடைக்கக்கூடிய கதைகளை காட்டுகிறது.",
+  "feedNoStoriesTitle": "இன்னும் கதைகள் இல்லை",
+  "feedNoStoriesMessage": "இந்த ஊட்டத்தில் இப்போது கதைகள் இல்லை. புதுப்பிக்கவும் அல்லது வேறொரு தலைப்பை முயற்சிக்கவும்.",
+  "feedRefreshAction": "புதுப்பி",
+  "feedRetryAction": "மீண்டும் முயற்சி",
+  "feedOfflineTitle": "நீங்கள் ஆஃப்லைனில் இருக்கிறீர்கள்",
+  "feedOfflineMessage": "சமீபத்திய கதைகளை ஏற்ற இணையத்துடன் இணைக்கவும். கேஷ் கதைகள் இங்கே தோன்றும்.",
+  "feedTimeoutTitle": "ஊட்ட நேர வரம்பு கடந்தது",
+  "feedTimeoutMessage": "API சரியான நேரத்தில் பதிலளிக்கவில்லை. டெமோ கதைகள் நேரடி செய்தியாக காட்டப்படவில்லை.",
+  "feedServerErrorTitle": "செய்தி சேவை கிடைக்கவில்லை",
+  "feedServerErrorMessage": "சேவையகம் பிழை திருப்பியது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
+  "feedErrorTitle": "கதைகளை ஏற்ற முடியவில்லை",
+  "feedOfflineCacheNote": "ஆஃப்லைன் கேஷ் அல்லது மாதிரி உள்ளடக்கம் தெளிவாக குறிக்கப்பட்டுள்ளது.",
+  "feedApiTimeoutNote": "API நேர வரம்பு கடந்தது — மாதிரி கதைகள் காட்டப்படுகின்றன",
+  "feedServerUnavailableNote": "சேவையகம் கிடைக்கவில்லை — குறிக்கப்பட்ட மாதிரி கதைகள் மட்டுமே.",
+  "feedApiUnavailableNote": "API கிடைக்கவில்லை — குறிக்கப்பட்ட மாதிரி கதைகள் மட்டுமே.",
+  "emptyBookmarksTitle": "சேமித்த கதைகள் இல்லை",
+  "emptyBookmarksMessage": "பிறகு இங்கே கண்டுபிடிக்க கதைகளை புக்மார்க் செய்யுங்கள்.",
+  "emptySearchTitle": "முடிவுகள் எதுவும் இல்லை",
+  "emptySearchQueryMessage": "“{query}” க்கு எதுவும் பொருந்தவில்லை. வேறு முக்கிய வார்த்தைகளை முயற்சிக்கவும்.",
   "@emptySearchQueryMessage": {
     "placeholders": {
       "query": {
@@ -461,104 +461,104 @@
       }
     }
   },
-  "emptySearchDefaultMessage": "Try searching for topics, places, or reporters.",
-  "emptyNotificationsTitle": "All caught up",
-  "emptyNotificationsMessage": "You have no new notifications.",
-  "emptyFeedTitle": "No stories yet",
-  "emptyFeedMessage": "Pull down to refresh or check back soon.",
-  "emptyCommentsTitle": "Start the conversation",
-  "emptyCommentsMessage": "Be the first to share your thoughts.",
-  "exploreNewsAction": "Explore news",
-  "addCommentAction": "Add comment",
-  "bookmarksPageTitle": "Saved Stories",
-  "bookmarksLoadingMessage": "Loading saved stories",
-  "bookmarksEmptyTitle": "No saved stories",
-  "bookmarksEmptyMessage": "Save stories to build a reading list. Offline reading appears only for stories with a cached copy.",
-  "bookmarksBrowseNews": "Browse news",
-  "bookmarksMissingTitle": "Saved stories unavailable",
-  "bookmarksMissingMessage": "Some saved stories may have expired or been removed. They are no longer available from the current content source.",
-  "bookmarksRefreshAction": "Refresh",
-  "bookmarksErrorTitle": "Saved stories unavailable",
-  "bookmarksErrorMessage": "We could not load saved stories. Please try again.",
-  "bookmarksRemovedMessage": "Removed from Saved",
-  "bookmarksUndoAction": "Undo",
-  "bookmarksSyncingMessage": "Syncing saved stories",
-  "bookmarksRetryMessage": "Try again to refresh saved story details.",
-  "bookmarksSavedStorySemantic": "Saved story",
-  "bookmarksRemoveSemantic": "Remove from Saved",
-  "notificationsPageTitle": "Alerts",
-  "notificationsMarkAllRead": "Mark all read",
-  "notificationsSignInTitle": "Sign in for alerts",
-  "notificationsSignInMessage": "Breaking news and digests are available after you sign in.",
-  "notificationsSignInAction": "Sign in",
-  "notificationsLoadingMessage": "Loading alerts",
-  "notificationsErrorTitle": "Alerts unavailable",
-  "notificationsEmptyTitle": "No alerts yet",
-  "notificationsEmptyMessage": "Breaking news and story updates will appear here after they are sent.",
-  "notificationsBrowseAction": "Browse news",
-  "notificationsUnreadSemantic": "Unread alert",
-  "notificationsReadSemantic": "Read alert",
-  "notificationsOpensSemantic": "Opens story",
-  "notificationsMarkReadSemantic": "Mark alert as read",
-  "notificationsTodayLabel": "Today",
-  "notificationsYesterdayLabel": "Yesterday",
-  "notificationsUnreadFilter": "Unread",
-  "notificationsRetrySyncAction": "Retry read sync",
-  "notificationsReadSyncUnavailable": "Read sync unavailable",
-  "notificationsSyncingRead": "Syncing read state",
-  "profilePageTitle": "Profile",
-  "profileSettingsSemantic": "Settings",
-  "profileNewsPreferences": "News preferences",
-  "profileLanguageTile": "Language",
-  "profileDistrictTile": "District",
-  "profileInterestsTile": "Interests",
-  "profileNotificationsTile": "Notifications",
-  "profileAlertsTile": "Alert preference",
-  "profileAlertsEnabled": "Alerts enabled in this app",
-  "profileAlertsDisabled": "Alerts disabled in this app",
-  "profileAppearanceTile": "Appearance",
-  "profileThemeTile": "Theme",
-  "profilePrivacySection": "Privacy and help",
-  "profilePrivacyTile": "Privacy controls",
-  "profilePrivacySubtitle": "Current app controls and support contact",
-  "profileHelpTile": "Help",
-  "profileHelpSubtitle": "Contact support or review app information",
-  "profileAccountSection": "Account",
-  "profileSignInTile": "Sign in",
-  "profileSignInSubtitle": "Use email OTP for saved account features",
-  "profileSignOutTile": "Sign out",
-  "profileSignOutSubtitle": "Removes active access on this device",
-  "profileSignOutDialogTitle": "Sign out?",
-  "profileSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "profileSignOutConfirm": "Sign out",
-  "profileGuestReader": "Guest reader",
-  "profileSignInPrompt": "Sign in to sync account features.",
-  "profileNotSelected": "Not selected",
-  "profileNoTopics": "No topics selected",
-  "profileThemeSystem": "System default",
-  "profileThemeLight": "Light",
-  "profileThemeDark": "Dark",
-  "historyPageTitle": "Reading history",
-  "historySignInTitle": "Sign in to view history",
-  "historySignInMessage": "Your reading history syncs when you sign in.",
-  "historySignInAction": "Sign in",
-  "historyLoadError": "Could not load reading history. Try again.",
-  "historyEmptyTitle": "No reading history yet",
-  "historyEmptyMessage": "Stories you open will show up here.",
-  "historyExploreAction": "Explore news",
-  "historyDefaultLabel": "Story",
-  "articleLoadingMessage": "Loading story",
-  "articleSavedSemantic": "Saved",
-  "articleSaveSemantic": "Save",
-  "articleMoreActionsSemantic": "More article actions",
-  "articleShareSemantic": "Share",
-  "articleSourceSemantic": "Open source link",
-  "articleReportSemantic": "Report story",
-  "articleReportDialogTitle": "Report story",
-  "articleReportDialogContent": "Choose why this story should be reviewed by the editorial team.",
-  "articleReportOptionIncorrect": "Incorrect or outdated",
-  "articleReportOptionHarmful": "Harmful or misleading",
-  "articleReportConfirm": "Report noted: {reason}",
+  "emptySearchDefaultMessage": "தலைப்புகள், இடங்கள் அல்லது நிருபர்களை தேட முயற்சிக்கவும்.",
+  "emptyNotificationsTitle": "அனைத்தும் படிக்கப்பட்டன",
+  "emptyNotificationsMessage": "உங்களுக்கு புதிய அறிவிப்புகள் இல்லை.",
+  "emptyFeedTitle": "இன்னும் கதைகள் இல்லை",
+  "emptyFeedMessage": "புதுப்பிக்க கீழே இழுக்கவும் அல்லது விரைவில் மீண்டும் வரவும்.",
+  "emptyCommentsTitle": "உரையாடலை தொடங்குங்கள்",
+  "emptyCommentsMessage": "உங்கள் எண்ணங்களை முதலில் பகிருங்கள்.",
+  "exploreNewsAction": "செய்திகளை ஆராயுங்கள்",
+  "addCommentAction": "கருத்தை சேர்",
+  "bookmarksPageTitle": "சேமித்த கதைகள்",
+  "bookmarksLoadingMessage": "சேமித்த கதைகள் ஏற்றப்படுகின்றன",
+  "bookmarksEmptyTitle": "சேமித்த கதைகள் இல்லை",
+  "bookmarksEmptyMessage": "படிக்கும் பட்டியல் உருவாக்க கதைகளை சேமியுங்கள். ஆஃப்லைன் வாசிப்பு கேஷ் கதைகளுக்கு மட்டுமே.",
+  "bookmarksBrowseNews": "செய்திகளை பார்க்கவும்",
+  "bookmarksMissingTitle": "சேமித்த கதைகள் கிடைக்கவில்லை",
+  "bookmarksMissingMessage": "சில சேமித்த கதைகள் காலாவதியாகியிருக்கலாம் அல்லது அகற்றப்பட்டிருக்கலாம். அவை இனி கிடைக்கவில்லை.",
+  "bookmarksRefreshAction": "புதுப்பி",
+  "bookmarksErrorTitle": "சேமித்த கதைகள் கிடைக்கவில்லை",
+  "bookmarksErrorMessage": "சேமித்த கதைகளை ஏற்ற முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+  "bookmarksRemovedMessage": "சேமித்தவற்றிலிருந்து அகற்றப்பட்டது",
+  "bookmarksUndoAction": "செயல்தவிர்",
+  "bookmarksSyncingMessage": "சேமித்த கதைகள் ஒத்திசைக்கப்படுகின்றன",
+  "bookmarksRetryMessage": "சேமித்த கதை விவரங்களை புதுப்பிக்க மீண்டும் முயற்சிக்கவும்.",
+  "bookmarksSavedStorySemantic": "சேமித்த கதை",
+  "bookmarksRemoveSemantic": "சேமித்தவற்றிலிருந்து அகற்று",
+  "notificationsPageTitle": "எச்சரிக்கைகள்",
+  "notificationsMarkAllRead": "அனைத்தையும் படித்ததாக குறி",
+  "notificationsSignInTitle": "எச்சரிக்கைகளுக்கு உள்நுழையுங்கள்",
+  "notificationsSignInMessage": "உள்நுழைந்த பிறகு முக்கிய செய்திகள் மற்றும் டைஜஸ்ட் கிடைக்கும்.",
+  "notificationsSignInAction": "உள்நுழைக",
+  "notificationsLoadingMessage": "எச்சரிக்கைகள் ஏற்றப்படுகின்றன",
+  "notificationsErrorTitle": "எச்சரிக்கைகள் கிடைக்கவில்லை",
+  "notificationsEmptyTitle": "இன்னும் எச்சரிக்கைகள் இல்லை",
+  "notificationsEmptyMessage": "அனுப்பப்பட்ட பிறகு முக்கிய செய்திகள் மற்றும் புதுப்பிப்புகள் இங்கே தோன்றும்.",
+  "notificationsBrowseAction": "செய்திகளை பார்க்கவும்",
+  "notificationsUnreadSemantic": "படிக்காத எச்சரிக்கை",
+  "notificationsReadSemantic": "படிக்கப்பட்ட எச்சரிக்கை",
+  "notificationsOpensSemantic": "கதையை திறக்கிறது",
+  "notificationsMarkReadSemantic": "எச்சரிக்கையை படித்ததாக குறி",
+  "notificationsTodayLabel": "இன்று",
+  "notificationsYesterdayLabel": "நேற்று",
+  "notificationsUnreadFilter": "படிக்காதவை",
+  "notificationsRetrySyncAction": "வாசிப்பு ஒத்திசைவை மீண்டும் முயற்சி",
+  "notificationsReadSyncUnavailable": "வாசிப்பு ஒத்திசைவு இல்லை",
+  "notificationsSyncingRead": "வாசிப்பு நிலை ஒத்திசைக்கிறது",
+  "profilePageTitle": "சுயவிவரம்",
+  "profileSettingsSemantic": "அமைப்புகள்",
+  "profileNewsPreferences": "செய்தி விருப்பங்கள்",
+  "profileLanguageTile": "மொழி",
+  "profileDistrictTile": "மாவட்டம்",
+  "profileInterestsTile": "ஆர்வங்கள்",
+  "profileNotificationsTile": "அறிவிப்புகள்",
+  "profileAlertsTile": "எச்சரிக்கை விருப்பம்",
+  "profileAlertsEnabled": "இந்த பயன்பாட்டில் எச்சரிக்கைகள் இயக்கப்பட்டன",
+  "profileAlertsDisabled": "இந்த பயன்பாட்டில் எச்சரிக்கைகள் முடக்கப்பட்டன",
+  "profileAppearanceTile": "தோற்றம்",
+  "profileThemeTile": "தீம்",
+  "profilePrivacySection": "தனியுரிமை மற்றும் உதவி",
+  "profilePrivacyTile": "தனியுரிமை கட்டுப்பாடுகள்",
+  "profilePrivacySubtitle": "தற்போதைய பயன்பாட்டு கட்டுப்பாடுகள் மற்றும் ஆதரவு தொடர்பு",
+  "profileHelpTile": "உதவி",
+  "profileHelpSubtitle": "ஆதரவை தொடர்பு கொள்ளுங்கள் அல்லது பயன்பாட்டு தகவலை பார்க்கவும்",
+  "profileAccountSection": "கணக்கு",
+  "profileSignInTile": "உள்நுழைக",
+  "profileSignInSubtitle": "சேமித்த கணக்கு அம்சங்களுக்கு மின்னஞ்சல் OTP பயன்படுத்துங்கள்",
+  "profileSignOutTile": "வெளியேறு",
+  "profileSignOutSubtitle": "இந்த சாதனத்திலிருந்து செயலில் உள்ள அணுகலை அகற்றுகிறது",
+  "profileSignOutDialogTitle": "வெளியேறவுமா?",
+  "profileSignOutDialogContent": "இந்த சாதனத்திலிருந்து செயலில் உள்ள கணக்கு அணுகல் அகற்றப்படும். உள்ளூர் விருப்பங்கள் இருக்கும்.",
+  "profileSignOutConfirm": "வெளியேறு",
+  "profileGuestReader": "விருந்தாளி வாசகர்",
+  "profileSignInPrompt": "கணக்கு அம்சங்களை ஒத்திசைக்க உள்நுழையுங்கள்.",
+  "profileNotSelected": "தேர்ந்தெடுக்கப்படவில்லை",
+  "profileNoTopics": "தலைப்புகள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை",
+  "profileThemeSystem": "கணினி இயல்புநிலை",
+  "profileThemeLight": "வெளிர்",
+  "profileThemeDark": "இருண்ட",
+  "historyPageTitle": "வாசிப்பு வரலாறு",
+  "historySignInTitle": "வரலாற்றை பார்க்க உள்நுழையுங்கள்",
+  "historySignInMessage": "உள்நுழையும்போது உங்கள் வாசிப்பு வரலாறு ஒத்திசைக்கிறது.",
+  "historySignInAction": "உள்நுழைக",
+  "historyLoadError": "வாசிப்பு வரலாற்றை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "historyEmptyTitle": "இன்னும் வாசிப்பு வரலாறு இல்லை",
+  "historyEmptyMessage": "நீங்கள் திறந்த கதைகள் இங்கே தோன்றும்.",
+  "historyExploreAction": "செய்திகளை ஆராயுங்கள்",
+  "historyDefaultLabel": "கதை",
+  "articleLoadingMessage": "கதை ஏற்றப்படுகிறது",
+  "articleSavedSemantic": "சேமிக்கப்பட்டது",
+  "articleSaveSemantic": "சேமி",
+  "articleMoreActionsSemantic": "மேலும் கட்டுரை செயல்கள்",
+  "articleShareSemantic": "பகிர்",
+  "articleSourceSemantic": "ஆதார இணைப்பை திறக்கவும்",
+  "articleReportSemantic": "கதையை புகாரளி",
+  "articleReportDialogTitle": "கதையை புகாரளி",
+  "articleReportDialogContent": "ஆசிரியர் குழு இந்த கதையை ஏன் மதிப்பாய்வு செய்ய வேண்டும் என்பதை தேர்ந்தெடுங்கள்.",
+  "articleReportOptionIncorrect": "தவறான அல்லது பழைய",
+  "articleReportOptionHarmful": "தீங்கான அல்லது தவறான",
+  "articleReportConfirm": "புகார் குறிக்கப்பட்டது: {reason}",
   "@articleReportConfirm": {
     "placeholders": {
       "reason": {
@@ -566,8 +566,8 @@
       }
     }
   },
-  "articleOpenSourceTitle": "Open external source?",
-  "articleOpenSourceContent": "This opens {host} outside Way2News. External links are not managed by this app.",
+  "articleOpenSourceTitle": "வெளிப்புற ஆதாரத்தை திறக்கவுமா?",
+  "articleOpenSourceContent": "இது Way2News க்கு வெளியே {host} ஐ திறக்கிறது. வெளிப்புற இணைப்புகள் இந்த பயன்பாட்டால் நிர்வகிக்கப்படவில்லை.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -575,28 +575,28 @@
       }
     }
   },
-  "articleOpenSourceAction": "Open source",
-  "articleSourceLinkError": "Could not open the source link.",
-  "articleNoConnectionTitle": "No connection",
-  "articleServerErrorTitle": "Server error",
-  "articleTimeoutTitle": "Story timed out",
-  "articleUnavailableTitle": "Story unavailable",
-  "articleUnavailableMessage": "This story isn’t available anymore.",
-  "articleBodySemantic": "Article body",
-  "articleImageSemantic": "Article image",
-  "articleBreakingLabel": "Breaking",
-  "articleMissingBody": "Story text is unavailable for this article.",
-  "articleCloseTooltip": "Close story",
-  "articleTextSizeTooltip": "Reading text size",
-  "searchPageTitle": "Search",
-  "searchInputSemantic": "Search news",
-  "searchInputHint": "Search topics, districts, or headlines",
-  "searchInputSemanticLabel": "Search news input",
-  "searchTypeHint": "Type in English, Telugu, or both.",
-  "searchSearchingNow": "Searching as you type…",
-  "searchCategoriesTitle": "Categories",
-  "searchCategoriesUnavailable": "Categories are unavailable right now.",
-  "searchResultsForQuery": "Searching for “{query}”…",
+  "articleOpenSourceAction": "ஆதாரத்தை திறக்கவும்",
+  "articleSourceLinkError": "ஆதார இணைப்பை திறக்க முடியவில்லை.",
+  "articleNoConnectionTitle": "இணைப்பு இல்லை",
+  "articleServerErrorTitle": "சேவையக பிழை",
+  "articleTimeoutTitle": "கதை நேர வரம்பு கடந்தது",
+  "articleUnavailableTitle": "கதை கிடைக்கவில்லை",
+  "articleUnavailableMessage": "இந்த கதை இனி கிடைக்கவில்லை.",
+  "articleBodySemantic": "கட்டுரை உடல்",
+  "articleImageSemantic": "கட்டுரை படம்",
+  "articleBreakingLabel": "முக்கிய செய்தி",
+  "articleMissingBody": "இந்த கட்டுரைக்கான கதை உரை கிடைக்கவில்லை.",
+  "articleCloseTooltip": "கதையை மூடு",
+  "articleTextSizeTooltip": "வாசிப்பு உரை அளவு",
+  "searchPageTitle": "தேடு",
+  "searchInputSemantic": "செய்தி தேடு",
+  "searchInputHint": "தலைப்புகள், மாவட்டங்கள் அல்லது தலைப்புகளை தேடுங்கள்",
+  "searchInputSemanticLabel": "செய்தி தேடல் உள்ளீடு",
+  "searchTypeHint": "தமிழ், ஆங்கிலம் அல்லது இரண்டிலும் தட்டச்சு செய்யுங்கள்.",
+  "searchSearchingNow": "தட்டச்சு செய்யும்போது தேடுகிறது…",
+  "searchCategoriesTitle": "வகைகள்",
+  "searchCategoriesUnavailable": "வகைகள் இப்போது கிடைக்கவில்லை.",
+  "searchResultsForQuery": "“{query}” தேடுகிறது…",
   "@searchResultsForQuery": {
     "placeholders": {
       "query": {
@@ -604,8 +604,8 @@
       }
     }
   },
-  "searchSuggestionsTitle": "Suggestions",
-  "searchSuggestionsHint": "Press Search to look for “{query}”.",
+  "searchSuggestionsTitle": "பரிந்துரைகள்",
+  "searchSuggestionsHint": "“{query}” தேட தேடு அழுத்தவும்.",
   "@searchSuggestionsHint": {
     "placeholders": {
       "query": {
@@ -613,10 +613,10 @@
       }
     }
   },
-  "searchRecentTitle": "Recent searches",
-  "searchNoRecentMessage": "Your searches will appear here after you use Search.",
-  "searchClearAll": "Clear all",
-  "searchRecentItemSemantic": "Recent search {query}",
+  "searchRecentTitle": "சமீபத்திய தேடல்கள்",
+  "searchNoRecentMessage": "தேடலை பயன்படுத்திய பிறகு உங்கள் தேடல்கள் இங்கே தோன்றும்.",
+  "searchClearAll": "அனைத்தையும் அழி",
+  "searchRecentItemSemantic": "சமீபத்திய தேடல் {query}",
   "@searchRecentItemSemantic": {
     "placeholders": {
       "query": {
@@ -624,12 +624,12 @@
       }
     }
   },
-  "searchRemoveRecentSemantic": "Remove recent search",
-  "searchDistrictTitle": "District",
-  "searchDistrictHint": "Choose a district in onboarding or profile to search it here.",
-  "searchResultsUnavailableTitle": "Search unavailable",
-  "searchResultsUnavailableMessage": "We could not load search results. Please try again.",
-  "searchNoResultsTitle": "No results for “{query}”",
+  "searchRemoveRecentSemantic": "சமீபத்திய தேடலை அகற்று",
+  "searchDistrictTitle": "மாவட்டம்",
+  "searchDistrictHint": "இங்கே தேட ஆன்போர்டிங் அல்லது சுயவிவரத்தில் மாவட்டத்தை தேர்ந்தெடுங்கள்.",
+  "searchResultsUnavailableTitle": "தேடல் கிடைக்கவில்லை",
+  "searchResultsUnavailableMessage": "தேடல் முடிவுகளை ஏற்ற முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+  "searchNoResultsTitle": "“{query}” க்கு முடிவுகள் இல்லை",
   "@searchNoResultsTitle": {
     "placeholders": {
       "query": {
@@ -637,8 +637,8 @@
       }
     }
   },
-  "searchNoResultsMessage": "Try a shorter phrase, check spelling, or search for a district, category, or broader topic.",
-  "searchNoResultsSemantic": "No search results for {query}",
+  "searchNoResultsMessage": "சிறிய சொற்றொடரை முயற்சிக்கவும், எழுத்துப்பிழையை சரிபார்க்கவும், அல்லது மாவட்டம், வகை அல்லது பரந்த தலைப்பை தேடுங்கள்.",
+  "searchNoResultsSemantic": "{query} க்கு தேடல் முடிவுகள் இல்லை",
   "@searchNoResultsSemantic": {
     "placeholders": {
       "query": {
@@ -646,15 +646,15 @@
       }
     }
   },
-  "commentInputReplyHint": "Write a reply…",
-  "commentInputHint": "Add a comment…",
-  "commentAddFailed": "Failed to add comment. Please try again.",
-  "commentAnonymousAuthor": "Anonymous",
-  "commentAuthorBadge": "Author",
-  "commentModeratedBadge": "Moderated",
-  "commentModeratedMessage": "This comment is under review",
-  "commentReplyAction": "Reply",
-  "commentReplyingTo": "Replying to {user}",
+  "commentInputReplyHint": "பதில் எழுதுங்கள்…",
+  "commentInputHint": "கருத்தை சேர்க்கவும்…",
+  "commentAddFailed": "கருத்தை சேர்க்க முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+  "commentAnonymousAuthor": "அநாமதேயம்",
+  "commentAuthorBadge": "ஆசிரியர்",
+  "commentModeratedBadge": "கட்டுப்படுத்தப்பட்டது",
+  "commentModeratedMessage": "இந்த கருத்து மதிப்பாய்வில் உள்ளது",
+  "commentReplyAction": "பதில்",
+  "commentReplyingTo": "{user} க்கு பதில் சொல்கிறது",
   "@commentReplyingTo": {
     "placeholders": {
       "user": {
@@ -662,7 +662,7 @@
       }
     }
   },
-  "aboutVersionLabel": "Version {version}",
+  "aboutVersionLabel": "பதிப்பு {version}",
   "@aboutVersionLabel": {
     "placeholders": {
       "version": {
@@ -670,10 +670,10 @@
       }
     }
   },
-  "aboutTagline": "Regional news, built for you",
-  "aboutDescription": "Way2News delivers trusted local and regional journalism in your language, for your community.",
-  "aboutSupportedLanguages": "Supported languages",
-  "aboutCopyright": "© {year} Way2News. All rights reserved.",
+  "aboutTagline": "பிராந்திய செய்திகள், உங்களுக்காக",
+  "aboutDescription": "Way2News உங்கள் மொழியில், உங்கள் சமூகத்திற்காக நம்பகமான உள்ளூர் மற்றும் பிராந்திய இதழியலை வழங்குகிறது.",
+  "aboutSupportedLanguages": "ஆதரிக்கப்படும் மொழிகள்",
+  "aboutCopyright": "© {year} Way2News. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -681,44 +681,44 @@
       }
     }
   },
-  "settingsClearCacheDialogTitle": "Clear Cache",
-  "settingsClearCacheDialogMessage": "This will remove cached articles and images. Your bookmarks and preferences will be kept.",
-  "settingsClearCacheAction": "Clear",
+  "settingsClearCacheDialogTitle": "கேஷை அழி",
+  "settingsClearCacheDialogMessage": "இது கேஷ் கட்டுரைகள் மற்றும் படங்களை அகற்றும். உங்கள் புக்மார்க்குகள் மற்றும் விருப்பங்கள் பாதிக்கப்படாது.",
+  "settingsClearCacheAction": "அழி",
   "settingsContactEmailValue": "Email: support@way2news.com",
-  "settingsAutoplayTile": "Auto-play",
-  "settingsParentalControlTile": "Parental Control",
-  "settingsParentalControlDesc": "Enabling parental controls blocks abusive content from your view.",
-  "settingsTermsAndConditions": "Terms & Conditions",
-  "settingsLearnMore": "Learn more about Way2News",
-  "settingsAppearanceTitle": "Appearance",
-  "settingsAppearanceDescription": "Choose how Way2News looks on your device.",
-  "settingsLanguagePageTitle": "Language",
-  "settingsLanguageUpdated": "Language updated",
-  "settingsNotificationInfo": "If you think you are missing notifications, follow these steps to receive all updates instantly.",
-  "settingsNotificationInfoControl": "Controls this app preference. System permission is managed by the OS.",
-  "settingsClearDataControlInfo": "Destructive: clears cache status, not account or preferences",
-  "settingsPrivacySummary": "Current in-app summary; contact support for policy requests",
-  "settingsSignOutDestructiveInfo": "Destructive: removes active access on this device",
-  "settingsSignOutDialogContent": "This removes active account access from this device. Local preferences remain.",
-  "settingsClearDataDialogContent": "This clears cache status and in-memory images. Account data and preferences are not affected.",
+  "settingsAutoplayTile": "தானியங்கி-இயக்கம்",
+  "settingsParentalControlTile": "பெற்றோர் கட்டுப்பாடு",
+  "settingsParentalControlDesc": "பெற்றோர் கட்டுப்பாட்டை இயக்கினால் அருவருப்பான உள்ளடக்கம் தடுக்கப்படும்.",
+  "settingsTermsAndConditions": "விதிமுறைகள் & நிபந்தனைகள்",
+  "settingsLearnMore": "Way2News பற்றி மேலும் அறியுங்கள்",
+  "settingsAppearanceTitle": "தோற்றம்",
+  "settingsAppearanceDescription": "Way2News உங்கள் சாதனத்தில் எப்படி தோற்றமளிக்க வேண்டும் என்பதை தேர்ந்தெடுங்கள்.",
+  "settingsLanguagePageTitle": "மொழி",
+  "settingsLanguageUpdated": "மொழி புதுப்பிக்கப்பட்டது",
+  "settingsNotificationInfo": "அறிவிப்புகள் தவறுகின்றன என்று நீங்கள் நினைத்தால், அனைத்து புதுப்பிப்புகளையும் பெற இந்த படிகளை பின்பற்றுங்கள்.",
+  "settingsNotificationInfoControl": "இந்த பயன்பாட்டு விருப்பத்தை கட்டுப்படுத்துகிறது. கணினி அனுமதி OS ஆல் நிர்வகிக்கப்படுகிறது.",
+  "settingsClearDataControlInfo": "அழிவுகரமானது: கேஷ் நிலையை அழிக்கிறது, கணக்கு அல்லது விருப்பங்கள் அல்ல",
+  "settingsPrivacySummary": "தற்போதைய இன்-ஆப் சுருக்கம்; கொள்கை கோரிக்கைகளுக்கு ஆதரவை தொடர்பு கொள்ளுங்கள்",
+  "settingsSignOutDestructiveInfo": "அழிவுகரமானது: இந்த சாதனத்தில் செயலில் உள்ள அணுகலை அகற்றுகிறது",
+  "settingsSignOutDialogContent": "இந்த சாதனத்திலிருந்து செயலில் உள்ள கணக்கு அணுகல் அகற்றப்படும். உள்ளூர் விருப்பங்கள் இருக்கும்.",
+  "settingsClearDataDialogContent": "இது கேஷ் நிலை மற்றும் நினைவகத்தில் உள்ள படங்களை அழிக்கிறது. கணக்கு தரவு மற்றும் விருப்பங்கள் பாதிக்கப்படாது.",
   "settingsContactSupportEmail": "Email support@way2news.com",
-  "feedShareFailed": "Could not share this story.",
-  "feedStorySaved": "Story saved",
-  "feedStoryRemoved": "Story removed from Saved",
-  "feedSaveError": "Could not update saved story.",
-  "feedReactionAdded": "Reaction added",
-  "feedReactionRemoved": "Reaction removed",
-  "feedActionClose": "Close",
-  "feedActionBookmark": "Bookmark",
-  "feedActionRemoveBookmark": "Remove Bookmark",
-  "feedActionSaveOffline": "Save to read offline",
-  "feedActionRemoveSaved": "Remove from saved",
-  "feedSaveSemantic": "Save story",
-  "feedRemoveSemantic": "Remove saved story",
-  "feedReadMoreLabel": "Read more",
-  "feedReadMoreHint": "Tap Read more for the full story.",
-  "feedLoadingSummary": "Loading story summary",
-  "feedStoryCount": "Story {current} of {total}. Swipe up for next story.",
+  "feedShareFailed": "இந்த கதையை பகிர முடியவில்லை.",
+  "feedStorySaved": "கதை சேமிக்கப்பட்டது",
+  "feedStoryRemoved": "சேமித்தவற்றிலிருந்து கதை அகற்றப்பட்டது",
+  "feedSaveError": "சேமித்த கதையை புதுப்பிக்க முடியவில்லை.",
+  "feedReactionAdded": "எதிர்வினை சேர்க்கப்பட்டது",
+  "feedReactionRemoved": "எதிர்வினை அகற்றப்பட்டது",
+  "feedActionClose": "மூடு",
+  "feedActionBookmark": "புக்மார்க்",
+  "feedActionRemoveBookmark": "புக்மார்க்கை அகற்று",
+  "feedActionSaveOffline": "ஆஃப்லைனில் படிக்க சேமி",
+  "feedActionRemoveSaved": "சேமித்தவற்றிலிருந்து அகற்று",
+  "feedSaveSemantic": "கதையை சேமி",
+  "feedRemoveSemantic": "சேமித்த கதையை அகற்று",
+  "feedReadMoreLabel": "மேலும் படிக்கவும்",
+  "feedReadMoreHint": "முழு கதைக்கு 'மேலும் படிக்கவும்' தட்டவும்.",
+  "feedLoadingSummary": "கதை சுருக்கம் ஏற்றப்படுகிறது",
+  "feedStoryCount": "கதை {total} இல் {current}. அடுத்த கதைக்கு மேலே ஸ்வைப் செய்யுங்கள்.",
   "@feedStoryCount": {
     "placeholders": {
       "current": {
@@ -729,9 +729,9 @@
       }
     }
   },
-  "feedSwipeHint": "Swipe up for next story",
-  "feedGestureCoach": "Swipe up for the next story. Use the top bar for feed controls.",
-  "feedImageUnavailableFor": "Image unavailable for {title}",
+  "feedSwipeHint": "அடுத்த கதைக்கு மேலே ஸ்வைப் செய்யுங்கள்",
+  "feedGestureCoach": "அடுத்த கதைக்கு மேலே ஸ்வைப் செய்யுங்கள். ஊட்ட கட்டுப்பாடுகளுக்கு மேல் பட்டியை பயன்படுத்துங்கள்.",
+  "feedImageUnavailableFor": "{title} க்கு படம் இல்லை",
   "@feedImageUnavailableFor": {
     "placeholders": {
       "title": {
@@ -739,7 +739,7 @@
       }
     }
   },
-  "feedStoryImageFor": "Story image for {title}",
+  "feedStoryImageFor": "{title} க்கான கதை படம்",
   "@feedStoryImageFor": {
     "placeholders": {
       "title": {
@@ -747,17 +747,17 @@
       }
     }
   },
-  "feedNoImageLabel": "No image available",
-  "feedLoadingStory": "Loading story",
-  "feedLoadingStories": "Loading stories",
-  "feedJustNow": "Just now",
-  "feedSourceVerified": "Verified story",
-  "feedDismissTooltip": "Dismiss",
-  "feedRegenerateSummary": "Regenerate summary",
-  "feedBreakingLabel": "Breaking",
-  "feedChangeLanguageSemantic": "Change language",
-  "feedRefreshStoriesSemantic": "Refresh stories",
-  "feedAlertsUnreadSemantic": "Alerts, {count} unread",
+  "feedNoImageLabel": "படம் எதுவும் இல்லை",
+  "feedLoadingStory": "கதை ஏற்றப்படுகிறது",
+  "feedLoadingStories": "கதைகள் ஏற்றப்படுகின்றன",
+  "feedJustNow": "இப்போதே",
+  "feedSourceVerified": "சரிபார்க்கப்பட்ட கதை",
+  "feedDismissTooltip": "நிராகரி",
+  "feedRegenerateSummary": "சுருக்கத்தை மீண்டும் உருவாக்கு",
+  "feedBreakingLabel": "முக்கிய செய்தி",
+  "feedChangeLanguageSemantic": "மொழியை மாற்று",
+  "feedRefreshStoriesSemantic": "கதைகளை புதுப்பி",
+  "feedAlertsUnreadSemantic": "எச்சரிக்கைகள், {count} படிக்காதவை",
   "@feedAlertsUnreadSemantic": {
     "placeholders": {
       "count": {
@@ -765,14 +765,14 @@
       }
     }
   },
-  "feedAlertsSemantic": "Alerts",
-  "a11yDismiss": "Dismiss",
-  "a11yLoading": "Loading",
-  "a11yBookmarkSave": "Bookmark",
-  "a11yBookmarkRemove": "Remove bookmark",
-  "a11yLike": "Like",
-  "a11yUnlike": "Unlike",
-  "a11yCategoryLabel": "Category: {label}",
+  "feedAlertsSemantic": "எச்சரிக்கைகள்",
+  "a11yDismiss": "நிராகரி",
+  "a11yLoading": "ஏற்றுகிறது",
+  "a11yBookmarkSave": "புக்மார்க்",
+  "a11yBookmarkRemove": "புக்மார்க்கை அகற்று",
+  "a11yLike": "விரும்பு",
+  "a11yUnlike": "விரும்பவில்லை",
+  "a11yCategoryLabel": "வகை: {label}",
   "@a11yCategoryLabel": {
     "placeholders": {
       "label": {
@@ -780,16 +780,16 @@
       }
     }
   },
-  "a11yVideoUnavailable": "Video unavailable",
-  "a11yBreakingNewsOpen": "Open breaking story",
-  "a11yBreakingNewsDismiss": "Dismiss breaking story",
-  "a11yClearSearch": "Clear search",
-  "a11ySearch": "Search",
-  "a11yPasswordShow": "Show",
-  "a11yPasswordHide": "Hide",
-  "a11yButtonLoading": "Loading",
-  "a11yVerifiedSource": "Verified",
-  "a11ySourceMeta": "Source {source}",
+  "a11yVideoUnavailable": "வீடியோ இல்லை",
+  "a11yBreakingNewsOpen": "முக்கிய கதையை திறக்கவும்",
+  "a11yBreakingNewsDismiss": "முக்கிய கதையை நிராகரி",
+  "a11yClearSearch": "தேடலை அழி",
+  "a11ySearch": "தேடு",
+  "a11yPasswordShow": "காட்டு",
+  "a11yPasswordHide": "மறை",
+  "a11yButtonLoading": "ஏற்றுகிறது",
+  "a11yVerifiedSource": "சரிபார்க்கப்பட்டது",
+  "a11ySourceMeta": "ஆதாரம் {source}",
   "@a11ySourceMeta": {
     "placeholders": {
       "source": {
@@ -797,7 +797,7 @@
       }
     }
   },
-  "a11yLocationMeta": "Location {location}",
+  "a11yLocationMeta": "இடம் {location}",
   "@a11yLocationMeta": {
     "placeholders": {
       "location": {
@@ -805,7 +805,7 @@
       }
     }
   },
-  "a11yPublishedMeta": "Published {time}",
+  "a11yPublishedMeta": "வெளியிடப்பட்டது {time}",
   "@a11yPublishedMeta": {
     "placeholders": {
       "time": {
@@ -813,8 +813,8 @@
       }
     }
   },
-  "a11yCommentShare": "Share",
-  "a11yCommentListen": "Listen",
-  "a11yCommentMore": "More",
-  "a11yStoryComment": "Comment"
+  "a11yCommentShare": "பகிர்",
+  "a11yCommentListen": "கேளுங்கள்",
+  "a11yCommentMore": "மேலும்",
+  "a11yStoryComment": "கருத்து"
 }

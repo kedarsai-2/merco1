@@ -348,19 +348,19 @@
   "privacyServiceOperation": "સેવા કામગીરી",
   "aboutTitle": "વિશે",
   "loginEmailRequired": "ઈ-મેઈલ જરૂરી છે",
-  "loginPhoneNotSupported": "ફોન સાઈન-ઈન ઉ. નથી. તમારો ઈ-મેઈલ વ.",
-  "loginInvalidEmail": "માન્ય ઈ-મેઈલ ઠ. દ.",
-  "loginSendFailed": "OTP ન. ઈ. ચ. ફ. પ.",
-  "loginBodyText": "OTP ક. ઈ. મ. ત. ખ. ર. ઇ. ખ.",
-  "loginEmailHelperText": "Way2News ઈ. ઈ. વ.",
-  "loginContractNotice": "ઈ. OTP. ફ. OTP ન.",
-  "loginContractNoticeSemantic": "ઈ. OTP ટ. ફ. OTP ન.",
-  "loginPrivacyLink": "ગ. ન.",
-  "loginAboutLink": "એ. મ.",
-  "loginConsentPrefix": "ચ., OTP ક. સ. ",
+  "loginPhoneNotSupported": "ફોન સાઈન-ઈન ઉપલબ્ધ નથી. તમારો ખાતા ઈ-મેઈલ વાપરો.",
+  "loginInvalidEmail": "માન્ય ઈ-મેઈલ સરનામું દાખલ કરો",
+  "loginSendFailed": "સાઈન-ઈન કોડ મોકલી શક્યા નહીં. ઈ-મેઈલ તપાસો અને ફરી પ્રયાસ કરો.",
+  "loginBodyText": "અમે એક-વખત સાઈન-ઈન કોડ મોકલવા માટે તમારો ખાતા ઈ-મેઈલ માગીએ છીએ. તે તમારા ખાતાને સુરક્ષિત રાખે છે અને તમારો વાંચન ઇતિહાસ ગુપ્ત રાખે છે.",
+  "loginEmailHelperText": "Way2News ખાતા સાથે જોડાયેલ ઈ-મેઈલ વાપરો.",
+  "loginContractNotice": "આ બિલ્ડ ઈ-મેઈલ OTP ને સપોર્ટ કરે છે. ફોન-નંબર OTP હજુ સક્ષમ નથી.",
+  "loginContractNoticeSemantic": "ઈ-મેઈલ OTP સપોર્ટ છે. ફોન-નંબર OTP આ બિલ્ડમાં સક્ષમ નથી.",
+  "loginPrivacyLink": "ગોપનીયતા નિયંત્રણો",
+  "loginAboutLink": "એપ માહિતી",
+  "loginConsentPrefix": "આગળ ચાલુ રાખવાથી, તમે એક-વખત સાઈન-ઈન કોડ મેળવવા સંમત છો. જુઓ ",
   "loginConsentSuffix": ".",
-  "otpHeading": "6-અ. ક. દ.",
-  "otpSentToEmail": "{email} પ. મ.",
+  "otpHeading": "6-આંકડાનો કોડ દાખલ કરો",
+  "otpSentToEmail": "{email} પર મોકલ્યો",
   "@otpSentToEmail": {
     "placeholders": {
       "email": {
@@ -368,12 +368,12 @@
       }
     }
   },
-  "otpFieldLabel": "એ. ક.",
-  "otpFieldHint": "6 અ.",
-  "otpExpiredPrimary": "ન. ક. મ.",
-  "otpVerifyPrimary": "ચ.",
-  "otpSendingLabel": "મ. ર.…",
-  "otpResendInLabel": "{seconds}સ.માં ફ. મ.",
+  "otpFieldLabel": "એક-વખત કોડ",
+  "otpFieldHint": "6 આંકડા",
+  "otpExpiredPrimary": "નવો કોડ માગો",
+  "otpVerifyPrimary": "ચકાસો",
+  "otpSendingLabel": "મોકલી રહ્યા છીએ…",
+  "otpResendInLabel": "{seconds}સે.માં ફરી મોકલો",
   "@otpResendInLabel": {
     "placeholders": {
       "seconds": {
@@ -381,10 +381,10 @@
       }
     }
   },
-  "otpResendLabel": "ક. ફ. મ.",
-  "otpCodeHint": "ઈ. ન. સ. ચ. ગ. ન. ક. મ.",
-  "otpCodeExpiredStatus": "ક. સ.",
-  "otpExpiresInStatus": "{time}માં સ.",
+  "otpResendLabel": "કોડ ફરી મોકલો",
+  "otpCodeHint": "જો કોડ ઇનબૉક્સમાં ન હોય, સ્પૅમ તપાસો અથવા કાઉન્ટડાઉન પછી નવો કોડ માગો.",
+  "otpCodeExpiredStatus": "કોડ સમાપ્ત",
+  "otpExpiresInStatus": "{time}માં સમાપ્ત",
   "@otpExpiresInStatus": {
     "placeholders": {
       "time": {
@@ -392,7 +392,7 @@
       }
     }
   },
-  "otpResendAvailableInStatus": "{seconds}સ.માં ફ. શ.",
+  "otpResendAvailableInStatus": "{seconds}સે.માં ફરી મોકલી શકાશે",
   "@otpResendAvailableInStatus": {
     "placeholders": {
       "seconds": {
@@ -400,8 +400,8 @@
       }
     }
   },
-  "otpResendAvailableStatus": "હ. ફ. શ.",
-  "otpAttemptsStatus": "{count, plural, =0{ક. ન.} one{{count} પ.} other{{count} પ.}}",
+  "otpResendAvailableStatus": "હવે ફરી મોકલી શકાય છે",
+  "otpAttemptsStatus": "{count, plural, =0{હજુ કોઈ પ્રયાસ નહીં} one{{count} પ્રયાસ વપરાયો} other{{count} પ્રયાસ વપરાયા}}",
   "@otpAttemptsStatus": {
     "placeholders": {
       "count": {
@@ -410,22 +410,22 @@
       }
     }
   },
-  "otpCodeExpiredError": "ક. સ. ન. ક. મ.",
-  "otpCodeLengthError": "6-અ. ક. દ.",
-  "otpCodeInvalidError": "ક. ન. ક. ચ. ફ. પ.",
-  "otpResendFailed": "ક. ફ. ન. ઈ. ર. ફ. પ.",
-  "routerResignIn": "ઉ.",
-  "navHome": "હ.",
-  "navSearch": "શ.",
-  "navAlerts": "ચ.",
-  "navSaved": "સ.",
-  "navProfile": "પ.",
-  "navHomeTab": "હ. ટ.",
-  "navSearchTab": "શ. ટ.",
-  "navAlertsTab": "ચ. ટ.",
-  "navSavedTab": "સ. ટ.",
-  "navProfileTab": "પ. ટ.",
-  "navAlertsUnread": "ચ. ટ., {count} વ.",
+  "otpCodeExpiredError": "આ કોડ સમાપ્ત થઈ ગયો. ચાલુ રાખવા નવો કોડ માગો.",
+  "otpCodeLengthError": "6-આંકડાનો કોડ દાખલ કરો",
+  "otpCodeInvalidError": "આ કોડ કામ ન આવ્યો. નવીનત્તમ કોડ તપાસો અને ફરી પ્રયાસ કરો.",
+  "otpResendFailed": "કોડ ફરી મોકલી શક્યા નહીં. આ ઈ-મેઈલ રાખો અને ફરી પ્રયાસ કરો.",
+  "routerResignIn": "નવો કોડ મેળવવા ફરી સાઈન ઈન કરો.",
+  "navHome": "હોમ",
+  "navSearch": "શોધ",
+  "navAlerts": "ચેતવણીઓ",
+  "navSaved": "સાચવેલ",
+  "navProfile": "પ્રોફાઇલ",
+  "navHomeTab": "હોમ ટૅબ",
+  "navSearchTab": "શોધ ટૅબ",
+  "navAlertsTab": "ચેતવણીઓ ટૅબ",
+  "navSavedTab": "સાચવેલ વાર્તાઓ ટૅબ",
+  "navProfileTab": "પ્રોફાઇલ ટૅબ",
+  "navAlertsUnread": "ચેતવણીઓ ટૅબ, {count} અણવાંચ્યી",
   "@navAlertsUnread": {
     "placeholders": {
       "count": {
@@ -433,27 +433,27 @@
       }
     }
   },
-  "offlineBannerMessage": "ઉ.",
-  "offlineBannerSemantic": "ઉ.",
-  "feedNoStoriesTitle": "ખ. ન.",
-  "feedNoStoriesMessage": "ખ. ઉ. ન. RI. ઉ.",
-  "feedRefreshAction": "ઉ.",
-  "feedRetryAction": "ઉ.",
-  "feedOfflineTitle": "ઑ.",
-  "feedOfflineMessage": "ઈ. ઉ.",
-  "feedTimeoutTitle": "ઉ. ઉ.",
-  "feedTimeoutMessage": "API ઉ. ઉ.",
-  "feedServerErrorTitle": "સ. ઉ.",
-  "feedServerErrorMessage": "સ. ભ. ઉ.",
-  "feedErrorTitle": "ખ. ઉ.",
-  "feedOfflineCacheNote": "ઑ. ઉ.",
-  "feedApiTimeoutNote": "API ઉ. — ન. ઉ.",
-  "feedServerUnavailableNote": "સ. ઉ. — ન. ઉ.",
-  "feedApiUnavailableNote": "API ઉ. — ન. ઉ.",
-  "emptyBookmarksTitle": "ઉ.",
-  "emptyBookmarksMessage": "ઉ.",
-  "emptySearchTitle": "ઉ.",
-  "emptySearchQueryMessage": "“{query}” ઉ.",
+  "offlineBannerMessage": "ઓફ્લાઈન — ઉપલબ્ધ વાર્તાઓ દર્શાવી રહ્યા",
+  "offlineBannerSemantic": "ઓફ્લાઈન. ઉપલબ્ધ વાર્તાઓ દર્શાવી રહ્યા.",
+  "feedNoStoriesTitle": "હજુ કોઈ વાર્તા નથી",
+  "feedNoStoriesMessage": "આ ફીડ માટે અત્યારે કોઈ વાર્તા નથી. રિફ્રેશ કરો અથવા બીજો વિષય અજમાવો.",
+  "feedRefreshAction": "રિફ્રેશ",
+  "feedRetryAction": "ફરી પ્રયાસ",
+  "feedOfflineTitle": "તમે ઓફ્લાઈન છો",
+  "feedOfflineMessage": "નવીનત્તમ વાર્તાઓ લોડ કરવા ઇન્ટરનેટ સાથે કનેક્ટ થાઓ. કૅશ થયેલી વાર્તાઓ અહીં દેખાશે.",
+  "feedTimeoutTitle": "ફીડ સમય સમાપ્ત",
+  "feedTimeoutMessage": "API સમયસર જવાબ ન આપ્યો. ડેમો વાર્તાઓ લાઇવ સમાચાર તરીકે દર્શાવી રહ્યા નથી.",
+  "feedServerErrorTitle": "સમાચાર સેવા અનુપલબ્ધ",
+  "feedServerErrorMessage": "સર્વરે ભૂલ આપી. ક્ષણ પછી ફરી પ્રયાસ કરો.",
+  "feedErrorTitle": "વાર્તાઓ લોડ ન થઈ",
+  "feedOfflineCacheNote": "ઓફ્લાઈન કૅશ અથવા નમૂના સામગ્રી સ્પષ્ટ રીતે ચિહ્નિત છે.",
+  "feedApiTimeoutNote": "API સમય સમાપ્ત — નમૂના વાર્તાઓ દર્શાવી રહ્યા છીએ",
+  "feedServerUnavailableNote": "સર્વર અનુપલબ્ધ — ફક્ત ચિહ્નિત નમૂના વાર્તાઓ.",
+  "feedApiUnavailableNote": "API અનુપલબ્ધ — ફક્ત ચિહ્નિત નમૂના વાર્તાઓ.",
+  "emptyBookmarksTitle": "કોઈ સાચવેલ વાર્તા નથી",
+  "emptyBookmarksMessage": "પાછળ ઝડપથી શોધવા વાર્તાઓ બુકમાર્ક કરો.",
+  "emptySearchTitle": "કોઈ પરિણામ મળ્યું નહીં",
+  "emptySearchQueryMessage": "“{query}” સાથે કશું મળ્યું નહીં. અલગ કીવર્ડ અજમાવો.",
   "@emptySearchQueryMessage": {
     "placeholders": {
       "query": {
@@ -461,104 +461,104 @@
       }
     }
   },
-  "emptySearchDefaultMessage": "ઉ.",
-  "emptyNotificationsTitle": "ઉ.",
-  "emptyNotificationsMessage": "ઉ.",
-  "emptyFeedTitle": "ઉ.",
-  "emptyFeedMessage": "ઉ.",
-  "emptyCommentsTitle": "ઉ.",
-  "emptyCommentsMessage": "ઉ.",
-  "exploreNewsAction": "ઉ.",
-  "addCommentAction": "ઉ.",
-  "bookmarksPageTitle": "ઉ.",
-  "bookmarksLoadingMessage": "ઉ.",
-  "bookmarksEmptyTitle": "ઉ.",
-  "bookmarksEmptyMessage": "ઉ.",
-  "bookmarksBrowseNews": "ઉ.",
-  "bookmarksMissingTitle": "ઉ.",
-  "bookmarksMissingMessage": "ઉ.",
-  "bookmarksRefreshAction": "ઉ.",
-  "bookmarksErrorTitle": "ઉ.",
-  "bookmarksErrorMessage": "ઉ.",
-  "bookmarksRemovedMessage": "ઉ.",
-  "bookmarksUndoAction": "ઉ.",
-  "bookmarksSyncingMessage": "ઉ.",
-  "bookmarksRetryMessage": "ઉ.",
-  "bookmarksSavedStorySemantic": "ઉ.",
-  "bookmarksRemoveSemantic": "ઉ.",
-  "notificationsPageTitle": "ઉ.",
-  "notificationsMarkAllRead": "ઉ.",
-  "notificationsSignInTitle": "ઉ.",
-  "notificationsSignInMessage": "ઉ.",
-  "notificationsSignInAction": "ઉ.",
-  "notificationsLoadingMessage": "ઉ.",
-  "notificationsErrorTitle": "ઉ.",
-  "notificationsEmptyTitle": "ઉ.",
-  "notificationsEmptyMessage": "ઉ.",
-  "notificationsBrowseAction": "ઉ.",
-  "notificationsUnreadSemantic": "ઉ.",
-  "notificationsReadSemantic": "ઉ.",
-  "notificationsOpensSemantic": "ઉ.",
-  "notificationsMarkReadSemantic": "ઉ.",
-  "notificationsTodayLabel": "ઉ.",
-  "notificationsYesterdayLabel": "ઉ.",
-  "notificationsUnreadFilter": "ઉ.",
-  "notificationsRetrySyncAction": "ઉ.",
-  "notificationsReadSyncUnavailable": "ઉ.",
-  "notificationsSyncingRead": "ઉ.",
-  "profilePageTitle": "ઉ.",
-  "profileSettingsSemantic": "ઉ.",
-  "profileNewsPreferences": "ઉ.",
-  "profileLanguageTile": "ઉ.",
-  "profileDistrictTile": "ઉ.",
-  "profileInterestsTile": "ઉ.",
-  "profileNotificationsTile": "ઉ.",
-  "profileAlertsTile": "ઉ.",
-  "profileAlertsEnabled": "ઉ.",
-  "profileAlertsDisabled": "ઉ.",
-  "profileAppearanceTile": "ઉ.",
-  "profileThemeTile": "ઉ.",
-  "profilePrivacySection": "ઉ.",
-  "profilePrivacyTile": "ઉ.",
-  "profilePrivacySubtitle": "ઉ.",
-  "profileHelpTile": "ઉ.",
-  "profileHelpSubtitle": "ઉ.",
-  "profileAccountSection": "ઉ.",
-  "profileSignInTile": "ઉ.",
-  "profileSignInSubtitle": "ઉ.",
-  "profileSignOutTile": "ઉ.",
-  "profileSignOutSubtitle": "ઉ.",
-  "profileSignOutDialogTitle": "ઉ.",
-  "profileSignOutDialogContent": "ઉ.",
-  "profileSignOutConfirm": "ઉ.",
-  "profileGuestReader": "ઉ.",
-  "profileSignInPrompt": "ઉ.",
-  "profileNotSelected": "ઉ.",
-  "profileNoTopics": "ઉ.",
-  "profileThemeSystem": "ઉ.",
-  "profileThemeLight": "ઉ.",
-  "profileThemeDark": "ઉ.",
-  "historyPageTitle": "ઉ.",
-  "historySignInTitle": "ઉ.",
-  "historySignInMessage": "ઉ.",
-  "historySignInAction": "ઉ.",
-  "historyLoadError": "ઉ.",
-  "historyEmptyTitle": "ઉ.",
-  "historyEmptyMessage": "ઉ.",
-  "historyExploreAction": "ઉ.",
-  "historyDefaultLabel": "ઉ.",
-  "articleLoadingMessage": "ઉ.",
-  "articleSavedSemantic": "ઉ.",
-  "articleSaveSemantic": "ઉ.",
-  "articleMoreActionsSemantic": "ઉ.",
-  "articleShareSemantic": "ઉ.",
-  "articleSourceSemantic": "ઉ.",
-  "articleReportSemantic": "ઉ.",
-  "articleReportDialogTitle": "ઉ.",
-  "articleReportDialogContent": "ઉ.",
-  "articleReportOptionIncorrect": "ઉ.",
-  "articleReportOptionHarmful": "ઉ.",
-  "articleReportConfirm": "ઉ. {reason}",
+  "emptySearchDefaultMessage": "વિષયો, સ્થળો, અથવા પત્રકારો શોધવાનો પ્રયાસ કરો.",
+  "emptyNotificationsTitle": "બધું વંચાઈ ગયું",
+  "emptyNotificationsMessage": "તમારી પાસે કોઈ નવી સૂચના નથી.",
+  "emptyFeedTitle": "હજુ કોઈ વાર્તા નથી",
+  "emptyFeedMessage": "રિફ્રેશ કરવા નીચે ખેંચો અથવા ટૂંક સમયમાં ફરી જુઓ.",
+  "emptyCommentsTitle": "વાર્તાલાપ શરૂ કરો",
+  "emptyCommentsMessage": "તમારા વિચાર શૅર કરનાર પ્રથમ બનો.",
+  "exploreNewsAction": "સમાચાર શોધો",
+  "addCommentAction": "ટિપ્પણી ઉમેરો",
+  "bookmarksPageTitle": "સાચવેલ વાર્તાઓ",
+  "bookmarksLoadingMessage": "સાચવેલ વાર્તાઓ લોડ થઈ રહી છે",
+  "bookmarksEmptyTitle": "કોઈ સાચવેલ વાર્તા નથી",
+  "bookmarksEmptyMessage": "વાંચવાની સૂચિ બનાવવા વાર્તાઓ સાચવો. ઓફ્લાઈન વાંચન ફક્ત કૅશ કૉપી ધરાવતી વાર્તાઓ માટે.",
+  "bookmarksBrowseNews": "સમાચાર જુઓ",
+  "bookmarksMissingTitle": "સાચવેલ વાર્તાઓ અનુપલબ્ધ",
+  "bookmarksMissingMessage": "કેટલીક સાચવેલ વાર્તાઓ સમાપ્ત અથવા દૂર થઈ ગઈ હોઈ શકે. તે હવે ઉપલબ્ધ નથી.",
+  "bookmarksRefreshAction": "રિફ્રેશ",
+  "bookmarksErrorTitle": "સાચવેલ વાર્તાઓ અનુપલબ્ધ",
+  "bookmarksErrorMessage": "સાચવેલ વાર્તાઓ લોડ ન થઈ. ફરી પ્રયાસ કરો.",
+  "bookmarksRemovedMessage": "સાચવેલ માંથી દૂર થઈ",
+  "bookmarksUndoAction": "પૂર્વવત્",
+  "bookmarksSyncingMessage": "સાચવેલ વાર્તાઓ સિંક",
+  "bookmarksRetryMessage": "સાચવેલ વાર્તાની વિગત રિફ્રેશ કરવા ફરી પ્રયાસ.",
+  "bookmarksSavedStorySemantic": "સાચવેલ વાર્તા",
+  "bookmarksRemoveSemantic": "સાચવેલ માંથી કાઢો",
+  "notificationsPageTitle": "ચેતવણીઓ",
+  "notificationsMarkAllRead": "બધું વાંચ્યું ચિહ્નિત",
+  "notificationsSignInTitle": "ચેતવણી માટે સાઈન ઈન કરો",
+  "notificationsSignInMessage": "સાઈન ઈન કર્યા પછી બ્રેકિંગ સમાચાર અને ડાઈજેસ્ટ ઉપલબ્ધ.",
+  "notificationsSignInAction": "સાઈન ઈન",
+  "notificationsLoadingMessage": "ચેતવણીઓ લોડ થઈ રહી છે",
+  "notificationsErrorTitle": "ચેતવણીઓ અનુપલબ્ધ",
+  "notificationsEmptyTitle": "હજુ કોઈ ચેતવણી નથી",
+  "notificationsEmptyMessage": "મોકલ્યા પછી બ્રેકિંગ સમાચાર અને વાર્તા અપડેટ્સ અહીં દેખાશે.",
+  "notificationsBrowseAction": "સમાચાર જુઓ",
+  "notificationsUnreadSemantic": "અણવાંચ્યી ચેતવણી",
+  "notificationsReadSemantic": "વાંચેલ ચેતવણી",
+  "notificationsOpensSemantic": "વાર્તા ખોલે છે",
+  "notificationsMarkReadSemantic": "ચેતવણી વાંચ્યું ચિહ્નિત",
+  "notificationsTodayLabel": "આજ",
+  "notificationsYesterdayLabel": "ગઈ કાલ",
+  "notificationsUnreadFilter": "અણવાંચ્યી",
+  "notificationsRetrySyncAction": "વાંચ સિંક ફરી પ્રયાસ",
+  "notificationsReadSyncUnavailable": "વાંચ્યું સિંક અનુપલબ્ધ",
+  "notificationsSyncingRead": "વાંચ્યું સ્થિતિ સિંક",
+  "profilePageTitle": "પ્રોફાઇલ",
+  "profileSettingsSemantic": "સેટિંગ્સ",
+  "profileNewsPreferences": "સમાચાર પ્રાધાન્ય",
+  "profileLanguageTile": "ભાષા",
+  "profileDistrictTile": "જિલ્લો",
+  "profileInterestsTile": "રુચિઓ",
+  "profileNotificationsTile": "સૂચનાઓ",
+  "profileAlertsTile": "ચેતવણી પ્રાધાન્ય",
+  "profileAlertsEnabled": "આ એપમાં ચેતવણીઓ સક્ષમ",
+  "profileAlertsDisabled": "આ એપમાં ચેતવણીઓ અક્ષમ",
+  "profileAppearanceTile": "દેખાવ",
+  "profileThemeTile": "થીમ",
+  "profilePrivacySection": "ગોપનીયતા અને સહાય",
+  "profilePrivacyTile": "ગોપનીયતા નિયંત્રણો",
+  "profilePrivacySubtitle": "વર્તમાન એપ નિયંત્રણ અને સપોર્ટ સંપર્ક",
+  "profileHelpTile": "સહાય",
+  "profileHelpSubtitle": "સપોર્ટ સંપર્ક કરો અથવા એપ માહિતી જુઓ",
+  "profileAccountSection": "ખાતું",
+  "profileSignInTile": "સાઈન ઈન",
+  "profileSignInSubtitle": "સાચવેલ ખાતા સુવિધા માટે ઈ-મેઈલ OTP વાપરો",
+  "profileSignOutTile": "સાઈન આઉટ",
+  "profileSignOutSubtitle": "આ ઉપકરણ પરથી સક્રિય ઍક્સેસ દૂર કરે છે",
+  "profileSignOutDialogTitle": "સાઈન આઉટ?",
+  "profileSignOutDialogContent": "આ ઉપકરણ પરથી સક્રિય ખાતા ઍક્સેસ દૂર થાય છે. સ્થાનિક પ્રાધાન્ય રહે છે.",
+  "profileSignOutConfirm": "સાઈન આઉટ",
+  "profileGuestReader": "મહેમાન વાચક",
+  "profileSignInPrompt": "ખાતા સુવિધા સિંક કરવા સાઈન ઈન કરો.",
+  "profileNotSelected": "પસંદ નથી",
+  "profileNoTopics": "કોઈ વિષય પસંદ નથી",
+  "profileThemeSystem": "સિસ્ટમ ડિફૉલ્ટ",
+  "profileThemeLight": "હળવો",
+  "profileThemeDark": "ઘેરો",
+  "historyPageTitle": "વાંચન ઇતિહાસ",
+  "historySignInTitle": "ઇતિહાસ જોવા સાઈન ઈન",
+  "historySignInMessage": "સાઈન ઈન કર્યે તમારો વાંચન ઇતિહાસ સિંક થાય.",
+  "historySignInAction": "સાઈન ઈન",
+  "historyLoadError": "વાંચન ઇતિહાસ લોડ ન થયો. ફરી પ્રયાસ.",
+  "historyEmptyTitle": "હજુ કોઈ વાંચન ઇતિહાસ નથી",
+  "historyEmptyMessage": "તમે ખોલેલ વાર્તાઓ અહીં દેખાશે.",
+  "historyExploreAction": "સમાચાર શોધો",
+  "historyDefaultLabel": "વાર્તા",
+  "articleLoadingMessage": "વાર્તા લોડ થઈ રહી છે",
+  "articleSavedSemantic": "સાચવ્યું",
+  "articleSaveSemantic": "સાચવો",
+  "articleMoreActionsSemantic": "વધુ લેખ ક્રિયાઓ",
+  "articleShareSemantic": "શૅર",
+  "articleSourceSemantic": "સ્રોત લિંક ખોલો",
+  "articleReportSemantic": "વાર્તા રિપોર્ટ કરો",
+  "articleReportDialogTitle": "વાર્તા રિપોર્ટ કરો",
+  "articleReportDialogContent": "સંપાદકીય ટીમ આ વાર્તા કેમ સમીક્ષા કરે તે પસંદ કરો.",
+  "articleReportOptionIncorrect": "ખોટું અથવા જૂનું",
+  "articleReportOptionHarmful": "હાનિકારક અથવા ભ્રામક",
+  "articleReportConfirm": "રિપોર્ટ નોંધ્યો: {reason}",
   "@articleReportConfirm": {
     "placeholders": {
       "reason": {
@@ -566,8 +566,8 @@
       }
     }
   },
-  "articleOpenSourceTitle": "ઉ.",
-  "articleOpenSourceContent": "ઉ. {host} ઉ.",
+  "articleOpenSourceTitle": "બાહ્ય સ્રોત ખોલવો?",
+  "articleOpenSourceContent": "આ Way2News ની બહાર {host} ખોલે છે. બાહ્ય લિંક્સ આ એપ દ્વારા સંચાલિત નથી.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -575,28 +575,28 @@
       }
     }
   },
-  "articleOpenSourceAction": "ઉ.",
-  "articleSourceLinkError": "ઉ.",
-  "articleNoConnectionTitle": "ઉ.",
-  "articleServerErrorTitle": "ઉ.",
-  "articleTimeoutTitle": "ઉ.",
-  "articleUnavailableTitle": "ઉ.",
-  "articleUnavailableMessage": "ઉ.",
-  "articleBodySemantic": "ઉ.",
-  "articleImageSemantic": "ઉ.",
-  "articleBreakingLabel": "ઉ.",
-  "articleMissingBody": "ઉ.",
-  "articleCloseTooltip": "ઉ.",
-  "articleTextSizeTooltip": "ઉ.",
-  "searchPageTitle": "ઉ.",
-  "searchInputSemantic": "ઉ.",
-  "searchInputHint": "ઉ.",
-  "searchInputSemanticLabel": "ઉ.",
-  "searchTypeHint": "ઉ.",
-  "searchSearchingNow": "ઉ.…",
-  "searchCategoriesTitle": "ઉ.",
-  "searchCategoriesUnavailable": "ઉ.",
-  "searchResultsForQuery": "“{query}” ઉ.…",
+  "articleOpenSourceAction": "સ્રોત ખોલો",
+  "articleSourceLinkError": "સ્રોત લિંક ખોલી ન શક્યા.",
+  "articleNoConnectionTitle": "કોઈ કનેક્શન નથી",
+  "articleServerErrorTitle": "સર્વર ભૂલ",
+  "articleTimeoutTitle": "વાર્તા સમય સમાપ્ત",
+  "articleUnavailableTitle": "વાર્તા અનુપલબ્ધ",
+  "articleUnavailableMessage": "આ વાર્તા હવે ઉપલબ્ધ નથી.",
+  "articleBodySemantic": "લેખ મુખ્ય ભાગ",
+  "articleImageSemantic": "લેખ છબી",
+  "articleBreakingLabel": "બ્રેકિંગ",
+  "articleMissingBody": "આ લેખ માટે વાર્તા લખાણ અનુપલબ્ધ છે.",
+  "articleCloseTooltip": "વાર્તા બંધ કરો",
+  "articleTextSizeTooltip": "વાંચન ટેક્સ્ટ કદ",
+  "searchPageTitle": "શોધ",
+  "searchInputSemantic": "સમાચાર શોધ",
+  "searchInputHint": "વિષયો, જિલ્લા, અથવા મથાળા શોધો",
+  "searchInputSemanticLabel": "સમાચાર શોધ ઇનપુટ",
+  "searchTypeHint": "ગુજરાતી, અંગ્રેજી, અથવા બંનેમાં ટાઇપ કરો.",
+  "searchSearchingNow": "ટાઈપ કરતા-કરતા શોધ…",
+  "searchCategoriesTitle": "શ્રેણીઓ",
+  "searchCategoriesUnavailable": "શ્રેણીઓ અત્યારે અનુપલબ્ધ છે.",
+  "searchResultsForQuery": "“{query}” શોધી રહ્યા છીએ…",
   "@searchResultsForQuery": {
     "placeholders": {
       "query": {
@@ -604,8 +604,8 @@
       }
     }
   },
-  "searchSuggestionsTitle": "ઉ.",
-  "searchSuggestionsHint": "“{query}” ઉ.",
+  "searchSuggestionsTitle": "સૂચનો",
+  "searchSuggestionsHint": "“{query}” શોધવા Search દબાવો.",
   "@searchSuggestionsHint": {
     "placeholders": {
       "query": {
@@ -613,10 +613,10 @@
       }
     }
   },
-  "searchRecentTitle": "ઉ.",
-  "searchNoRecentMessage": "ઉ.",
-  "searchClearAll": "ઉ.",
-  "searchRecentItemSemantic": "ઉ. {query}",
+  "searchRecentTitle": "તાજેતરની શોધ",
+  "searchNoRecentMessage": "શોધ ઉપયોગ કર્યા પછી તમારી શોધ અહીં દેખાશે.",
+  "searchClearAll": "બધું સાફ કરો",
+  "searchRecentItemSemantic": "તાજેતરની શોધ {query}",
   "@searchRecentItemSemantic": {
     "placeholders": {
       "query": {
@@ -624,12 +624,12 @@
       }
     }
   },
-  "searchRemoveRecentSemantic": "ઉ.",
-  "searchDistrictTitle": "ઉ.",
-  "searchDistrictHint": "ઉ.",
-  "searchResultsUnavailableTitle": "ઉ.",
-  "searchResultsUnavailableMessage": "ઉ.",
-  "searchNoResultsTitle": "“{query}” ઉ.",
+  "searchRemoveRecentSemantic": "તાજેતરની શોધ કાઢો",
+  "searchDistrictTitle": "જિલ્લો",
+  "searchDistrictHint": "અહીં શોધવા ઓનબોર્ડિંગ અથવા પ્રોફાઇલમાં જિલ્લો પસંદ કરો.",
+  "searchResultsUnavailableTitle": "શોધ અનુપલબ્ધ",
+  "searchResultsUnavailableMessage": "શોધ પરિણામો લોડ ન થઈ. ફરી પ્રયાસ કરો.",
+  "searchNoResultsTitle": "“{query}” માટે કોઈ પરિણામ નહીં",
   "@searchNoResultsTitle": {
     "placeholders": {
       "query": {
@@ -637,8 +637,8 @@
       }
     }
   },
-  "searchNoResultsMessage": "ઉ.",
-  "searchNoResultsSemantic": "ઉ. {query}",
+  "searchNoResultsMessage": "ટૂંકો શબ્દ અજમાવો, જોડણી તપાસો, અથવા જિલ્લો, શ્રેણી, કે વ્યાપક વિષય શોધો.",
+  "searchNoResultsSemantic": "{query} માટે કોઈ શોધ પરિણામ નહીં",
   "@searchNoResultsSemantic": {
     "placeholders": {
       "query": {
@@ -646,15 +646,15 @@
       }
     }
   },
-  "commentInputReplyHint": "ઉ.",
-  "commentInputHint": "ઉ.",
-  "commentAddFailed": "ઉ.",
-  "commentAnonymousAuthor": "ઉ.",
-  "commentAuthorBadge": "ઉ.",
-  "commentModeratedBadge": "ઉ.",
-  "commentModeratedMessage": "ઉ.",
-  "commentReplyAction": "ઉ.",
-  "commentReplyingTo": "ઉ. {user}",
+  "commentInputReplyHint": "જવાબ લખો…",
+  "commentInputHint": "ટિપ્પણી ઉમેરો…",
+  "commentAddFailed": "ટિપ્પણી ઉમેરવામાં નિષ્ફળ. ફરી પ્રયાસ કરો.",
+  "commentAnonymousAuthor": "અજ્ઞાત",
+  "commentAuthorBadge": "લેખક",
+  "commentModeratedBadge": "સમીક્ષા હેઠળ",
+  "commentModeratedMessage": "આ ટિપ્પણી સમીક્ષા હેઠળ છે",
+  "commentReplyAction": "જવાબ",
+  "commentReplyingTo": "{user} ને જવાબ",
   "@commentReplyingTo": {
     "placeholders": {
       "user": {
@@ -662,7 +662,7 @@
       }
     }
   },
-  "aboutVersionLabel": "ઉ. {version}",
+  "aboutVersionLabel": "સંસ્કરણ {version}",
   "@aboutVersionLabel": {
     "placeholders": {
       "version": {
@@ -670,10 +670,10 @@
       }
     }
   },
-  "aboutTagline": "ઉ.",
-  "aboutDescription": "ઉ.",
-  "aboutSupportedLanguages": "ઉ.",
-  "aboutCopyright": "© {year} ઉ.",
+  "aboutTagline": "પ્રાદેશિક સમાચાર, તમારા માટે",
+  "aboutDescription": "Way2News તમારી ભાષામાં, તમારા સમુદાય માટે વિશ્વસ્ત સ્થાનિક અને પ્રાદેશિક પત્રકારત્વ પ્રદાન કરે છે.",
+  "aboutSupportedLanguages": "સમર્થિત ભાષાઓ",
+  "aboutCopyright": "© {year} Way2News. સર્વ અધિકાર સુરક્ષિત.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -681,44 +681,44 @@
       }
     }
   },
-  "settingsClearCacheDialogTitle": "ઉ.",
-  "settingsClearCacheDialogMessage": "ઉ.",
-  "settingsClearCacheAction": "ઉ.",
-  "settingsContactEmailValue": "ઉ.",
-  "settingsAutoplayTile": "ઉ.",
-  "settingsParentalControlTile": "ઉ.",
-  "settingsParentalControlDesc": "ઉ.",
-  "settingsTermsAndConditions": "ઉ.",
-  "settingsLearnMore": "ઉ.",
-  "settingsAppearanceTitle": "ઉ.",
-  "settingsAppearanceDescription": "ઉ.",
-  "settingsLanguagePageTitle": "ઉ.",
-  "settingsLanguageUpdated": "ઉ.",
-  "settingsNotificationInfo": "ઉ.",
-  "settingsNotificationInfoControl": "ઉ.",
-  "settingsClearDataControlInfo": "ઉ.",
-  "settingsPrivacySummary": "ઉ.",
-  "settingsSignOutDestructiveInfo": "ઉ.",
-  "settingsSignOutDialogContent": "ઉ.",
-  "settingsClearDataDialogContent": "ઉ.",
-  "settingsContactSupportEmail": "ઉ.",
-  "feedShareFailed": "ઉ.",
-  "feedStorySaved": "ઉ.",
-  "feedStoryRemoved": "ઉ.",
-  "feedSaveError": "ઉ.",
-  "feedReactionAdded": "ઉ.",
-  "feedReactionRemoved": "ઉ.",
-  "feedActionClose": "ઉ.",
-  "feedActionBookmark": "ઉ.",
-  "feedActionRemoveBookmark": "ઉ.",
-  "feedActionSaveOffline": "ઉ.",
-  "feedActionRemoveSaved": "ઉ.",
-  "feedSaveSemantic": "ઉ.",
-  "feedRemoveSemantic": "ઉ.",
-  "feedReadMoreLabel": "વ. ઉ.",
-  "feedReadMoreHint": "ઉ. ઉ.",
-  "feedLoadingSummary": "સ. લ.",
-  "feedStoryCount": "ઉ. {current} of {total}. ઉ.",
+  "settingsClearCacheDialogTitle": "કૅશ સાફ કરો",
+  "settingsClearCacheDialogMessage": "આ કૅશ થયેલ લેખ અને છબીઓ દૂર કરશે. તમારા બુકમાર્ક અને પ્રાધાન્ય પ્રભાવિત નહીં થાય.",
+  "settingsClearCacheAction": "સાફ",
+  "settingsContactEmailValue": "Email: support@way2news.com",
+  "settingsAutoplayTile": "ઑટો-પ્લે",
+  "settingsParentalControlTile": "વાલી નિયંત્રણ",
+  "settingsParentalControlDesc": "વાલી નિયંત્રણ સક્ષમ કરવાથી અભદ્ર સામગ્રી બ્લૉક થાય છે.",
+  "settingsTermsAndConditions": "નિયમો & શરતો",
+  "settingsLearnMore": "Way2News વિશે વધુ જાણો",
+  "settingsAppearanceTitle": "દેખાવ",
+  "settingsAppearanceDescription": "Way2News તમારા ઉપકરણ પર કઈ રીતે દેખાય તે પસંદ કરો.",
+  "settingsLanguagePageTitle": "ભાષા",
+  "settingsLanguageUpdated": "ભાષા અપડેટ થઈ",
+  "settingsNotificationInfo": "સૂચના ચૂકી રહ્યા લાગે, તો બધાં અપડેટ તરત મેળવવા આ પગલાં અનુસરો.",
+  "settingsNotificationInfoControl": "આ એપ પ્રાધાન્ય નિયંત્રિત કરે. સિસ્ટમ પ્રવેશ OS દ્વારા સંચાલિત.",
+  "settingsClearDataControlInfo": "વિઘ્નકારક: કૅશ સ્થિતિ સાફ, ખાતા અથવા પ્રાધાન્ય નહીં",
+  "settingsPrivacySummary": "વર્તમાન ઇન-એપ સારાંશ; નીતિ વિનંતી માટે સપોર્ટ સંપર્ક",
+  "settingsSignOutDestructiveInfo": "વિઘ્નકારક: આ ઉપકરણ પર સક્રિય ઍક્સેસ દૂર",
+  "settingsSignOutDialogContent": "આ ઉપકરણ પરથી સક્રિય ખાતા ઍક્સેસ દૂર થાય છે. સ્થાનિક પ્રાધાન્ય રહે છે.",
+  "settingsClearDataDialogContent": "આ કૅશ સ્થિતિ અને ઇન-મૅમરી છબીઓ સાફ કરે છે. ખાતા ડેટા અને પ્રાધાન્ય પ્રભાવિત નહીં.",
+  "settingsContactSupportEmail": "Email support@way2news.com",
+  "feedShareFailed": "આ વાર્તા શૅર ન થઈ.",
+  "feedStorySaved": "વાર્તા સાચવાઈ",
+  "feedStoryRemoved": "વાર્તા સાચવેલ માંથી દૂર થઈ",
+  "feedSaveError": "સાચવેલ વાર્તા અપડેટ ન થઈ.",
+  "feedReactionAdded": "પ્રતિક્રિયા ઉમેરાઈ",
+  "feedReactionRemoved": "પ્રતિક્રિયા દૂર થઈ",
+  "feedActionClose": "બંધ",
+  "feedActionBookmark": "બુકમાર્ક",
+  "feedActionRemoveBookmark": "બુકમાર્ક કાઢો",
+  "feedActionSaveOffline": "ઓફ્લાઈન વાંચવા સાચવો",
+  "feedActionRemoveSaved": "સાચવેલ માંથી કાઢો",
+  "feedSaveSemantic": "વાર્તા સાચવો",
+  "feedRemoveSemantic": "સાચવેલ વાર્તા કાઢો",
+  "feedReadMoreLabel": "વધુ વાંચો",
+  "feedReadMoreHint": "પૂરી વાર્તા માટે 'વધુ વાંચો' ટૅપ કરો.",
+  "feedLoadingSummary": "વાર્તા સારાંશ લોડ થઈ રહ્યો છે",
+  "feedStoryCount": "વાર્તા {total}માંની {current}. આગળ માટે ઉપર સ્વાઇપ કરો.",
   "@feedStoryCount": {
     "placeholders": {
       "current": {
@@ -729,9 +729,9 @@
       }
     }
   },
-  "feedSwipeHint": "ઉ.",
-  "feedGestureCoach": "ઉ. ઉ. ઉ.",
-  "feedImageUnavailableFor": "{title} ન. છ.",
+  "feedSwipeHint": "આગળની વાર્તા માટે ઉપર સ્વાઇપ કરો",
+  "feedGestureCoach": "આગળની વાર્તા માટે ઉપર સ્વાઇપ કરો. ફીડ નિયંત્રણ માટે ટોચ બાર વાપરો.",
+  "feedImageUnavailableFor": "{title} માટે છબી અનુપલબ્ધ",
   "@feedImageUnavailableFor": {
     "placeholders": {
       "title": {
@@ -739,7 +739,7 @@
       }
     }
   },
-  "feedStoryImageFor": "{title} ખ. છ.",
+  "feedStoryImageFor": "{title} માટે વાર્તા છબી",
   "@feedStoryImageFor": {
     "placeholders": {
       "title": {
@@ -747,17 +747,17 @@
       }
     }
   },
-  "feedNoImageLabel": "છ. ન.",
-  "feedLoadingStory": "ખ. લ.",
-  "feedLoadingStories": "ખ. લ.",
-  "feedJustNow": "હ.",
-  "feedSourceVerified": "ઉ.",
-  "feedDismissTooltip": "ઉ.",
-  "feedRegenerateSummary": "ઉ.",
-  "feedBreakingLabel": "ત. ખ.",
-  "feedChangeLanguageSemantic": "ઉ.",
-  "feedRefreshStoriesSemantic": "ઉ.",
-  "feedAlertsUnreadSemantic": "ઉ. {count} ઉ.",
+  "feedNoImageLabel": "કોઈ છબી ઉપલબ્ધ નથી",
+  "feedLoadingStory": "વાર્તા લોડ થઈ રહી છે",
+  "feedLoadingStories": "વાર્તાઓ લોડ થઈ રહી છે",
+  "feedJustNow": "હમણાં જ",
+  "feedSourceVerified": "ચકાસાયેલ વાર્તા",
+  "feedDismissTooltip": "બંધ કરો",
+  "feedRegenerateSummary": "સારાંશ ફરી બનાવો",
+  "feedBreakingLabel": "બ્રેકિંગ",
+  "feedChangeLanguageSemantic": "ભાષા બદલો",
+  "feedRefreshStoriesSemantic": "વાર્તાઓ રિફ્રેશ કરો",
+  "feedAlertsUnreadSemantic": "ચેતવણીઓ, {count} અણવાંચ્યી",
   "@feedAlertsUnreadSemantic": {
     "placeholders": {
       "count": {
@@ -765,14 +765,14 @@
       }
     }
   },
-  "feedAlertsSemantic": "ઉ.",
-  "a11yDismiss": "ઉ.",
-  "a11yLoading": "ઉ.",
-  "a11yBookmarkSave": "ઉ.",
-  "a11yBookmarkRemove": "ઉ.",
-  "a11yLike": "ઉ.",
-  "a11yUnlike": "ઉ.",
-  "a11yCategoryLabel": "ઉ. {label}",
+  "feedAlertsSemantic": "ચેતવણીઓ",
+  "a11yDismiss": "બંધ કરો",
+  "a11yLoading": "લોડ થઈ રહ્યું છે",
+  "a11yBookmarkSave": "બુકમાર્ક",
+  "a11yBookmarkRemove": "બુકમાર્ક કાઢો",
+  "a11yLike": "પસંદ",
+  "a11yUnlike": "નાપસંદ",
+  "a11yCategoryLabel": "શ્રેણી: {label}",
   "@a11yCategoryLabel": {
     "placeholders": {
       "label": {
@@ -780,16 +780,16 @@
       }
     }
   },
-  "a11yVideoUnavailable": "ઉ.",
-  "a11yBreakingNewsOpen": "ઉ.",
-  "a11yBreakingNewsDismiss": "ઉ.",
-  "a11yClearSearch": "ઉ.",
-  "a11ySearch": "ઉ.",
-  "a11yPasswordShow": "ઉ.",
-  "a11yPasswordHide": "ઉ.",
-  "a11yButtonLoading": "ઉ.",
-  "a11yVerifiedSource": "ઉ.",
-  "a11ySourceMeta": "ઉ. {source}",
+  "a11yVideoUnavailable": "વીડિઓ અનુપલબ્ધ",
+  "a11yBreakingNewsOpen": "બ્રેકિંગ વાર્તા ખોલો",
+  "a11yBreakingNewsDismiss": "બ્રેકિંગ વાર્તા બંધ કરો",
+  "a11yClearSearch": "શોધ સાફ કરો",
+  "a11ySearch": "શોધ",
+  "a11yPasswordShow": "બતાવો",
+  "a11yPasswordHide": "છુપાવો",
+  "a11yButtonLoading": "લોડ થઈ રહ્યું છે",
+  "a11yVerifiedSource": "ચકાસાયેલ",
+  "a11ySourceMeta": "સ્રોત {source}",
   "@a11ySourceMeta": {
     "placeholders": {
       "source": {
@@ -797,7 +797,7 @@
       }
     }
   },
-  "a11yLocationMeta": "ઉ. {location}",
+  "a11yLocationMeta": "સ્થાન {location}",
   "@a11yLocationMeta": {
     "placeholders": {
       "location": {
@@ -805,7 +805,7 @@
       }
     }
   },
-  "a11yPublishedMeta": "ઉ. {time}",
+  "a11yPublishedMeta": "પ્રકાશિત {time}",
   "@a11yPublishedMeta": {
     "placeholders": {
       "time": {
@@ -813,8 +813,8 @@
       }
     }
   },
-  "a11yCommentShare": "ઉ.",
-  "a11yCommentListen": "ઉ.",
-  "a11yCommentMore": "ઉ.",
-  "a11yStoryComment": "ઉ."
+  "a11yCommentShare": "શૅર",
+  "a11yCommentListen": "સાંભળો",
+  "a11yCommentMore": "વધુ",
+  "a11yStoryComment": "ટિપ્પણી"
 }
