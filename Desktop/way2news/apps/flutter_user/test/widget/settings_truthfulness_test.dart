@@ -22,8 +22,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     PackageInfo.setMockInitialValues(
-      appName: 'Way2News',
-      packageName: 'com.way2news.user',
+      appName: 'NexVaani',
+      packageName: 'com.nexvaani.user',
       version: '1.2.3',
       buildNumber: '45',
       buildSignature: '',

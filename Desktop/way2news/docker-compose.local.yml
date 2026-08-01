@@ -47,7 +47,7 @@ services:
       USER_SERVICE_AUTO_MIGRATE: "true"
       OTP_TEST_MODE: "true"
       OTP_TEST_CODE: "123456"
-      OTP_TEST_EMAIL_SUFFIX: "@integration.way2news.test"
+      OTP_TEST_EMAIL_SUFFIX: "@integration.nexvaani.test"
     ports:
       - "3001:3001"
 

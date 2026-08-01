@@ -137,7 +137,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     },
                     onSubmitted: (_) => _sendOtp(),
                     helperText:
-                        'Use the email tied to your Way2News account. Phone OTP needs a separate approved backend contract.',
+                        'Use the email tied to your NexVaani account. Phone OTP needs a separate approved backend contract.',
                   ),
                   if (_serverError != null) ...[
                     const SizedBox(height: AppSpacing.sm),

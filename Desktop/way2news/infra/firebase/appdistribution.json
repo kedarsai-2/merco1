@@ -1,12 +1,12 @@
 {
   "appDistribution": {
     "apps": {
-      "way2news-user-android": {
+      "nexvaani-reader-android": {
         "projectNumber": "YOUR_PROJECT_NUMBER",
         "appId": "YOUR_ANDROID_APP_ID",
         "groups": ["qa", "editors"]
       },
-      "way2news-reporter-android": {
+      "nexvaani-reporter-android": {
         "projectNumber": "YOUR_PROJECT_NUMBER",
         "appId": "YOUR_REPORTER_ANDROID_APP_ID",
         "groups": ["reporters", "qa"]

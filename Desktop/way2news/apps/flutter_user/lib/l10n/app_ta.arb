@@ -277,7 +277,7 @@
   "settingsTileClearData": "தற்காலிக தரவை அழிக்கவும்",
   "settingsSectionHelp": "உதவி",
   "settingsTileContactSupport": "ஆதரவை தொடர்பு கொள்ளுங்கள்",
-  "settingsTileAbout": "Way2News பற்றி",
+  "settingsTileAbout": "NexVaani பற்றி",
   "settingsTileAboutSubtitle": "பயன்பாட்டு பதிப்பு மற்றும் ஆதரிக்கப்படும் மொழிகள்",
   "settingsSectionAccount": "கணக்கு",
   "settingsTileSignOut": "வெளியேறு",
@@ -352,7 +352,7 @@
   "loginInvalidEmail": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்",
   "loginSendFailed": "உள்நுழைவு குறியீட்டை அனுப்ப முடியவில்லை. மின்னஞ்சலை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
   "loginBodyText": "ஒரு முறை உள்நுழைவு குறியீட்டை அனுப்ப நாங்கள் உங்கள் கணக்கு மின்னஞ்சலை கேட்கிறோம். இது உங்கள் கணக்கை பாதுகாக்கவும் வாசிப்பு வரலாற்றை தனிப்பட்டதாக வைக்கவும் உதவுகிறது.",
-  "loginEmailHelperText": "உங்கள் Way2News கணக்குடன் இணைக்கப்பட்ட மின்னஞ்சலை பயன்படுத்துங்கள்.",
+  "loginEmailHelperText": "உங்கள் NexVaani கணக்குடன் இணைக்கப்பட்ட மின்னஞ்சலை பயன்படுத்துங்கள்.",
   "loginContractNotice": "இந்த பிரிவு மின்னஞ்சல் OTP ஐ ஆதரிக்கிறது. தொலைபேசி எண் OTP இன்னும் செயல்படுத்தப்படவில்லை.",
   "loginContractNoticeSemantic": "மின்னஞ்சல் OTP ஆதரிக்கப்படுகிறது. இந்த பிரிவில் தொலைபேசி எண் OTP செயல்படுத்தப்படவில்லை.",
   "loginPrivacyLink": "தனியுரிமை கட்டுப்பாடுகள்",
@@ -567,7 +567,7 @@
     }
   },
   "articleOpenSourceTitle": "வெளிப்புற ஆதாரத்தை திறக்கவுமா?",
-  "articleOpenSourceContent": "இது Way2News க்கு வெளியே {host} ஐ திறக்கிறது. வெளிப்புற இணைப்புகள் இந்த பயன்பாட்டால் நிர்வகிக்கப்படவில்லை.",
+  "articleOpenSourceContent": "இது NexVaani க்கு வெளியே {host} ஐ திறக்கிறது. வெளிப்புற இணைப்புகள் இந்த பயன்பாட்டால் நிர்வகிக்கப்படவில்லை.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -671,9 +671,9 @@
     }
   },
   "aboutTagline": "பிராந்திய செய்திகள், உங்களுக்காக",
-  "aboutDescription": "Way2News உங்கள் மொழியில், உங்கள் சமூகத்திற்காக நம்பகமான உள்ளூர் மற்றும் பிராந்திய இதழியலை வழங்குகிறது.",
+  "aboutDescription": "NexVaani உங்கள் மொழியில், உங்கள் சமூகத்திற்காக நம்பகமான உள்ளூர் மற்றும் பிராந்திய இதழியலை வழங்குகிறது.",
   "aboutSupportedLanguages": "ஆதரிக்கப்படும் மொழிகள்",
-  "aboutCopyright": "© {year} Way2News. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+  "aboutCopyright": "© {year} NexVaani. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -684,14 +684,14 @@
   "settingsClearCacheDialogTitle": "கேஷை அழி",
   "settingsClearCacheDialogMessage": "இது கேஷ் கட்டுரைகள் மற்றும் படங்களை அகற்றும். உங்கள் புக்மார்க்குகள் மற்றும் விருப்பங்கள் பாதிக்கப்படாது.",
   "settingsClearCacheAction": "அழி",
-  "settingsContactEmailValue": "Email: support@way2news.com",
+  "settingsContactEmailValue": "Email: support@nexvaani.in",
   "settingsAutoplayTile": "தானியங்கி-இயக்கம்",
   "settingsParentalControlTile": "பெற்றோர் கட்டுப்பாடு",
   "settingsParentalControlDesc": "பெற்றோர் கட்டுப்பாட்டை இயக்கினால் அருவருப்பான உள்ளடக்கம் தடுக்கப்படும்.",
   "settingsTermsAndConditions": "விதிமுறைகள் & நிபந்தனைகள்",
-  "settingsLearnMore": "Way2News பற்றி மேலும் அறியுங்கள்",
+  "settingsLearnMore": "NexVaani பற்றி மேலும் அறியுங்கள்",
   "settingsAppearanceTitle": "தோற்றம்",
-  "settingsAppearanceDescription": "Way2News உங்கள் சாதனத்தில் எப்படி தோற்றமளிக்க வேண்டும் என்பதை தேர்ந்தெடுங்கள்.",
+  "settingsAppearanceDescription": "NexVaani உங்கள் சாதனத்தில் எப்படி தோற்றமளிக்க வேண்டும் என்பதை தேர்ந்தெடுங்கள்.",
   "settingsLanguagePageTitle": "மொழி",
   "settingsLanguageUpdated": "மொழி புதுப்பிக்கப்பட்டது",
   "settingsNotificationInfo": "அறிவிப்புகள் தவறுகின்றன என்று நீங்கள் நினைத்தால், அனைத்து புதுப்பிப்புகளையும் பெற இந்த படிகளை பின்பற்றுங்கள்.",
@@ -701,7 +701,7 @@
   "settingsSignOutDestructiveInfo": "அழிவுகரமானது: இந்த சாதனத்தில் செயலில் உள்ள அணுகலை அகற்றுகிறது",
   "settingsSignOutDialogContent": "இந்த சாதனத்திலிருந்து செயலில் உள்ள கணக்கு அணுகல் அகற்றப்படும். உள்ளூர் விருப்பங்கள் இருக்கும்.",
   "settingsClearDataDialogContent": "இது கேஷ் நிலை மற்றும் நினைவகத்தில் உள்ள படங்களை அழிக்கிறது. கணக்கு தரவு மற்றும் விருப்பங்கள் பாதிக்கப்படாது.",
-  "settingsContactSupportEmail": "Email support@way2news.com",
+  "settingsContactSupportEmail": "Email support@nexvaani.in",
   "feedShareFailed": "இந்த கதையை பகிர முடியவில்லை.",
   "feedStorySaved": "கதை சேமிக்கப்பட்டது",
   "feedStoryRemoved": "சேமித்தவற்றிலிருந்து கதை அகற்றப்பட்டது",

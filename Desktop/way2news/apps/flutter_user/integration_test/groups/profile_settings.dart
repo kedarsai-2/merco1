@@ -122,7 +122,7 @@ void registerProfileSettingsTests() {
       await tester.tap(find.text('About').first);
       await pumpFrames(tester);
       expect(
-        find.textContaining(RegExp(r'Way2News|version', caseSensitive: false)),
+        find.textContaining(RegExp(r'NexVaani|version', caseSensitive: false)),
         findsWidgets,
       );
     });

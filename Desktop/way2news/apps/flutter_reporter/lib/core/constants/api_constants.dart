@@ -10,8 +10,8 @@ abstract final class ApiConstants {
     return prodUrl;
   }
 
-  static const String prodUrl = 'https://api.way2news.com/v1';
-  static const String stagingUrl = 'https://staging-api.way2news.com/v1';
+  static const String prodUrl = 'https://api.nexvaani.com/v1';
+  static const String stagingUrl = 'https://staging-api.nexvaani.com/v1';
   static const String devUrl = 'http://localhost:8081/v1';
 
   static const String otpSend = '/auth/otp/send';
@@ -41,7 +41,7 @@ abstract final class ApiConstants {
   static const int maxRetries = 3;
   static const Duration retryDelay = Duration(milliseconds: 500);
 
-  /// Default publisher UUID for Way2News content-service payloads.
+  /// Default publisher UUID for NexVaani content-service payloads.
   static const String defaultPublisherId =
       '00000000-0000-4000-8000-000000000001';
 }

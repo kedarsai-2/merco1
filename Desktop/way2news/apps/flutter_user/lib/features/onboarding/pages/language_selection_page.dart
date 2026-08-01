@@ -57,7 +57,7 @@ class _LanguageSelectionPageState extends ConsumerState<LanguageSelectionPage> {
       ),
       subtitle: OnboardingCopy.text(
         context,
-        'Way2News opens to short, readable local stories in your language. Your choices stay on this phone unless a backend sync contract is added.',
+        'NexVaani opens to short, readable local stories in your language. Your choices stay on this phone unless a backend sync contract is added.',
         'వే2న్యూస్ మీ భాషలో చిన్న, చదవడానికి సులభమైన స్థానిక వార్తలను చూపిస్తుంది. బ్యాకెండ్ సింక్ ఒప్పందం వచ్చే వరకు మీ ఎంపికలు ఈ ఫోన్‌లోనే ఉంటాయి.',
       ),
       primaryLabel: OnboardingCopy.text(context, 'Continue', 'కొనసాగించు'),

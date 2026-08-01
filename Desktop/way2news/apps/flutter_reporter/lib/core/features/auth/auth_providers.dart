@@ -147,7 +147,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         data: {
           'email': email,
           'otp': otp,
-          'deviceName': 'Way2News Reporter',
+          'deviceName': 'NexVaani Reporter',
         },
       );
       final data = response.data ?? {};

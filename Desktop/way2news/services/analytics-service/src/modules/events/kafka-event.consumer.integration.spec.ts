@@ -5,7 +5,7 @@ const runKafkaIntegration =
   process.env.RUN_KAFKA_IT === 'true' ? describe : describe.skip;
 
 runKafkaIntegration('KafkaEventConsumer integration', () => {
-  const prefix = `way2news-it-${Date.now()}`;
+  const prefix = `nexvaani-it-${Date.now()}`;
   const topic = `${prefix}.user.read_article`;
   const brokers = (process.env.KAFKA_BROKERS ?? 'localhost:9092')
     .split(',')

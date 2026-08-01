@@ -13,7 +13,7 @@ class ReporterApp extends ConsumerWidget {
     final themeMode = ref.watch(settingsProvider).themeMode;
 
     return MaterialApp.router(
-      title: 'Way2News Reporter',
+      title: 'NexVaani Reporter',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       themeMode: themeMode,

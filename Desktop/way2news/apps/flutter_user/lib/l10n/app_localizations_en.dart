@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Way2News';
+  String get appName => 'NexVaani';
 
   @override
   String get splashTagline => 'Your Local News, Amplified';
@@ -530,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTileContactSupport => 'Contact support';
 
   @override
-  String get settingsTileAbout => 'About Way2News';
+  String get settingsTileAbout => 'About NexVaani';
 
   @override
   String get settingsTileAboutSubtitle => 'App version and supported languages';
@@ -714,7 +714,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginEmailHelperText =>
-      'Use the email tied to your Way2News account.';
+      'Use the email tied to your NexVaani account.';
 
   @override
   String get loginContractNotice =>
@@ -1243,7 +1243,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String articleOpenSourceContent(String host) {
-    return 'This opens $host outside Way2News. External links are not managed by this app.';
+    return 'This opens $host outside NexVaani. External links are not managed by this app.';
   }
 
   @override
@@ -1410,14 +1410,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutDescription =>
-      'Way2News delivers trusted local and regional journalism in your language, for your community.';
+      'NexVaani delivers trusted local and regional journalism in your language, for your community.';
 
   @override
   String get aboutSupportedLanguages => 'Supported languages';
 
   @override
   String aboutCopyright(String year) {
-    return '© $year Way2News. All rights reserved.';
+    return '© $year NexVaani. All rights reserved.';
   }
 
   @override
@@ -1431,7 +1431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsClearCacheAction => 'Clear';
 
   @override
-  String get settingsContactEmailValue => 'Email: support@way2news.com';
+  String get settingsContactEmailValue => 'Email: support@nexvaani.in';
 
   @override
   String get settingsAutoplayTile => 'Auto-play';
@@ -1447,14 +1447,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTermsAndConditions => 'Terms & Conditions';
 
   @override
-  String get settingsLearnMore => 'Learn more about Way2News';
+  String get settingsLearnMore => 'Learn more about NexVaani';
 
   @override
   String get settingsAppearanceTitle => 'Appearance';
 
   @override
   String get settingsAppearanceDescription =>
-      'Choose how Way2News looks on your device.';
+      'Choose how NexVaani looks on your device.';
 
   @override
   String get settingsLanguagePageTitle => 'Language';
@@ -1491,7 +1491,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This clears cache status and in-memory images. Account data and preferences are not affected.';
 
   @override
-  String get settingsContactSupportEmail => 'Email support@way2news.com';
+  String get settingsContactSupportEmail => 'Email support@nexvaani.in';
 
   @override
   String get feedShareFailed => 'Could not share this story.';

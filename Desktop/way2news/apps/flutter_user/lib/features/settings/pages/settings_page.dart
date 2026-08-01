@@ -567,14 +567,14 @@ class _ContactSection extends StatelessWidget {
             children: [
               _ProfileTile(
                 title: AppLocalizations.of(context)!.aboutTitle,
-                subtitle: 'Learn more about Way2News',
+                subtitle: 'Learn more about NexVaani',
                 leading: const Icon(Icons.info_outline_rounded),
                 onTap: () => context.push('/about'),
               ),
               Divider(height: 1, color: AppColors.dividerOf(context)),
               _ProfileTile(
                 title: AppLocalizations.of(context)!.settingsTileContactSupport,
-                subtitle: 'support@way2news.com',
+                subtitle: 'support@nexvaani.in',
                 leading: const Icon(Icons.email_outlined),
                 onTap: () => _openEmail(context),
               ),
@@ -601,19 +601,19 @@ class _ContactSection extends StatelessWidget {
   }
 
   void _openEmail(BuildContext context) async {
-    final uri = Uri(scheme: 'mailto', path: 'support@way2news.com');
+    final uri = Uri(scheme: 'mailto', path: 'support@nexvaani.in');
     try {
       final launched =
           await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!launched && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Email: support@way2news.com')),
+          const SnackBar(content: Text('Email: support@nexvaani.in')),
         );
       }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Email: support@way2news.com')),
+          const SnackBar(content: Text('Email: support@nexvaani.in')),
         );
       }
     }

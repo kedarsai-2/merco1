@@ -42,7 +42,7 @@ const _createdArticles = new Set<string>();
 
 /** Generates a unique email per test run so parallel tests never collide. */
 export function uniqueEmail(prefix = 'test'): string {
-  return `${prefix}+${Date.now()}+${Math.random().toString(36).slice(2)}@integration.way2news.test`;
+  return `${prefix}+${Date.now()}+${Math.random().toString(36).slice(2)}@integration.nexvaani.test`;
 }
 
 function decodeJwtPayload(token: string): Record<string, unknown> {
@@ -138,8 +138,8 @@ export async function createAdminUser(): Promise<TestUser> {
     '/v1/auth/token',
     {
       grant_type: 'password',
-      username: 'admin@way2news.local',
-      password: 'Way2News@Admin2026!',
+      username: 'admin@nexvaani.local',
+      password: 'NexVaani@Admin2026!',
       scope: 'openid profile email',
     },
     { service: 'auth' },
@@ -149,10 +149,10 @@ export async function createAdminUser(): Promise<TestUser> {
   }
   const accessToken = res.body.access_token;
   return {
-    email: 'admin@way2news.local',
+    email: 'admin@nexvaani.local',
     accessToken,
     refreshToken: res.body.refresh_token ?? '',
-    sub: decodeJwtSub(accessToken) || 'admin@way2news.local',
+    sub: decodeJwtSub(accessToken) || 'admin@nexvaani.local',
     roles: ['admin'],
   };
 }

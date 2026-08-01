@@ -2,8 +2,8 @@ x-common-env: &common-env
   NODE_ENV: production
   CORS_ORIGIN: "${CORS_ORIGIN:?Set the exact HTTPS production origins}"
   JWT_SECRET: "${JWT_SECRET:?Load JWT_SECRET from the production secret store}"
-  JWT_ISSUER: way2news-auth
-  JWT_AUDIENCE: way2news-api
+  JWT_ISSUER: nexvaani-auth
+  JWT_AUDIENCE: nexvaani-api
   POSTGRES_HOST: postgres
   POSTGRES_PORT: 5432
   POSTGRES_DB: "${POSTGRES_DB:?Set POSTGRES_DB}"
@@ -29,7 +29,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-way2news}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-nexvaani}"]
       interval: 10s
       timeout: 10s
       retries: 10
@@ -45,8 +45,8 @@ services:
       AUTH_SERVICE_PORT: 3000
       AUTH_ACCESS_TOKEN_TTL: 900
       AUTH_REFRESH_TOKEN_TTL: 1209600
-      AUTH_ISSUER: way2news-auth
-      AUTH_AUDIENCE: way2news-api
+      AUTH_ISSUER: nexvaani-auth
+      AUTH_AUDIENCE: nexvaani-api
       AUTH_ADMIN_EMAIL: "${AUTH_ADMIN_EMAIL:?Set the production admin email}"
       AUTH_ADMIN_PASSWORD: "${AUTH_ADMIN_PASSWORD:?Load the admin password from the secret store}"
       AUTH_SERVICE_CLIENT_SECRET: "${AUTH_SERVICE_CLIENT_SECRET:?Load the service client secret}"
@@ -74,7 +74,7 @@ services:
       OTP_TEST_MODE: "false"
       OTP_EMAIL_PROVIDER: "${OTP_EMAIL_PROVIDER:?Configure smtp, sendgrid, or ses}"
       OTP_EMAIL_FROM: "${OTP_EMAIL_FROM:?Set the verified sender address}"
-      REPORTER_EMAIL_SUFFIX: "${REPORTER_EMAIL_SUFFIX:-@reporter.way2news}"
+      REPORTER_EMAIL_SUFFIX: "${REPORTER_EMAIL_SUFFIX:-@reporter.nexvaani}"
       EDITOR_EMAIL_ALLOWLIST: "${EDITOR_EMAIL_ALLOWLIST:-}"
       HEALTH_URL: http://localhost:3001/health
     healthcheck:

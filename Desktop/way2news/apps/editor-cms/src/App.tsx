@@ -262,7 +262,7 @@ function EditorShell() {
               <Newspaper size={24} />
             </div>
             <div>
-              <p className="text-lg font-black tracking-tight">Way2News</p>
+              <p className="text-lg font-black tracking-tight">NexVaani</p>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B6963]">Editor CMS</p>
             </div>
           </div>

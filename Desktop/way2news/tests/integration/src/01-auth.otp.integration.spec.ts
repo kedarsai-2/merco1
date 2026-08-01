@@ -48,7 +48,7 @@ describe('Auth — OTP send / verify', () => {
     expect(sendRes.status).toBeGreaterThanOrEqual(200);
     expect(sendRes.status).toBeLessThan(300);
     // maskedEmail must contain the domain portion
-    expect(sendRes.body.maskedEmail).toMatch(/@integration\.way2news\.test$/);
+    expect(sendRes.body.maskedEmail).toMatch(/@integration\.nexvaani\.test$/);
 
     // Step 2 — verify with correct code (OTP_TEST_MODE=true → code is "123456")
     const verifyRes = await api.post<Record<string, unknown>>(
@@ -206,8 +206,8 @@ describe('Auth — Password grant (admin)', () => {
       '/v1/auth/token',
       {
         grant_type: 'password',
-        username: 'admin@way2news.local',
-        password: 'Way2News@Admin2026!',
+        username: 'admin@nexvaani.local',
+        password: 'NexVaani@Admin2026!',
         scope: 'openid profile email',
       },
       { service: 'auth' },
@@ -221,7 +221,7 @@ describe('Auth — Password grant (admin)', () => {
   it('rejects password grant with wrong password', async () => {
     const res = await api.post(
       '/v1/auth/token',
-      { grant_type: 'password', username: 'admin@way2news.local', password: 'wrong-password' },
+      { grant_type: 'password', username: 'admin@nexvaani.local', password: 'wrong-password' },
       { service: 'auth' },
     );
     expect(res.status).toBe(401);
@@ -231,7 +231,7 @@ describe('Auth — Password grant (admin)', () => {
   it('rejects password grant with wrong username', async () => {
     const res = await api.post(
       '/v1/auth/token',
-      { grant_type: 'password', username: 'nobody@way2news.local', password: 'anything' },
+      { grant_type: 'password', username: 'nobody@nexvaani.local', password: 'anything' },
       { service: 'auth' },
     );
     expect(res.status).toBe(401);
@@ -240,7 +240,7 @@ describe('Auth — Password grant (admin)', () => {
   it('rejects missing grant_type', async () => {
     const res = await api.post(
       '/v1/auth/token',
-      { username: 'admin@way2news.local', password: 'pass' },
+      { username: 'admin@nexvaani.local', password: 'pass' },
       { service: 'auth' },
     );
     expect(res.status).toBe(400);
@@ -267,7 +267,7 @@ describe('Auth — Token introspection', () => {
     );
     expect([200, 201]).toContain(res.status);
     expect(res.body.active).toBe(true);
-    expect(res.body.sub).toBe('admin@way2news.local');
+    expect(res.body.sub).toBe('admin@nexvaani.local');
 
     await cleanupTestUser(admin);
   });

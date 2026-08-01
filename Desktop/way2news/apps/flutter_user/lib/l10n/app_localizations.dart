@@ -115,7 +115,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Way2News'**
+  /// **'NexVaani'**
   String get appName;
 
   /// No description provided for @splashTagline.
@@ -1087,7 +1087,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsTileAbout.
   ///
   /// In en, this message translates to:
-  /// **'About Way2News'**
+  /// **'About NexVaani'**
   String get settingsTileAbout;
 
   /// No description provided for @settingsTileAboutSubtitle.
@@ -1435,7 +1435,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginEmailHelperText.
   ///
   /// In en, this message translates to:
-  /// **'Use the email tied to your Way2News account.'**
+  /// **'Use the email tied to your NexVaani account.'**
   String get loginEmailHelperText;
 
   /// No description provided for @loginContractNotice.
@@ -2383,7 +2383,7 @@ abstract class AppLocalizations {
   /// No description provided for @articleOpenSourceContent.
   ///
   /// In en, this message translates to:
-  /// **'This opens {host} outside Way2News. External links are not managed by this app.'**
+  /// **'This opens {host} outside NexVaani. External links are not managed by this app.'**
   String articleOpenSourceContent(String host);
 
   /// No description provided for @articleOpenSourceAction.
@@ -2671,7 +2671,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutDescription.
   ///
   /// In en, this message translates to:
-  /// **'Way2News delivers trusted local and regional journalism in your language, for your community.'**
+  /// **'NexVaani delivers trusted local and regional journalism in your language, for your community.'**
   String get aboutDescription;
 
   /// No description provided for @aboutSupportedLanguages.
@@ -2683,7 +2683,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutCopyright.
   ///
   /// In en, this message translates to:
-  /// **'© {year} Way2News. All rights reserved.'**
+  /// **'© {year} NexVaani. All rights reserved.'**
   String aboutCopyright(String year);
 
   /// No description provided for @settingsClearCacheDialogTitle.
@@ -2707,7 +2707,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsContactEmailValue.
   ///
   /// In en, this message translates to:
-  /// **'Email: support@way2news.com'**
+  /// **'Email: support@nexvaani.in'**
   String get settingsContactEmailValue;
 
   /// No description provided for @settingsAutoplayTile.
@@ -2737,7 +2737,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLearnMore.
   ///
   /// In en, this message translates to:
-  /// **'Learn more about Way2News'**
+  /// **'Learn more about NexVaani'**
   String get settingsLearnMore;
 
   /// No description provided for @settingsAppearanceTitle.
@@ -2749,7 +2749,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Choose how Way2News looks on your device.'**
+  /// **'Choose how NexVaani looks on your device.'**
   String get settingsAppearanceDescription;
 
   /// No description provided for @settingsLanguagePageTitle.
@@ -2809,7 +2809,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsContactSupportEmail.
   ///
   /// In en, this message translates to:
-  /// **'Email support@way2news.com'**
+  /// **'Email support@nexvaani.in'**
   String get settingsContactSupportEmail;
 
   /// No description provided for @feedShareFailed.

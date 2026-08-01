@@ -13,8 +13,8 @@ describe('env', () => {
 
   it('parses production configuration', () => {
     const result = getEnv({
-      VITE_API_BASE_URL: 'https://api.way2news.com/v1',
-      VITE_APP_NAME: 'Way2News Editor',
+      VITE_API_BASE_URL: 'https://api.nexvaani.com/v1',
+      VITE_APP_NAME: 'NexVaani Editor',
       VITE_APP_ENV: 'production',
       VITE_FEATURE_DARK_MODE: 'true',
       VITE_FEATURE_ANALYTICS: 'true',
@@ -22,7 +22,7 @@ describe('env', () => {
       VITE_FEATURE_PWA: 'true',
     })
 
-    expect(result.VITE_APP_NAME).toBe('Way2News Editor')
+    expect(result.VITE_APP_NAME).toBe('NexVaani Editor')
     expect(result.VITE_FEATURE_REALTIME).toBe('false')
   })
 })

@@ -23,7 +23,7 @@ if (isReleaseBuild && !keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.way2news.flutter_reporter"
+    namespace = "com.nexvaani.reporter"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -37,7 +37,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.way2news.flutter_reporter"
+        applicationId = "com.nexvaani.reporter"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

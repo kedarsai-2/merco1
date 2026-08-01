@@ -7,7 +7,7 @@ const EnvSchema = z.object({
   VITE_FEATURE_REALTIME: z.enum(['true', 'false']).default('true'),
   VITE_FEATURE_PWA: z.enum(['true', 'false']).default('true'),
   VITE_ANALYTICS_ID: z.string().optional(),
-  VITE_APP_NAME: z.string().default('Way2News'),
+  VITE_APP_NAME: z.string().default('NexVaani'),
   VITE_APP_ENV: z.enum(['development', 'staging', 'production']).default('development'),
 })
 

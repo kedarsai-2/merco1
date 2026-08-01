@@ -56,7 +56,7 @@ void main() {
 
       // Start with splash screen
       await tester.pumpAndSettle();
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
 
       // Navigate to language selection
       await tester.pumpAndSettle();
@@ -93,7 +93,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify navigation to home
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
     });
 
     testWidgets('Onboarding respects saved preferences',
@@ -129,7 +129,7 @@ void main() {
       );
 
       await tester.pumpAndSettle();
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
 
       // Should not show onboarding screens
       expect(find.text('Select your district'), findsNothing);

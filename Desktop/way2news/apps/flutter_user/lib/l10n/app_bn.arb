@@ -277,7 +277,7 @@
   "settingsTileClearData": "অস্থায়ী ডেটা সাফ করুন",
   "settingsSectionHelp": "সহায়তা",
   "settingsTileContactSupport": "সাপোর্টে যোগাযোগ করুন",
-  "settingsTileAbout": "Way2News সম্পর্কে",
+  "settingsTileAbout": "NexVaani সম্পর্কে",
   "settingsTileAboutSubtitle": "অ্যাপ সংস্করণ এবং সমর্থিত ভাষা",
   "settingsSectionAccount": "অ্যাকাউন্ট",
   "settingsTileSignOut": "সাইন আউট",
@@ -352,7 +352,7 @@
   "loginInvalidEmail": "একটি বৈধ ইমেইল ঠিকানা লিখুন",
   "loginSendFailed": "সাইন-ইন কোড পাঠানো যায়নি। ইমেইল যাচাই করুন এবং আবার চেষ্টা করুন।",
   "loginBodyText": "এককালীন সাইন-ইন কোড পাঠাতে আমরা আপনার অ্যাকাউন্ট ইমেইল চাই। এটি আপনার অ্যাকাউন্ট সুরক্ষিত রাখে এবং পড়ার ইতিহাস ব্যক্তিগত রাখে।",
-  "loginEmailHelperText": "আপনার Way2News অ্যাকাউন্টের সাথে যুক্ত ইমেইল ব্যবহার করুন।",
+  "loginEmailHelperText": "আপনার NexVaani অ্যাকাউন্টের সাথে যুক্ত ইমেইল ব্যবহার করুন।",
   "loginContractNotice": "এই বিল্ড ইমেইল OTP সমর্থন করে। ফোন-নম্বর OTP এখনো সক্রিয় নয়।",
   "loginContractNoticeSemantic": "ইমেইল OTP সমর্থিত। ফোন-নম্বর OTP এই বিল্ডে সক্রিয় নয়।",
   "loginPrivacyLink": "গোপনীয়তা নিয়ন্ত্রণ",
@@ -567,7 +567,7 @@
     }
   },
   "articleOpenSourceTitle": "বাহ্যিক উৎস খুলবেন?",
-  "articleOpenSourceContent": "এটি Way2News-এর বাইরে {host} খুলবে। বাহ্যিক লিঙ্ক এই অ্যাপ দ্বারা পরিচালিত নয়।",
+  "articleOpenSourceContent": "এটি NexVaani-এর বাইরে {host} খুলবে। বাহ্যিক লিঙ্ক এই অ্যাপ দ্বারা পরিচালিত নয়।",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -671,9 +671,9 @@
     }
   },
   "aboutTagline": "আঞ্চলিক সংবাদ, আপনার জন্য তৈরি",
-  "aboutDescription": "Way2News আপনার ভাষায়, আপনার সম্প্রদায়ের জন্য বিশ্বস্ত স্থানীয় ও আঞ্চলিক সাংবাদিকতা পরিবেশন করে।",
+  "aboutDescription": "NexVaani আপনার ভাষায়, আপনার সম্প্রদায়ের জন্য বিশ্বস্ত স্থানীয় ও আঞ্চলিক সাংবাদিকতা পরিবেশন করে।",
   "aboutSupportedLanguages": "সমর্থিত ভাষা",
-  "aboutCopyright": "© {year} Way2News। সর্বস্বত্ব সংরক্ষিত।",
+  "aboutCopyright": "© {year} NexVaani। সর্বস্বত্ব সংরক্ষিত।",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -684,14 +684,14 @@
   "settingsClearCacheDialogTitle": "ক্যাশ মুছুন",
   "settingsClearCacheDialogMessage": "এটি ক্যাশ করা নিবন্ধ ও ছবি সরাবে। আপনার বুকমার্ক ও পছন্দগুলি প্রভাবিত হবে না।",
   "settingsClearCacheAction": "মুছুন",
-  "settingsContactEmailValue": "ইমেইল: support@way2news.com",
+  "settingsContactEmailValue": "ইমেইল: support@nexvaani.in",
   "settingsAutoplayTile": "স্বয়ংক্রিয় প্লে",
   "settingsParentalControlTile": "অভিভাবকীয় নিয়ন্ত্রণ",
   "settingsParentalControlDesc": "অভিভাবকীয় নিয়ন্ত্রণ চালু করলে আপত্তিজনক বিষয়বস্তু ব্লক হয়।",
   "settingsTermsAndConditions": "শর্তাবলী ও নিয়মকানুন",
-  "settingsLearnMore": "Way2News সম্পর্কে আরো জানুন",
+  "settingsLearnMore": "NexVaani সম্পর্কে আরো জানুন",
   "settingsAppearanceTitle": "উপস্থাপনা",
-  "settingsAppearanceDescription": "আপনার ডিভাইসে Way2News কীভাবে দেখাবে তা বেছে নিন।",
+  "settingsAppearanceDescription": "আপনার ডিভাইসে NexVaani কীভাবে দেখাবে তা বেছে নিন।",
   "settingsLanguagePageTitle": "ভাষা",
   "settingsLanguageUpdated": "ভাষা আপডেট হয়েছে",
   "settingsNotificationInfo": "বিজ্ঞপ্তি মিস হলে সব আপডেট পেতে এই পদক্ষেপগুলি অনুসরণ করুন।",
@@ -701,7 +701,7 @@
   "settingsSignOutDestructiveInfo": "ধ্বংসাত্মক: এই ডিভাইসে সক্রিয় অ্যাক্সেস সরায়",
   "settingsSignOutDialogContent": "এটি এই ডিভাইস থেকে সক্রিয় অ্যাকাউন্ট অ্যাক্সেস সরায়। স্থানীয় পছন্দগুলি থাকবে।",
   "settingsClearDataDialogContent": "এটি ক্যাশ অবস্থা ও ইন-মেমরি ছবি মুছে। অ্যাকাউন্ট ডেটা ও পছন্দ প্রভাবিত হয় না।",
-  "settingsContactSupportEmail": "ইমেইল support@way2news.com",
+  "settingsContactSupportEmail": "ইমেইল support@nexvaani.in",
   "feedShareFailed": "এই খবর শেয়ার করা যায়নি।",
   "feedStorySaved": "খবর সংরক্ষিত হয়েছে",
   "feedStoryRemoved": "খবর সংরক্ষিত থেকে সরানো হয়েছে",

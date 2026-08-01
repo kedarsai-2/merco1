@@ -1,9 +1,9 @@
 apiVersion: 1
 
 providers:
-  - name: way2news
+  - name: nexvaani
     orgId: 1
-    folder: Way2News
+    folder: NexVaani
     type: file
     disableDeletion: false
     editable: true

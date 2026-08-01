@@ -23,7 +23,7 @@ class PrivacyPage extends StatelessWidget {
           Text(
             'This summary describes the controls currently available in the app. '
             'For privacy requests or the current published policy, contact '
-            'support@way2news.com.',
+            'support@nexvaani.in.',
             style: AppTextStyles.bodyMedium.copyWith(
               color: AppColors.onSurfaceSecondaryOf(context),
               height: 1.6,
@@ -52,7 +52,7 @@ class PrivacyPage extends StatelessWidget {
           _PrivacySection(
             title: l10n.privacyServiceOperation,
             items: const [
-              'The app connects to Way2News APIs to load news and account data',
+              'The app connects to NexVaani APIs to load news and account data',
               'System notification services are used only after permission is enabled',
               'Requests may be retained where required for security or legal obligations',
             ],

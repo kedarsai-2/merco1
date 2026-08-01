@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// API configuration for the Way2News backend.
+/// API configuration for the NexVaani backend.
 /// Endpoints align with implemented microservices (user, content, feed, etc.).
 abstract final class ApiConstants {
   ApiConstants._();
@@ -13,8 +13,8 @@ abstract final class ApiConstants {
     return prodUrl;
   }
 
-  static const String prodUrl = 'https://api.way2news.com/v1';
-  static const String stagingUrl = 'https://staging-api.way2news.com/v1';
+  static const String prodUrl = 'https://api.nexvaani.com/v1';
+  static const String stagingUrl = 'https://staging-api.nexvaani.com/v1';
   static const String devUrl = 'http://localhost:8081/v1';
 
   /// Base URL for user-facing shareable article links — a separate domain
@@ -27,7 +27,7 @@ abstract final class ApiConstants {
     return prodAppLinkUrl;
   }
 
-  static const String prodAppLinkUrl = 'https://way2news.com';
+  static const String prodAppLinkUrl = 'https://nexvaani.com';
 
   static String articleShareUrl(String articleId) =>
       '$appLinkBaseUrl/article/${Uri.encodeComponent(articleId)}';
@@ -102,7 +102,7 @@ abstract final class ApiConstants {
     const fromEnv = String.fromEnvironment('WS_BASE_URL');
     if (fromEnv.isNotEmpty) return fromEnv;
     if (kDebugMode) return 'ws://localhost:8081/v1/ws';
-    return 'wss://api.way2news.com/v1/ws';
+    return 'wss://api.nexvaani.com/v1/ws';
   }
 
   // Timeouts

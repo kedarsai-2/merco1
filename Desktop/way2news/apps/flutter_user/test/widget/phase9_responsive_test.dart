@@ -36,8 +36,8 @@ void main() {
     });
     FlutterSecureStorage.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
-      appName: 'Way2News',
-      packageName: 'com.way2news.user',
+      appName: 'NexVaani',
+      packageName: 'com.nexvaani.user',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',

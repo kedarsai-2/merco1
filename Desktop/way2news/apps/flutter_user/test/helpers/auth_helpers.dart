@@ -149,7 +149,7 @@ class FakePreferencesStorage {
 }
 
 /// Default test email used across widget tests.
-const kTestEmail = 'testuser@integration.way2news.test';
+const kTestEmail = 'testuser@integration.nexvaani.test';
 
 /// OTP that the fake repository returns success for.
 const kValidOtp = '123456';

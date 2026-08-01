@@ -8,19 +8,19 @@ import 'package:flutter_user/core/storage/storage_providers.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Way2News app renders splash branding', (tester) async {
+  testWidgets('NexVaani app renders splash branding', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-        child: const Way2NewsApp(),
+        child: const NexVaaniApp(),
       ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1300));
 
-    expect(find.text('Way2News'), findsOneWidget);
+    expect(find.text('NexVaani'), findsOneWidget);
   });
 }

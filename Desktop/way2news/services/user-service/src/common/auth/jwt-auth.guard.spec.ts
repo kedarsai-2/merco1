@@ -49,8 +49,8 @@ describe('JwtAuthGuard', () => {
   beforeEach(() => {
     process.env.JWT_SECRET = 'test-secret-key';
     process.env.JWT_ALGORITHM = 'HS256';
-    process.env.JWT_ISSUER = 'way2news-auth';
-    process.env.JWT_AUDIENCE = 'way2news-api';
+    process.env.JWT_ISSUER = 'nexvaani-auth';
+    process.env.JWT_AUDIENCE = 'nexvaani-api';
     (verify as jest.Mock).mockClear();
     reflector = new ReflectorStub();
     guard = new JwtAuthGuard(reflector as any);
@@ -144,8 +144,8 @@ describe('JwtAuthGuard', () => {
       expect(result).toBe(true);
       expect(verify).toHaveBeenCalledWith('valid-token', 'test-secret-key', {
         algorithms: ['HS256'],
-        issuer: 'way2news-auth',
-        audience: 'way2news-api',
+        issuer: 'nexvaani-auth',
+        audience: 'nexvaani-api',
         clockTolerance: 0,
       });
       const req = (ctx.switchToHttp().getRequest() as any);
@@ -202,8 +202,8 @@ describe('JwtAuthGuard', () => {
 
       expect(verify).toHaveBeenCalledWith('tok', 'test-secret-key', {
         algorithms: ['HS256'],
-        issuer: 'way2news-auth',
-        audience: 'way2news-api',
+        issuer: 'nexvaani-auth',
+        audience: 'nexvaani-api',
         clockTolerance: 0,
       });
     });
@@ -217,8 +217,8 @@ describe('JwtAuthGuard', () => {
 
       expect(verify).toHaveBeenCalledWith('tok', 'test-secret-key', {
         algorithms: ['HS512'],
-        issuer: 'way2news-auth',
-        audience: 'way2news-api',
+        issuer: 'nexvaani-auth',
+        audience: 'nexvaani-api',
         clockTolerance: 0,
       });
     });

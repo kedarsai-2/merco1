@@ -1,7 +1,7 @@
 import '../../../../core/features/content/domain/entities/content_entities.dart';
 import '../../../../shared/models/article_preview.dart';
 
-/// Domain model for articles in the Way2News application.
+/// Domain model for articles in the NexVaani application.
 ///
 /// This is the persistence-shaped model behind `DatabaseService`'s `articles`
 /// table — the offline cache backing bookmarks (see

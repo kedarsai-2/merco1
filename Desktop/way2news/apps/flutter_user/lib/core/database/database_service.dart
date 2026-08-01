@@ -12,7 +12,7 @@ class DatabaseService {
 
   final String? _databasePathOverride;
 
-  static const String _databaseName = 'way2news.db';
+  static const String _databaseName = 'nexvaani.db';
   // v2 adds sourceName/sourceUrl/language/savedAt to `articles` so a bookmark
   // can carry the complete offline-reading snapshot (see
   // BookmarksRepositoryImpl) instead of just an id. `savedAt` is distinct

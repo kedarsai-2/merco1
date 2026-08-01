@@ -1,7 +1,7 @@
 abstract final class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Way2News';
+  static const String appName = 'NexVaani';
   static const String appVersion = '1.0.0';
 
   // Hive boxes

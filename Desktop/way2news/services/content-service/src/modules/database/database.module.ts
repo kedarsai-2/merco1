@@ -16,7 +16,7 @@ import { MigrationService } from './migration.service';
           port: pgbouncerEnabled
             ? Number(process.env.PGBOUNCER_PORT ?? process.env.POSTGRES_PORT ?? '6432')
             : process.env.POSTGRES_PORT ? Number(process.env.POSTGRES_PORT) : 5432,
-          database: process.env.POSTGRES_DB ?? 'way2news',
+          database: process.env.POSTGRES_DB ?? 'nexvaani',
           user: process.env.POSTGRES_USER ?? 'postgres',
           password: process.env.POSTGRES_PASSWORD ?? 'postgres',
           max: process.env.POSTGRES_POOL_MAX ? Number(process.env.POSTGRES_POOL_MAX) : 20,

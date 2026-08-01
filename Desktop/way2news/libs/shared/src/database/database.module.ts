@@ -20,7 +20,7 @@ export interface DatabaseConfig {
         const config: DatabaseConfig = {
           host: process.env.POSTGRES_HOST ?? 'localhost',
           port: parseInt(process.env.POSTGRES_PORT ?? '5432', 10),
-          database: process.env.POSTGRES_DB ?? 'way2news',
+          database: process.env.POSTGRES_DB ?? 'nexvaani',
           user: process.env.POSTGRES_USER ?? 'postgres',
           password: process.env.POSTGRES_PASSWORD ?? 'postgres',
           poolMax: parseInt(process.env.POSTGRES_POOL_MAX ?? '20', 10),

@@ -277,7 +277,7 @@
   "settingsTileClearData": "ತಾತ್ಕಾಲಿಕ ಡೇಟಾ ತೆರವು ಮಾಡಿ",
   "settingsSectionHelp": "ಸಹಾಯ",
   "settingsTileContactSupport": "ಬೆಂಬಲ ಸಂಪರ್ಕಿಸಿ",
-  "settingsTileAbout": "Way2News ಬಗ್ಗೆ",
+  "settingsTileAbout": "NexVaani ಬಗ್ಗೆ",
   "settingsTileAboutSubtitle": "ಅಪ್ಲಿಕೇಶನ್ ಆವೃತ್ತಿ ಮತ್ತು ಬೆಂಬಲಿತ ಭಾಷೆಗಳು",
   "settingsSectionAccount": "ಖಾತೆ",
   "settingsTileSignOut": "ಸೈನ್ ಔಟ್",
@@ -352,7 +352,7 @@
   "loginInvalidEmail": "ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ",
   "loginSendFailed": "ಸೈನ್-ಇನ್ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "loginBodyText": "ಒಂದು-ಬಾರಿ ಸೈನ್-ಇನ್ ಕೋಡ್ ಕಳುಹಿಸಲು ನಾವು ನಿಮ್ಮ ಖಾತೆ ಇಮೇಲ್ ಕೇಳುತ್ತೇವೆ. ಇದು ನಿಮ್ಮ ಖಾತೆ ರಕ್ಷಿಸಲು ಮತ್ತು ಓದುವ ಇತಿಹಾಸ ಖಾಸಗಿಯಾಗಿಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
-  "loginEmailHelperText": "ನಿಮ್ಮ Way2News ಖಾತೆಗೆ ಸಂಯೋಜಿತ ಇಮೇಲ್ ಬಳಸಿ.",
+  "loginEmailHelperText": "ನಿಮ್ಮ NexVaani ಖಾತೆಗೆ ಸಂಯೋಜಿತ ಇಮೇಲ್ ಬಳಸಿ.",
   "loginContractNotice": "ಈ ಬಿಲ್ಡ್ ಇಮೇಲ್ OTP ಬೆಂಬಲಿಸುತ್ತದೆ. ಫೋನ್-ನಂಬರ್ OTP ಇನ್ನೂ ಸಕ್ರಿಯಗೊಳಿಸಿಲ್ಲ.",
   "loginContractNoticeSemantic": "ಇಮೇಲ್ OTP ಬೆಂಬಲಿತ. ಫೋನ್-ನಂಬರ್ OTP ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸಿಲ್ಲ.",
   "loginPrivacyLink": "ಗೌಪ್ಯತಾ ನಿಯಂತ್ರಣಗಳು",
@@ -567,7 +567,7 @@
     }
   },
   "articleOpenSourceTitle": "ಬಾಹ್ಯ ಮೂಲ ತೆರೆಯುವುದೇ?",
-  "articleOpenSourceContent": "ಇದು Way2News ಹೊರಗೆ {host} ತೆರೆಯುತ್ತದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.",
+  "articleOpenSourceContent": "ಇದು NexVaani ಹೊರಗೆ {host} ತೆರೆಯುತ್ತದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -671,9 +671,9 @@
     }
   },
   "aboutTagline": "ಪ್ರಾದೇಶಿಕ ಸುದ್ದಿ, ನಿಮಗಾಗಿ",
-  "aboutDescription": "Way2News ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳೀಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಪತ್ರಿಕೋದ್ಯಮ ತಲುಪಿಸುತ್ತದೆ.",
+  "aboutDescription": "NexVaani ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳೀಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಪತ್ರಿಕೋದ್ಯಮ ತಲುಪಿಸುತ್ತದೆ.",
   "aboutSupportedLanguages": "ಬೆಂಬಲಿತ ಭಾಷೆಗಳು",
-  "aboutCopyright": "© {year} Way2News. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
+  "aboutCopyright": "© {year} NexVaani. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -684,14 +684,14 @@
   "settingsClearCacheDialogTitle": "ಕ್ಯಾಶ್ ತೆರವುಗೊಳಿಸಿ",
   "settingsClearCacheDialogMessage": "ಇದು ಕ್ಯಾಶ್ ಲೇಖನಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ಆದ್ಯತೆಗಳು ಪ್ರಭಾವಿತವಾಗುವುದಿಲ್ಲ.",
   "settingsClearCacheAction": "ತೆರವುಗೊಳಿಸಿ",
-  "settingsContactEmailValue": "Email: support@way2news.com",
+  "settingsContactEmailValue": "Email: support@nexvaani.in",
   "settingsAutoplayTile": "ಸ್ವಯಂ-ಪ್ಲೇ",
   "settingsParentalControlTile": "ಪೋಷಕ ನಿಯಂತ್ರಣ",
   "settingsParentalControlDesc": "ಪೋಷಕ ನಿಯಂತ್ರಣ ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ ಅಶ್ಲೀಲ ವಿಷಯ ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ.",
   "settingsTermsAndConditions": "ನಿಯಮಗಳು & ಷರತ್ತುಗಳು",
-  "settingsLearnMore": "Way2News ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+  "settingsLearnMore": "NexVaani ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
   "settingsAppearanceTitle": "ನೋಟ",
-  "settingsAppearanceDescription": "Way2News ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಹೇಗೆ ಕಾಣಬೇಕು ಎಂದು ಆರಿಸಿ.",
+  "settingsAppearanceDescription": "NexVaani ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಹೇಗೆ ಕಾಣಬೇಕು ಎಂದು ಆರಿಸಿ.",
   "settingsLanguagePageTitle": "ಭಾಷೆ",
   "settingsLanguageUpdated": "ಭಾಷೆ ನವೀಕರಿಸಲಾಗಿದೆ",
   "settingsNotificationInfo": "ಅಧಿಸೂಚನೆಗಳು ತಪ್ಪಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದರೆ, ಎಲ್ಲ ನವೀಕರಣಗಳು ಪಡೆಯಲು ಈ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ.",
@@ -701,7 +701,7 @@
   "settingsSignOutDestructiveInfo": "ವಿನಾಶಕ: ಈ ಸಾಧನದಲ್ಲಿ ಸಕ್ರಿಯ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ",
   "settingsSignOutDialogContent": "ಈ ಸಾಧನದಿಂದ ಸಕ್ರಿಯ ಖಾತೆ ಪ್ರವೇಶ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು ಉಳಿಯುತ್ತವೆ.",
   "settingsClearDataDialogContent": "ಇದು ಕ್ಯಾಶ್ ಸ್ಥಿತಿ ಮತ್ತು ಮೆಮರಿ ಚಿತ್ರಗಳನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ. ಖಾತೆ ಡೇಟಾ ಮತ್ತು ಆದ್ಯತೆಗಳು ಪ್ರಭಾವಿತವಾಗುವುದಿಲ್ಲ.",
-  "settingsContactSupportEmail": "Email support@way2news.com",
+  "settingsContactSupportEmail": "Email support@nexvaani.in",
   "feedShareFailed": "ಈ ಕಥೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ.",
   "feedStorySaved": "ಕಥೆ ಉಳಿಸಲಾಗಿದೆ",
   "feedStoryRemoved": "ಉಳಿಸಿದವುಗಳಿಂದ ಕಥೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",

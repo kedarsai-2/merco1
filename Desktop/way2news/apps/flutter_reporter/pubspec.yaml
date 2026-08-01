@@ -1,5 +1,5 @@
 name: flutter_reporter
-description: "Way2News Flutter Reporter App"
+description: "NexVaani Reporter — submit local news stories."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -29,6 +29,7 @@ dependencies:
   responsive_framework: ^1.5.0
   intl: ^0.20.2
   timeago: ^3.6.1
+  markdown: ^7.2.2
 
 dev_dependencies:
   flutter_test:

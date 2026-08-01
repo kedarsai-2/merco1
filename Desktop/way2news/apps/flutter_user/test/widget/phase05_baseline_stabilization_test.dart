@@ -50,7 +50,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const Way2NewsApp(),
+        child: const NexVaaniApp(),
       ),
     );
     await tester.pump(const Duration(milliseconds: 1300));
@@ -144,7 +144,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const Way2NewsApp(),
+          child: const NexVaaniApp(),
         ),
       );
       await tester.pump(const Duration(milliseconds: 1300));

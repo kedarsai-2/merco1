@@ -49,19 +49,19 @@ Future<void> bootstrapApp({SharedPreferences? prefs}) async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(resolvedPrefs),
       ],
-      child: const Way2NewsApp(),
+      child: const NexVaaniApp(),
     ),
   );
 }
 
-class Way2NewsApp extends ConsumerStatefulWidget {
-  const Way2NewsApp({super.key});
+class NexVaaniApp extends ConsumerStatefulWidget {
+  const NexVaaniApp({super.key});
 
   @override
-  ConsumerState<Way2NewsApp> createState() => _Way2NewsAppState();
+  ConsumerState<NexVaaniApp> createState() => _NexVaaniAppState();
 }
 
-class _Way2NewsAppState extends ConsumerState<Way2NewsApp> {
+class _NexVaaniAppState extends ConsumerState<NexVaaniApp> {
   StreamSubscription<String>? _notificationOpenSubscription;
 
   @override
@@ -96,7 +96,7 @@ class _Way2NewsAppState extends ConsumerState<Way2NewsApp> {
     final localeCode = ref.watch(preferencesStorageProvider).languageCode;
 
     return MaterialApp.router(
-      title: 'Way2News',
+      title: 'NexVaani',
       debugShowCheckedModeBanner: false,
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),

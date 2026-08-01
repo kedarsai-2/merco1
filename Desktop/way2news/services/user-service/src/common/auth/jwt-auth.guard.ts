@@ -36,8 +36,8 @@ export class JwtAuthGuard implements CanActivate {
 
     const token = authHeader.slice('Bearer '.length).trim();
     const secret = process.env.JWT_SECRET;
-    const issuer = process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'way2news-auth';
-    const audience = process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'way2news-api';
+    const issuer = process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'nexvaani-auth';
+    const audience = process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'nexvaani-api';
     const clockTolerance = Number(process.env.JWT_CLOCK_SKEW_SECONDS ?? '0');
     if (!secret) {
       throw new InternalServerErrorException('JWT_SECRET is not configured');

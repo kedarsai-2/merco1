@@ -124,7 +124,7 @@ class ProductionSettingsPage extends ConsumerWidget {
               _SettingsTile(
                 icon: Icons.help_outline_rounded,
                 title: l10n.settingsTileContactSupport,
-                subtitle: 'support@way2news.com',
+                subtitle: 'support@nexvaani.in',
                 onTap: () => _contactSupport(context),
               ),
               _SettingsTile(
@@ -218,14 +218,14 @@ class ProductionSettingsPage extends ConsumerWidget {
   Future<void> _contactSupport(BuildContext context) async {
     final uri = Uri(
       scheme: 'mailto',
-      path: 'support@way2news.com',
-      queryParameters: {'subject': 'Way2News support'},
+      path: 'support@nexvaani.in',
+      queryParameters: {'subject': 'NexVaani support'},
     );
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!opened && context.mounted) {
       AppSnackbar.show(
         context,
-        message: 'Email support@way2news.com',
+        message: 'Email support@nexvaani.in',
         showClose: true,
       );
     }

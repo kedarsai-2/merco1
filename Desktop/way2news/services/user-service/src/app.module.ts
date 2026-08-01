@@ -6,6 +6,7 @@ import { UsersRepository } from './modules/users/users.repository';
 import { OtpController } from './modules/otp/otp.controller';
 import { OtpService } from './modules/otp/otp.service';
 import { OtpRepository } from './modules/otp/otp.repository';
+import { OtpRateLimiterService } from './modules/otp/otp-rate-limiter.service';
 import { DatabaseModule } from './modules/database/database.module';
 import { MigrationService } from './modules/database/migration.service';
 import { EventsModule } from './modules/events/events.module';
@@ -24,7 +25,7 @@ import { HiddenArticlesModule } from './modules/hidden-articles/hidden-articles.
     HiddenArticlesModule
   ],
   controllers: [HealthController, UsersController, OtpController],
-  providers: [UsersService, UsersRepository, OtpService, OtpRepository, MigrationService]
+  providers: [UsersService, UsersRepository, OtpService, OtpRepository, OtpRateLimiterService, MigrationService]
 })
 export class AppModule {
   private readonly logger = new Logger(AppModule.name);

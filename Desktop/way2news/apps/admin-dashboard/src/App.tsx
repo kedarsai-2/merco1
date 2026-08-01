@@ -157,10 +157,10 @@ function useAdminData() {
 type AuthUser = { id: string; name: string; role: Role; email: string }
 
 function getStoredToken() {
-  return safeStorage.get('way2news.accessToken')
+  return safeStorage.get('nexvaani.accessToken')
 }
 function getStoredUser(): AuthUser | null {
-  const raw = safeStorage.get('way2news.user')
+  const raw = safeStorage.get('nexvaani.user')
   if (!raw) return null
   try { return JSON.parse(raw) as AuthUser } catch { return null }
 }
@@ -215,10 +215,10 @@ function LoginPage({ onLogin }: { onLogin: (user: AuthUser) => void }) {
         password,
         client_id: 'admin-console',
       })
-      safeStorage.set('way2news.accessToken', data.accessToken)
-      safeStorage.set('way2news.refreshToken', data.refreshToken ?? '')
+      safeStorage.set('nexvaani.accessToken', data.accessToken)
+      safeStorage.set('nexvaani.refreshToken', data.refreshToken ?? '')
       const user: AuthUser = { id: data.sub ?? email, name: data.name ?? email.split('@')[0], role: data.role ?? 'admin', email }
-      safeStorage.set('way2news.user', JSON.stringify(user))
+      safeStorage.set('nexvaani.user', JSON.stringify(user))
       onLogin(user)
     } catch (err) {
       setError(getApiErrorMessage(err, 'Login failed. Check your credentials.'))
@@ -260,7 +260,7 @@ function LoginPage({ onLogin }: { onLogin: (user: AuthUser) => void }) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@way2news.local"
+              placeholder="admin@nexvaani.local"
               autoComplete="username"
               className="w-full rounded-2xl border px-4 py-3 text-sm font-medium outline-none transition-colors focus:border-2 focus:border-[#C0392B] focus:ring-4"
               style={{ backgroundColor: '#FAFAF8', borderColor: border }}
@@ -331,9 +331,9 @@ function AdminShell({ user }: { user: AuthUser }) {
   }, [])
 
   const handleLogout = () => {
-    safeStorage.remove('way2news.accessToken')
-    safeStorage.remove('way2news.refreshToken')
-    safeStorage.remove('way2news.user')
+    safeStorage.remove('nexvaani.accessToken')
+    safeStorage.remove('nexvaani.refreshToken')
+    safeStorage.remove('nexvaani.user')
     window.location.reload()
   }
 

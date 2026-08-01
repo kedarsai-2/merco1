@@ -179,7 +179,7 @@ void main() {
         jsonEncode({
           'id': seededId,
           'title': 'Real headline from the API',
-          'imageUrl': 'https://cdn.way2news.com/real.jpg',
+          'imageUrl': 'https://cdn.nexvaani.com/real.jpg',
           'authorName': 'Real Reporter',
           'regionName': 'Visakhapatnam',
           'aiSummary': 'Real summary from the API.',
@@ -193,7 +193,7 @@ void main() {
       result.fold(
         (failure) => fail('Expected an article, got $failure'),
         (article) {
-          expect(article.imageUrl, 'https://cdn.way2news.com/real.jpg');
+          expect(article.imageUrl, 'https://cdn.nexvaani.com/real.jpg');
           expect(article.authorName, 'Real Reporter');
           expect(article.regionName, 'Visakhapatnam');
           expect(article.aiSummary, 'Real summary from the API.');

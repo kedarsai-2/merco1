@@ -1,4 +1,4 @@
-package com.way2news.flutter_reporter
+package com.nexvaani.reader
 
 import io.flutter.embedding.android.FlutterActivity
 

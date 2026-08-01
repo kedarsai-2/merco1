@@ -87,7 +87,7 @@ export class EmailService {
       throw new Error('Email provider is not configured');
     }
 
-    const from = process.env.OTP_EMAIL_FROM ?? 'noreply@way2news.example';
+    const from = process.env.OTP_EMAIL_FROM ?? 'noreply@nexvaani.example';
 
     try {
       await this.transporter.sendMail({
@@ -122,11 +122,11 @@ export class EmailService {
 </head>
 <body>
   <div class="container">
-    <h2>Your Way2News Verification Code</h2>
+    <h2>Your NexVaani Verification Code</h2>
     <p>Enter the following code to verify your email address:</p>
     <div class="otp">${otpCode}</div>
     <p>This code expires in 10 minutes. If you didn't request this, please ignore this email.</p>
-    <div class="footer">Way2News — Your local news, your language</div>
+    <div class="footer">NexVaani — Your local news, your language</div>
   </div>
 </body>
 </html>
@@ -134,7 +134,7 @@ export class EmailService {
 
     await this.sendEmail({
       to: email,
-      subject: 'Your Way2News verification code',
+      subject: 'Your NexVaani verification code',
       html,
     });
   }

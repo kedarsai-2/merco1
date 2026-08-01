@@ -1,4 +1,4 @@
-package com.way2news.flutter_user
+package com.nexvaani.reporter
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -20,6 +20,11 @@ abstract final class AppColors {
   static const warning = Color(0xFFD97706);
   static const danger = Color(0xFFC0392B);
   static const info = Color(0xFF2472C8);
+  static const outline = Color(0xFFE4E2DC);
+  static const onSurfaceMuted = Color(0xFF6B6963);
+
+  static Color onSurfaceOf(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
 }
 
 abstract final class Space {

@@ -1,16 +1,16 @@
 abstract final class AppConstants {
   AppConstants._();
 
-  static const accessTokenKey = 'way2news.reporter.accessToken';
-  static const refreshTokenKey = 'way2news.reporter.refreshToken';
-  static const userIdKey = 'way2news.reporter.userId';
-  static const themeKey = 'way2news.reporter.theme';
-  static const languageKey = 'way2news.reporter.language';
-  static const offlineUploadsKey = 'way2news.reporter.offlineUploads';
-  static const pushNotificationsKey = 'way2news.reporter.pushNotifications';
+  static const accessTokenKey = 'nexvaani.reporter.accessToken';
+  static const refreshTokenKey = 'nexvaani.reporter.refreshToken';
+  static const userIdKey = 'nexvaani.reporter.userId';
+  static const themeKey = 'nexvaani.reporter.theme';
+  static const languageKey = 'nexvaani.reporter.language';
+  static const offlineUploadsKey = 'nexvaani.reporter.offlineUploads';
+  static const pushNotificationsKey = 'nexvaani.reporter.pushNotifications';
 
   // Taxonomy SharedPreferences cache keys
-  static const taxonomyCategoriesKey = 'way2news.reporter.taxonomy.categories';
-  static const taxonomyDistrictsKey = 'way2news.reporter.taxonomy.districts';
-  static const taxonomyStatesKey = 'way2news.reporter.taxonomy.states';
+  static const taxonomyCategoriesKey = 'nexvaani.reporter.taxonomy.categories';
+  static const taxonomyDistrictsKey = 'nexvaani.reporter.taxonomy.districts';
+  static const taxonomyStatesKey = 'nexvaani.reporter.taxonomy.states';
 }

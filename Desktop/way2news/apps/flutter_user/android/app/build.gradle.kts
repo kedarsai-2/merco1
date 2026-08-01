@@ -26,7 +26,7 @@ if (file("google-services.json").exists()) {
 }
 
 android {
-    namespace = "com.way2news.flutter_user"
+    namespace = "com.nexvaani.reader"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -40,7 +40,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.way2news.flutter_user"
+        applicationId = "com.nexvaani.reader"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

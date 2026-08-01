@@ -71,17 +71,17 @@ export class ConfigModule {
               database: {
                 host: configService.get<string>('POSTGRES_HOST', 'localhost'),
                 port: parseInt(configService.get<string>('POSTGRES_PORT', '5432'), 10),
-                database: configService.get<string>('POSTGRES_DB', 'way2news'),
+                database: configService.get<string>('POSTGRES_DB', 'nexvaani'),
                 user: configService.get<string>('POSTGRES_USER', 'postgres'),
                 password: configService.get<string>('POSTGRES_PASSWORD', 'postgres'),
                 poolMax: parseInt(configService.get<string>('POSTGRES_POOL_MAX', '20'), 10),
               },
               kafka: {
                 brokers: kafkaBrokers,
-                clientId: configService.get<string>('KAFKA_CLIENT_ID', 'way2news'),
-                topicPrefix: configService.get<string>('KAFKA_TOPIC_PREFIX', 'way2news'),
+                clientId: configService.get<string>('KAFKA_CLIENT_ID', 'nexvaani'),
+                topicPrefix: configService.get<string>('KAFKA_TOPIC_PREFIX', 'nexvaani'),
                 consumerConfig: {
-                  groupId: configService.get<string>('KAFKA_CONSUMER_GROUP_ID', 'way2news'),
+                  groupId: configService.get<string>('KAFKA_CONSUMER_GROUP_ID', 'nexvaani'),
                 },
               },
               rateLimit: {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Semantic icon mapping for the Way2News platform.
+/// Semantic icon mapping for the NexVaani platform.
 /// Outlined by default; use [active] variants for selected states.
 abstract final class AppIcons {
   AppIcons._();

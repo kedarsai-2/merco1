@@ -1,4 +1,4 @@
-/// Reusable feature widgets for the Way2News user app.
+/// Reusable feature widgets for the NexVaani user app.
 library;
 
 export '../models/article_preview.dart';

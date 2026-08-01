@@ -24,8 +24,8 @@ ArticleDetail _detail(String id, {String title = 'Title', String? excerpt}) {
     regionName: 'Guntur',
     imageUrl: 'https://img.example/$id.jpg',
     authorName: 'Local Desk',
-    sourceName: 'Way2News',
-    sourceUrl: 'https://way2news.example/$id',
+    sourceName: 'NexVaani',
+    sourceUrl: 'https://nexvaani.example/$id',
     publishedAt: DateTime(2026, 7, 27),
   );
 }
@@ -67,7 +67,7 @@ void main() {
       expect(cached.excerpt, 'Excerpt for story-1');
       expect(cached.regionName, 'Guntur');
       expect(cached.authorName, 'Local Desk');
-      expect(cached.sourceName, 'Way2News');
+      expect(cached.sourceName, 'NexVaani');
       expect(cached.categoryName, 'Districts');
       expect(cached.publishedAt, DateTime(2026, 7, 27));
 

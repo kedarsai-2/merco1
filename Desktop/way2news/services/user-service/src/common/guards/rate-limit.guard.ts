@@ -32,7 +32,7 @@ export class RateLimitGuard implements CanActivate {
     this.windowMs = Number(process.env.RATE_LIMIT_WINDOW_MS ?? '60000');
     this.max = Number(process.env.RATE_LIMIT_MAX ?? '100');
     this.redisEnabled = process.env.RATE_LIMIT_REDIS_ENABLED === 'true';
-    this.redisPrefix = process.env.RATE_LIMIT_REDIS_PREFIX ?? 'way2news:ratelimit';
+    this.redisPrefix = process.env.RATE_LIMIT_REDIS_PREFIX ?? 'nexvaani:ratelimit';
     this.failClosed =
       process.env.RATE_LIMIT_FAIL_CLOSED === 'true' ||
       process.env.NODE_ENV === 'production';

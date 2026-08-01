@@ -8,7 +8,7 @@ export class KafkaEventPublisher implements EventPublisher, OnModuleInit, OnModu
   private readonly logger = new Logger(KafkaEventPublisher.name);
   private producer: Producer | null = null;
   private readonly enabled = process.env.KAFKA_ENABLED === 'true';
-  private readonly topicPrefix = process.env.KAFKA_TOPIC_PREFIX ?? 'way2news';
+  private readonly topicPrefix = process.env.KAFKA_TOPIC_PREFIX ?? 'nexvaani';
   private readonly retries = Number(process.env.KAFKA_PRODUCER_RETRIES ?? '3');
   private readonly retryBackoffMs = Number(process.env.KAFKA_PRODUCER_RETRY_BACKOFF_MS ?? '250');
   private readonly dlqSuffix = process.env.KAFKA_DLQ_SUFFIX ?? '.dlq';

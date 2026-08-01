@@ -1,7 +1,7 @@
 {
-  "name": "@way2news/shared",
+  "name": "@nexvaani/shared",
   "version": "0.1.0",
-  "description": "Shared cross-cutting concerns for Way2News microservices",
+  "description": "Shared cross-cutting concerns for NexVaani microservices",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

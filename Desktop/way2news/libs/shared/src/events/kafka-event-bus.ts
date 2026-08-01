@@ -71,7 +71,7 @@ export class KafkaEventBus implements EventPublisher {
   }
 
   private resolveTopic(eventName: string): string {
-    const prefix = process.env.KAFKA_TOPIC_PREFIX ?? 'way2news';
+    const prefix = process.env.KAFKA_TOPIC_PREFIX ?? 'nexvaani';
     return `${prefix}.${eventName}`;
   }
 }

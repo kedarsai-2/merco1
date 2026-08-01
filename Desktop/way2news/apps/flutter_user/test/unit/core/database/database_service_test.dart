@@ -17,8 +17,8 @@ Article _article(String id, {DateTime? savedAt}) {
     location: 'Guntur',
     publishedAt: DateTime(2026, 7, 27),
     author: 'Local Desk',
-    sourceName: 'Way2News',
-    sourceUrl: 'https://way2news.example/$id',
+    sourceName: 'NexVaani',
+    sourceUrl: 'https://nexvaani.example/$id',
     language: 'te',
     savedAt: savedAt,
   );
@@ -45,8 +45,8 @@ void main() {
       expect(result, isNotNull);
       expect(result!.headline, 'Headline a1');
       expect(result.content, 'Full body for a1');
-      expect(result.sourceName, 'Way2News');
-      expect(result.sourceUrl, 'https://way2news.example/a1');
+      expect(result.sourceName, 'NexVaani');
+      expect(result.sourceUrl, 'https://nexvaani.example/a1');
       expect(result.language, 'te');
       expect(result.savedAt, savedAt);
     });
@@ -86,7 +86,7 @@ void main() {
     setUp(() {
       path = p.join(
         Directory.systemTemp.path,
-        'way2news_upgrade_test_${DateTime.now().microsecondsSinceEpoch}.db',
+        'nexvaani_upgrade_test_${DateTime.now().microsecondsSinceEpoch}.db',
       );
     });
 

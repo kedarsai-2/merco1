@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Supported locales for Way2News regional news platform.
+/// Supported locales for NexVaani regional news platform.
 abstract final class AppL10n {
   AppL10n._();
 

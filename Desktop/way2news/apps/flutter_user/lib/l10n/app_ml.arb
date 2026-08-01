@@ -277,7 +277,7 @@
   "settingsTileClearData": "താൽക്കാലിക ഡാറ്റ മായ്ക്കുക",
   "settingsSectionHelp": "സഹായം",
   "settingsTileContactSupport": "പിന്തുണ ബന്ധപ്പെടുക",
-  "settingsTileAbout": "Way2News-നെക്കുറിച്ച്",
+  "settingsTileAbout": "NexVaani-നെക്കുറിച്ച്",
   "settingsTileAboutSubtitle": "ആപ്പ് പതിപ്പ് ഭാഷകൾ",
   "settingsSectionAccount": "അക്കൗണ്ട്",
   "settingsTileSignOut": "സൈൻ ഔട്ട്",
@@ -352,7 +352,7 @@
   "loginInvalidEmail": "സാധുവായ ഇമെയിൽ വിലാസം നൽകൂ",
   "loginSendFailed": "സൈൻ-ഇൻ കോഡ് അയക്കാൻ കഴിഞ്ഞില്ല. ഇമെയിൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.",
   "loginBodyText": "ഒറ്റത്തവണ സൈൻ-ഇൻ കോഡ് അയക്കാൻ ഞങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ ആവശ്യപ്പെടുന്നു. ഇത് നിങ്ങളുടെ അക്കൗണ്ട് സംരക്ഷിക്കാനും വായനാ ചരിത്രം സ്വകാര്യമായി സൂക്ഷിക്കാനും സഹായിക്കുന്നു.",
-  "loginEmailHelperText": "നിങ്ങളുടെ Way2News അക്കൗണ്ടുമായി ബന്ധിപ്പിച്ച ഇമെയിൽ ഉപയോഗിക്കൂ.",
+  "loginEmailHelperText": "നിങ്ങളുടെ NexVaani അക്കൗണ്ടുമായി ബന്ധിപ്പിച്ച ഇമെയിൽ ഉപയോഗിക്കൂ.",
   "loginContractNotice": "ഈ ബിൽഡ് ഇമെയിൽ OTP പിന്തുണയ്ക്കുന്നു. ഫോൺ-നമ്പർ OTP ഇതുവരെ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.",
   "loginContractNoticeSemantic": "ഇമെയിൽ OTP പിന്തുണയ്ക്കുന്നു. ഈ ബിൽഡിൽ ഫോൺ-നമ്പർ OTP പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.",
   "loginPrivacyLink": "സ്വകാര്യതാ നിയന്ത്രണങ്ങൾ",
@@ -567,7 +567,7 @@
     }
   },
   "articleOpenSourceTitle": "ബാഹ്യ ഉറവിടം തുറക്കണോ?",
-  "articleOpenSourceContent": "ഇത് Way2News ന് പുറത്ത് {host} തുറക്കുന്നു. ബാഹ്യ ലിങ്കുകൾ ഈ ആപ്പ് നിയന്ത്രിക്കുന്നില്ല.",
+  "articleOpenSourceContent": "ഇത് NexVaani ന് പുറത്ത് {host} തുറക്കുന്നു. ബാഹ്യ ലിങ്കുകൾ ഈ ആപ്പ് നിയന്ത്രിക്കുന്നില്ല.",
   "@articleOpenSourceContent": {
     "placeholders": {
       "host": {
@@ -671,9 +671,9 @@
     }
   },
   "aboutTagline": "പ്രാദേശിക വാർത്ത, നിങ്ങൾക്കായി",
-  "aboutDescription": "Way2News നിങ്ങളുടെ ഭാഷയിൽ, നിങ്ങളുടെ സമൂഹത്തിന് വിശ്വസനീയ പ്രാദേശിക ജേർണലിസം നൽകുന്നു.",
+  "aboutDescription": "NexVaani നിങ്ങളുടെ ഭാഷയിൽ, നിങ്ങളുടെ സമൂഹത്തിന് വിശ്വസനീയ പ്രാദേശിക ജേർണലിസം നൽകുന്നു.",
   "aboutSupportedLanguages": "പിന്തുണയ്ക്കുന്ന ഭാഷകൾ",
-  "aboutCopyright": "© {year} Way2News. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
+  "aboutCopyright": "© {year} NexVaani. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
   "@aboutCopyright": {
     "placeholders": {
       "year": {
@@ -684,14 +684,14 @@
   "settingsClearCacheDialogTitle": "കാഷ് മായ്ക്കൂ",
   "settingsClearCacheDialogMessage": "ഇത് കാഷ്ഡ് ലേഖനങ്ങളും ചിത്രങ്ങളും നീക്കം ചെയ്യും. നിങ്ങളുടെ ബുക്ക്‌മാർക്കുകളും മുൻഗണനകളും ബാധിക്കില്ല.",
   "settingsClearCacheAction": "മായ്ക്കൂ",
-  "settingsContactEmailValue": "Email: support@way2news.com",
+  "settingsContactEmailValue": "Email: support@nexvaani.in",
   "settingsAutoplayTile": "ഓട്ടോ-പ്ലേ",
   "settingsParentalControlTile": "രക്ഷകർതൃ നിയന്ത്രണം",
   "settingsParentalControlDesc": "രക്ഷകർതൃ നിയന്ത്രണം പ്രവർത്തനക്ഷമമാക്കിയാൽ അശ്ലീല ഉള്ളടക്കം തടയും.",
   "settingsTermsAndConditions": "നിബന്ധനകളും വ്യവസ്ഥകളും",
-  "settingsLearnMore": "Way2News നെ കുറിച്ച് കൂടുതൽ അറിയൂ",
+  "settingsLearnMore": "NexVaani നെ കുറിച്ച് കൂടുതൽ അറിയൂ",
   "settingsAppearanceTitle": "രൂപം",
-  "settingsAppearanceDescription": "Way2News നിങ്ങളുടെ ഉപകരണത്തിൽ എങ്ങനെ കാണണം എന്ന് തിരഞ്ഞെടുക്കൂ.",
+  "settingsAppearanceDescription": "NexVaani നിങ്ങളുടെ ഉപകരണത്തിൽ എങ്ങനെ കാണണം എന്ന് തിരഞ്ഞെടുക്കൂ.",
   "settingsLanguagePageTitle": "ഭാഷ",
   "settingsLanguageUpdated": "ഭാഷ അപ്ഡേറ്റ് ചെയ്തു",
   "settingsNotificationInfo": "അറിയിപ്പുകൾ നഷ്ടമാകുന്നുണ്ടെന്ന് തോന്നിയാൽ, എല്ലാ അപ്ഡേറ്റുകളും ലഭിക്കാൻ ഈ ഘട്ടങ്ങൾ പിന്തുടരൂ.",
@@ -701,7 +701,7 @@
   "settingsSignOutDestructiveInfo": "നാശകരം: ഈ ഉപകരണത്തിൽ സജീവ ആക്സസ് നീക്കം ചെയ്യുന്നു",
   "settingsSignOutDialogContent": "ഈ ഉപകരണത്തിൽ നിന്ന് സജീവ അക്കൗണ്ട് ആക്സസ് നീക്കം ചെയ്യും. തദ്ദേശ മുൻഗണനകൾ നിലനിൽക്കും.",
   "settingsClearDataDialogContent": "ഇത് കാഷ് നില, ഇൻ-മെമ്മറി ചിത്രങ്ങൾ മായ്ക്കുന്നു. അക്കൗണ്ട് ഡേറ്റയും മുൻഗണനകളും ബാധിക്കില്ല.",
-  "settingsContactSupportEmail": "Email support@way2news.com",
+  "settingsContactSupportEmail": "Email support@nexvaani.in",
   "feedShareFailed": "ഈ കഥ പങ്കുവെക്കാൻ കഴിഞ്ഞില്ല.",
   "feedStorySaved": "കഥ സംരക്ഷിച്ചു",
   "feedStoryRemoved": "സംരക്ഷിച്ചതിൽ നിന്ന് കഥ നീക്കം ചെയ്തു",

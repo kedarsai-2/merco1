@@ -37,7 +37,7 @@ abstract final class IntegrationConfig {
     defaultValue: '123456',
   );
 
-  static const testEmailSuffix = '@integration.way2news.test';
+  static const testEmailSuffix = '@integration.nexvaani.test';
 
   static String uniqueEmail([String prefix = 'runner']) =>
       '$prefix-${DateTime.now().millisecondsSinceEpoch}$testEmailSuffix';

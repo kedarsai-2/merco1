@@ -141,6 +141,16 @@ jobs:
       - name: Check migrations
         run: npm run migration:check
 
+  brand-regression:
+    name: Brand Regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check for old brand identifiers
+        run: bash scripts/check-brand-regression.sh
+
   security-scan:
     name: Security Scan
     runs-on: ubuntu-latest

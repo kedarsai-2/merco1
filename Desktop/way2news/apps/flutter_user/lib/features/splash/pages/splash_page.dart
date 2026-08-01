@@ -98,7 +98,7 @@ class _SplashPageState extends ConsumerState<SplashPage>
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
-                  'Way2News',
+                  'NexVaani',
                   style: AppTextStyles.heroHeadline.copyWith(
                     color: AppColors.onSurfaceOf(context),
                   ),

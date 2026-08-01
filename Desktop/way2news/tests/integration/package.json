@@ -1,7 +1,7 @@
 {
-  "name": "way2news-integration-tests",
+  "name": "nexvaani-integration-tests",
   "version": "1.0.0",
-  "description": "End-to-end integration tests for way2news backend services",
+  "description": "End-to-end integration tests for nexvaani backend services",
   "private": true,
   "scripts": {
     "test": "jest --config jest.integration.config.js",

@@ -19,8 +19,8 @@ function verifyToken(token: string | null): boolean {
   try {
     verify(token, secret, {
       algorithms: [(process.env.JWT_ALGORITHM ?? 'HS256') as 'HS256'],
-      issuer: process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'way2news-auth',
-      audience: process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'way2news-api',
+      issuer: process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'nexvaani-auth',
+      audience: process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'nexvaani-api',
     });
     return true;
   } catch {

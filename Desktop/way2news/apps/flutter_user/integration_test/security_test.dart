@@ -33,7 +33,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should redirect to login when not authenticated
-      expect(find.text('Welcome to Way2News'), findsOneWidget);
+      expect(find.text('Welcome to NexVaani'), findsOneWidget);
 
       // After login, should redirect to home
       await tester.pumpWidget(
@@ -59,7 +59,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should be redirected to home
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
     });
 
     testWidgets('Sensitive data is properly secured',

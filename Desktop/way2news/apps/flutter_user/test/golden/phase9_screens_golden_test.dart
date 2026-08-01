@@ -30,8 +30,8 @@ void main() {
     });
     FlutterSecureStorage.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
-      appName: 'Way2News',
-      packageName: 'com.way2news.user',
+      appName: 'NexVaani',
+      packageName: 'com.nexvaani.user',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',
@@ -75,7 +75,7 @@ void main() {
   testWidgets('Article StoryPage — 9 locales × light/dark', (tester) async {
     final article = ArticlePreview(
       id: 'golden-article',
-      title: 'Way2News: Local News Fast',
+      title: 'NexVaani: Local News Fast',
       excerpt: 'A short preview of the top local story of the day.',
       categoryName: 'Local',
       categorySlug: 'local',

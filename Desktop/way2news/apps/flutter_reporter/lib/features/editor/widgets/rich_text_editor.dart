@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:markdown/markdown.dart' as md;
 import '../../../core/design_system/design_system.dart';
 
 class RichTextEditor extends ConsumerStatefulWidget {
@@ -190,7 +189,6 @@ class _RichTextEditorState extends ConsumerState<RichTextEditor> {
               controller: widget.controller,
               focusNode: _focusNode,
               minLines: widget.minLines,
-              maxLines: widget.maxLines,
               maxLines: null,
               expands: true,
               decoration: InputDecoration(

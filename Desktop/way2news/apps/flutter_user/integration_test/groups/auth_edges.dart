@@ -19,7 +19,7 @@ void registerAuthEdgeTests() {
         (tester) async {
       await launchFreshApp(tester);
       await completeOnboarding(tester);
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
       expect(find.text('Home'), findsWidgets);
     });
 
@@ -96,7 +96,7 @@ void registerAuthEdgeTests() {
         (tester) async {
       await launchFreshApp(tester);
       await completeOnboarding(tester);
-      expect(find.text('Way2News'), findsOneWidget);
+      expect(find.text('NexVaani'), findsOneWidget);
       expect(find.text('Sign in'), findsNothing);
     });
 

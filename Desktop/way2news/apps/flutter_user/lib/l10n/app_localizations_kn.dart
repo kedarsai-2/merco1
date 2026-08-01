@@ -527,7 +527,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsTileContactSupport => 'ಬೆಂಬಲ ಸಂಪರ್ಕಿಸಿ';
 
   @override
-  String get settingsTileAbout => 'Way2News ಬಗ್ಗೆ';
+  String get settingsTileAbout => 'NexVaani ಬಗ್ಗೆ';
 
   @override
   String get settingsTileAboutSubtitle =>
@@ -713,7 +713,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get loginEmailHelperText =>
-      'ನಿಮ್ಮ Way2News ಖಾತೆಗೆ ಸಂಯೋಜಿತ ಇಮೇಲ್ ಬಳಸಿ.';
+      'ನಿಮ್ಮ NexVaani ಖಾತೆಗೆ ಸಂಯೋಜಿತ ಇಮೇಲ್ ಬಳಸಿ.';
 
   @override
   String get loginContractNotice =>
@@ -1251,7 +1251,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String articleOpenSourceContent(String host) {
-    return 'ಇದು Way2News ಹೊರಗೆ $host ತೆರೆಯುತ್ತದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.';
+    return 'ಇದು NexVaani ಹೊರಗೆ $host ತೆರೆಯುತ್ತದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.';
   }
 
   @override
@@ -1417,14 +1417,14 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get aboutDescription =>
-      'Way2News ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳೀಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಪತ್ರಿಕೋದ್ಯಮ ತಲುಪಿಸುತ್ತದೆ.';
+      'NexVaani ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳೀಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಪತ್ರಿಕೋದ್ಯಮ ತಲುಪಿಸುತ್ತದೆ.';
 
   @override
   String get aboutSupportedLanguages => 'ಬೆಂಬಲಿತ ಭಾಷೆಗಳು';
 
   @override
   String aboutCopyright(String year) {
-    return '© $year Way2News. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.';
+    return '© $year NexVaani. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.';
   }
 
   @override
@@ -1438,7 +1438,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsClearCacheAction => 'ತೆರವುಗೊಳಿಸಿ';
 
   @override
-  String get settingsContactEmailValue => 'Email: support@way2news.com';
+  String get settingsContactEmailValue => 'Email: support@nexvaani.in';
 
   @override
   String get settingsAutoplayTile => 'ಸ್ವಯಂ-ಪ್ಲೇ';
@@ -1454,14 +1454,14 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsTermsAndConditions => 'ನಿಯಮಗಳು & ಷರತ್ತುಗಳು';
 
   @override
-  String get settingsLearnMore => 'Way2News ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ';
+  String get settingsLearnMore => 'NexVaani ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ';
 
   @override
   String get settingsAppearanceTitle => 'ನೋಟ';
 
   @override
   String get settingsAppearanceDescription =>
-      'Way2News ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಹೇಗೆ ಕಾಣಬೇಕು ಎಂದು ಆರಿಸಿ.';
+      'NexVaani ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಹೇಗೆ ಕಾಣಬೇಕು ಎಂದು ಆರಿಸಿ.';
 
   @override
   String get settingsLanguagePageTitle => 'ಭಾಷೆ';
@@ -1498,7 +1498,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇದು ಕ್ಯಾಶ್ ಸ್ಥಿತಿ ಮತ್ತು ಮೆಮರಿ ಚಿತ್ರಗಳನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ. ಖಾತೆ ಡೇಟಾ ಮತ್ತು ಆದ್ಯತೆಗಳು ಪ್ರಭಾವಿತವಾಗುವುದಿಲ್ಲ.';
 
   @override
-  String get settingsContactSupportEmail => 'Email support@way2news.com';
+  String get settingsContactSupportEmail => 'Email support@nexvaani.in';
 
   @override
   String get feedShareFailed => 'ಈ ಕಥೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ.';

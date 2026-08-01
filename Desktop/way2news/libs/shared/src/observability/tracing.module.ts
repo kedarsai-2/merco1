@@ -6,7 +6,7 @@ import { trace, context, SpanStatusCode } from '@opentelemetry/api';
 export class TracingMiddleware implements NestMiddleware {
   use(request: Request, response: Response, next: NextFunction) {
     const spanName = `${request.method} ${this.normalizePath(request.route?.path ?? request.url)}`;
-    const tracer = trace.getTracer('way2news-server');
+    const tracer = trace.getTracer('nexvaani-server');
 
     const span = tracer.startSpan(spanName, {
       attributes: {

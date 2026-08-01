@@ -4,7 +4,7 @@ const validProductionEnv: NodeJS.ProcessEnv = {
   NODE_ENV: 'production',
   OTP_TEST_MODE: 'false',
   OTP_EMAIL_PROVIDER: 'smtp',
-  CORS_ORIGIN: 'https://app.way2news.example',
+  CORS_ORIGIN: 'https://app.nexvaani.example',
   RATE_LIMIT_REDIS_ENABLED: 'true',
   RATE_LIMIT_FAIL_CLOSED: 'true',
   REDIS_HOST: 'redis.internal',
@@ -30,7 +30,7 @@ describe('validateProductionConfig', () => {
 
   it.each([
     '*',
-    'http://app.way2news.example',
+    'http://app.nexvaani.example',
     'http://localhost:3000',
   ])('rejects unsafe CORS origin %s', (origin) => {
     expect(() =>

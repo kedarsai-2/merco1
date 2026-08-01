@@ -33,7 +33,7 @@ describe('KafkaEventConsumer', () => {
     consumer.producer = { send: jest.fn() };
 
     await consumer.handleMessage(
-      'way2news.user.read_article',
+      'nexvaani.user.read_article',
       0,
       '10',
       JSON.stringify({
@@ -62,7 +62,7 @@ describe('KafkaEventConsumer', () => {
     expect(repo.incrementArticleViews).toHaveBeenCalledWith('a-1');
     expect(repo.markEventConsumed).toHaveBeenCalledWith({
       eventId: 'evt-1',
-      topic: 'way2news.user.read_article',
+      topic: 'nexvaani.user.read_article',
       partition: 0,
       offset: '10'
     });
@@ -75,7 +75,7 @@ describe('KafkaEventConsumer', () => {
     const consumer = createConsumer(repo);
 
     await consumer.handleMessage(
-      'way2news.notification.sent',
+      'nexvaani.notification.sent',
       1,
       '20',
       JSON.stringify({
@@ -96,10 +96,10 @@ describe('KafkaEventConsumer', () => {
     const consumer = createConsumer(repo);
     consumer.producer = { send };
 
-    await consumer.handleMessage('way2news.notification.sent', 2, '30', '{bad-json');
+    await consumer.handleMessage('nexvaani.notification.sent', 2, '30', '{bad-json');
 
     expect(send).toHaveBeenCalledTimes(1);
-    expect(send.mock.calls[0][0].topic).toBe('way2news.notification.sent.dlq');
+    expect(send.mock.calls[0][0].topic).toBe('nexvaani.notification.sent.dlq');
     expect(repo.insertEvent).not.toHaveBeenCalled();
     expect(repo.markEventConsumed).not.toHaveBeenCalled();
   });
@@ -113,7 +113,7 @@ describe('KafkaEventConsumer', () => {
     consumer.producer = { send };
 
     await consumer.handleMessage(
-      'way2news.unknown.event',
+      'nexvaani.unknown.event',
       0,
       '40',
       JSON.stringify({
@@ -124,7 +124,7 @@ describe('KafkaEventConsumer', () => {
     );
 
     expect(send).toHaveBeenCalledTimes(1);
-    expect(send.mock.calls[0][0].topic).toBe('way2news.unknown.event.dlq');
+    expect(send.mock.calls[0][0].topic).toBe('nexvaani.unknown.event.dlq');
     expect(repo.markEventConsumed).not.toHaveBeenCalled();
   });
 });

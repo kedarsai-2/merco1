@@ -56,7 +56,7 @@ export class AuthService {
         {
           kty: 'oct',
           alg: this.getAlgorithm(),
-          kid: 'way2news-hs256'
+          kid: 'nexvaani-hs256'
         }
       ]
     };
@@ -141,7 +141,7 @@ export class AuthService {
     const access_token = sign(accessPayload, this.getSecret(), {
       algorithm: this.getAlgorithm(),
       expiresIn: accessTtl,
-      keyid: 'way2news-hs256',
+      keyid: 'nexvaani-hs256',
       issuer: this.getIssuer(),
       audience: this.getAudience()
     });
@@ -183,11 +183,11 @@ export class AuthService {
   }
 
   private getIssuer(): string {
-    return process.env.AUTH_ISSUER ?? 'way2news-auth';
+    return process.env.AUTH_ISSUER ?? 'nexvaani-auth';
   }
 
   private getAudience(): string {
-    return process.env.AUTH_AUDIENCE ?? 'way2news-api';
+    return process.env.AUTH_AUDIENCE ?? 'nexvaani-api';
   }
 
   private hash(value: string): string {

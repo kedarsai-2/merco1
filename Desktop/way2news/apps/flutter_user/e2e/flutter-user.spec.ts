@@ -8,7 +8,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 const API = process.env.API_BASE_URL ?? 'http://localhost:8080/v1';
 const TEST_OTP = process.env.OTP_TEST_CODE ?? '123456';
-const TEST_SUFFIX = '@integration.way2news.test';
+const TEST_SUFFIX = '@integration.nexvaani.test';
 
 /** Stable seeded ids from docker postgres fixtures */
 const SEEDED = {
@@ -90,8 +90,8 @@ async function resetSession(page: Page): Promise<void> {
 async function completeOnboardingViaUi(page: Page): Promise<void> {
   await expect(page.getByText('Choose your language')).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: /English/i }).first().click();
-  await waitForSemantics(page, 'Way2News');
-  await expect(page.getByText('Way2News').first()).toBeVisible({ timeout: 20_000 });
+  await waitForSemantics(page, 'NexVaani');
+  await expect(page.getByText('NexVaani').first()).toBeVisible({ timeout: 20_000 });
 }
 
 async function completeOnboarding(page: Page): Promise<void> {
@@ -100,8 +100,8 @@ async function completeOnboarding(page: Page): Promise<void> {
     localStorage.setItem('flutter.language_code', JSON.stringify('en'));
   });
   await page.reload({ waitUntil: 'networkidle' });
-  await waitForSemantics(page, 'Way2News');
-  await expect(page.getByText('Way2News').first()).toBeVisible({ timeout: 15_000 });
+  await waitForSemantics(page, 'NexVaani');
+  await expect(page.getByText('NexVaani').first()).toBeVisible({ timeout: 15_000 });
 }
 
 async function gotoLogin(page: Page): Promise<void> {
@@ -114,7 +114,7 @@ async function loginWithOtp(page: Page, email: string): Promise<void> {
   await page.goto(
     `/home?access_token=${encodeURIComponent(tokens.accessToken)}&refresh_token=${encodeURIComponent(tokens.refreshToken)}&email=${encodeURIComponent(email)}`,
   );
-  await waitForSemantics(page, 'Way2News');
+  await waitForSemantics(page, 'NexVaani');
 }
 
 async function openOtpScreen(page: Page, email: string): Promise<void> {
@@ -174,7 +174,7 @@ test.describe('1 · Auth edges', () => {
 
   test('onboarding language tap reaches home as guest', async ({ page }) => {
     await completeOnboardingViaUi(page);
-    await expect(page.getByText('Way2News').first()).toBeVisible();
+    await expect(page.getByText('NexVaani').first()).toBeVisible();
   });
 
   test('login rejects empty email', async ({ page }) => {
@@ -228,7 +228,7 @@ test.describe('1 · Auth edges', () => {
     await completeOnboarding(page);
     for (const route of ['/home', '/bookmarks', '/search', '/profile', '/settings']) {
       await page.goto(route);
-      await expect(page.getByText('Way2News').first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText('NexVaani').first()).toBeVisible({ timeout: 15_000 });
     }
   });
 
@@ -340,7 +340,7 @@ test.describe('3 · Full UI OTP login', () => {
     } catch {
       if ((await validation.count()) > 0) {
         await loginWithOtp(page, email);
-        await expect(page.getByText('Way2News').first()).toBeVisible();
+        await expect(page.getByText('NexVaani').first()).toBeVisible();
         return;
       }
       throw new Error('Continue did not reach OTP and no validation message appeared');
@@ -348,8 +348,8 @@ test.describe('3 · Full UI OTP login', () => {
 
     await page.getByLabel('One-time code').fill(TEST_OTP);
     await page.getByRole('button', { name: /Verify/i }).first().click();
-    await waitForSemantics(page, 'Way2News');
-    await expect(page.getByText('Way2News').first()).toBeVisible();
+    await waitForSemantics(page, 'NexVaani');
+    await expect(page.getByText('NexVaani').first()).toBeVisible();
   });
 });
 
@@ -502,7 +502,7 @@ test.describe('5 · Search, alerts, profile, settings', () => {
     await expect(page.getByText(/Your data|Data we collect/i).first()).toBeVisible();
 
     await gotoPath(page, '/about', 'About');
-    await expect(page.getByText(/Way2News|version/i).first()).toBeVisible();
+    await expect(page.getByText(/NexVaani|version/i).first()).toBeVisible();
   });
 
   test('bottom navigation covers all primary tabs', async ({ page }) => {
@@ -514,7 +514,7 @@ test.describe('5 · Search, alerts, profile, settings', () => {
     await gotoPath(page, '/search', 'Search for news, topics, or places');
     await gotoPath(page, '/notifications', /Notification|All caught up/);
     await gotoPath(page, '/profile', 'Profile');
-    await gotoPath(page, '/home', 'Way2News');
+    await gotoPath(page, '/home', 'NexVaani');
   });
 
   test('sign out returns to home as guest', async ({ page }) => {
@@ -526,8 +526,8 @@ test.describe('5 · Search, alerts, profile, settings', () => {
     await page.getByText('Sign out').first().click();
     await page.getByRole('button', { name: /Sign out/i }).last().click();
 
-    await waitForSemantics(page, 'Way2News');
-    await expect(page.getByText('Way2News').first()).toBeVisible({ timeout: 20_000 });
+    await waitForSemantics(page, 'NexVaani');
+    await expect(page.getByText('NexVaani').first()).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText('Guest').first()).toBeVisible({ timeout: 15_000 });
   });
 });

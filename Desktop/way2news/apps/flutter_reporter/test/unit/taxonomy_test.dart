@@ -175,7 +175,7 @@ void main() {
             id: 'cached-cat', name: 'Cached', slug: 'cached'),
       ]);
       final (notifier, _) = await _buildNotifier(
-        prefValues: {'way2news.reporter.taxonomy.categories': cachedCategories},
+        prefValues: {'nexvaani.reporter.taxonomy.categories': cachedCategories},
         loadOnInit: false,
       );
       // Seed is applied synchronously in constructor.
@@ -236,7 +236,7 @@ void main() {
       final (notifier, _) = await _buildNotifier(
         repo: repo,
         loadOnInit: false,
-        prefValues: {'way2news.reporter.taxonomy.categories': cachedJson},
+        prefValues: {'nexvaani.reporter.taxonomy.categories': cachedJson},
       );
       await notifier.load();
 
@@ -275,7 +275,7 @@ void main() {
       final (notifier, _) = await _buildNotifier(
         offline: true,
         loadOnInit: false,
-        prefValues: {'way2news.reporter.taxonomy.categories': cachedCats},
+        prefValues: {'nexvaani.reporter.taxonomy.categories': cachedCats},
       );
       await notifier.load();
 

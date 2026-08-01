@@ -1,4 +1,4 @@
-/// Way2News Design System — barrel export.
+/// NexVaani Design System — barrel export.
 library;
 
 export 'animations.dart';

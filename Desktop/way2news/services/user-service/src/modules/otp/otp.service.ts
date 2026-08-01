@@ -13,6 +13,7 @@ import { UsersRepository } from '../users/users.repository';
 import { OtpRepository } from './otp.repository';
 import { AuthTokens } from './otp.types';
 import { EmailService } from '../email/email.service';
+import { OtpRateLimiterService } from './otp-rate-limiter.service';
 
 const OTP_TTL_SECONDS = 600;
 const REFRESH_TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -24,7 +25,7 @@ function determineRoles(email: string): string[] {
     .split(',')
     .map(e => e.trim().toLowerCase())
     .filter(Boolean);
-  const reporterSuffixes = (process.env.REPORTER_EMAIL_SUFFIX ?? '@reporter.way2news')
+  const reporterSuffixes = (process.env.REPORTER_EMAIL_SUFFIX ?? '@reporter.nexvaani')
     .split(',')
     .map(s => s.trim().toLowerCase())
     .filter(Boolean);
@@ -58,7 +59,8 @@ export class OtpService {
   constructor(
     private readonly otpRepository: OtpRepository,
     private readonly usersRepository: UsersRepository,
-    private readonly emailService: EmailService
+    private readonly emailService: EmailService,
+    private readonly otpRateLimiter: OtpRateLimiterService,
   ) {}
 
   generateOtpCode(): string {
@@ -66,29 +68,38 @@ export class OtpService {
   }
 
   async sendOtp(email: string): Promise<{ maskedEmail: string }> {
+    const normalizedEmail = email.toLowerCase().trim();
     const testMode = process.env.OTP_TEST_MODE === 'true';
-    const testSuffix = process.env.OTP_TEST_EMAIL_SUFFIX ?? '@integration.way2news.test';
+    const testSuffix = process.env.OTP_TEST_EMAIL_SUFFIX ?? '@integration.nexvaani.test';
+
+    // Per-recipient rate limiting: resend cooldown + max sends per window.
+    // Skip rate limiting only for known test addresses in test mode.
+    if (!testMode || !normalizedEmail.endsWith(testSuffix)) {
+      await this.otpRateLimiter.checkSendAllowed(normalizedEmail);
+    }
+
     const code =
-      testMode && email.endsWith(testSuffix)
+      testMode && normalizedEmail.endsWith(testSuffix)
         ? (process.env.OTP_TEST_CODE ?? '123456')
         : this.generateOtpCode();
     const hashedOtp = await hash(code, BCRYPT_ROUNDS);
 
-    await this.otpRepository.create(email, hashedOtp, OTP_TTL_SECONDS);
+    await this.otpRepository.create(normalizedEmail, hashedOtp, OTP_TTL_SECONDS);
 
     // Send real email in production (when not in test mode)
-    if (!testMode || !email.endsWith(testSuffix)) {
-      await this.emailService.sendOtpEmail(email, code);
+    if (!testMode || !normalizedEmail.endsWith(testSuffix)) {
+      await this.emailService.sendOtpEmail(normalizedEmail, code);
     }
 
-    const masked = email.slice(0, 2) + '***' + email.slice(email.lastIndexOf('@'));
+    const masked = normalizedEmail.slice(0, 2) + '***' + normalizedEmail.slice(normalizedEmail.lastIndexOf('@'));
     this.logger.log(`OTP sent to ${masked}`);
 
     return { maskedEmail: masked };
   }
 
   async verifyOtp(email: string, plainOtp: string, deviceName: string | undefined): Promise<AuthTokens> {
-    const existing = await this.otpRepository.findLatestByEmail(email);
+    const normalizedEmail = email.toLowerCase().trim();
+    const existing = await this.otpRepository.findLatestByEmail(normalizedEmail);
 
     if (!existing) {
       throw new NotFoundException('OTP not found. Request a new code.');
@@ -116,22 +127,21 @@ export class OtpService {
       throw new UnauthorizedException(`Invalid OTP. ${remaining} attempt(s) remaining.`);
     }
 
-    await this.otpRepository.markUsed(email);
+    await this.otpRepository.markUsed(normalizedEmail);
 
-    let user = await this.usersRepository.findByEmail(email);
+    let user = await this.usersRepository.findByEmail(normalizedEmail);
 
     if (!user) {
-      const roles = determineRoles(email);
+      const roles = determineRoles(normalizedEmail);
       user = await this.usersRepository.create({
-        email,
-        name: email.split('@')[0],
+        email: normalizedEmail,
+        name: normalizedEmail.split('@')[0],
         interests: [],
         preferredLanguages: [],
         roles
       });
     } else if (!user.roles || user.roles.length === 0 || (user.roles.length === 1 && user.roles[0] === 'user')) {
-      // Assign elevated roles on first login for users who pre-existed with only 'user' role
-      const roles = determineRoles(email);
+      const roles = determineRoles(normalizedEmail);
       if (roles.length > 1 || (roles[0] !== 'user')) {
         user = await this.usersRepository.updateRoles(user.id, roles);
       }
@@ -210,8 +220,8 @@ export class OtpService {
   private accessTokenSignOptions(): SignOptions {
     return {
       expiresIn: ACCESS_TOKEN_TTL,
-      issuer: process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'way2news-auth',
-      audience: process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'way2news-api'
+      issuer: process.env.JWT_ISSUER ?? process.env.AUTH_ISSUER ?? 'nexvaani-auth',
+      audience: process.env.JWT_AUDIENCE ?? process.env.AUTH_AUDIENCE ?? 'nexvaani-api'
     };
   }
 }

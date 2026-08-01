@@ -1,8 +1,8 @@
 {
-  "name": "way2news",
+  "name": "nexvaani",
   "version": "0.1.0",
   "private": true,
-  "description": "Way2News implementation bootstrap based on Technical Architecture Phase 1",
+  "description": "NexVaani — multilingual regional news platform",
   "workspaces": [
     "services/*"
   ],

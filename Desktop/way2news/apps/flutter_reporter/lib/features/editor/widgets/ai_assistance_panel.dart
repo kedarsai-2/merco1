@@ -251,7 +251,7 @@ class _AIAssistancePanelState extends ConsumerState<AIAssistancePanel> {
         ),
         const SizedBox(height: AppSpacing.sm),
         Container(
-          padding: AppSpacing.md,
+          padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
             color: AppColors.brand.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(AppRadius.lg),
