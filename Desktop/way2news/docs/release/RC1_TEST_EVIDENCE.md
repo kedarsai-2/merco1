@@ -119,13 +119,17 @@ Exit code: 0
 Command: flutter build apk --release
 Working dir: apps/flutter_user/
 Signed with: Android debug keystore (androiddebugkey) — RC1 compilation validation only
+APK size: 64 MB
 
 Fix applied before build:
   apps/flutter_user/android/app/build.gradle.kts:
     afterEvaluate hook strips integration_test plugin entry from GeneratedPluginRegistrant.java
     before compileReleaseJavaWithJavac
 
+Output:
+  ✓ Built build/app/outputs/flutter-apk/app-release.apk (64.0MB)
 Exit code: 0 (after fix)
+Build time: ~10m
 ```
 
 ## flutter build apk --release — flutter_reporter
