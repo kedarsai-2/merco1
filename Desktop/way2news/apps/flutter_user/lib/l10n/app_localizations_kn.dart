@@ -1525,6 +1525,22 @@ class AppLocalizationsKn extends AppLocalizations {
   String get feedActionBookmark => 'ಬುಕ್‌ಮಾರ್ಕ್';
 
   @override
+  String get feedNotInterestedAction => 'ಆಸಕ್ತಿ ಇಲ್ಲ';
+
+  @override
+  String get feedNotInterestedSubtitle =>
+      'ಈ ಸುದ್ದಿಯನ್ನು ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಿ';
+
+  @override
+  String get feedStoryHidden => 'ಸುದ್ದಿ ಮರೆಮಾಡಲಾಗಿದೆ';
+
+  @override
+  String get a11yNotInterested => 'ಆಸಕ್ತಿ ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿ';
+
+  @override
+  String get feedMoreActionsSemantic => 'ಹೆಚ್ಚಿನ ಕ್ರಿಯೆಗಳು';
+
+  @override
   String get feedActionRemoveBookmark => 'ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆದುಹಾಕಿ';
 
   @override
@@ -1684,20 +1700,4 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'ಕಾಮೆಂಟ್';
-
-  @override
-  String get feedNotInterestedAction => 'ಆಸಕ್ತಿ ಇಲ್ಲ';
-
-  @override
-  String get feedNotInterestedSubtitle =>
-      'ಈ ಸುದ್ದಿಯನ್ನು ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಿ';
-
-  @override
-  String get feedStoryHidden => 'ಸುದ್ದಿ ಮರೆಮಾಡಲಾಗಿದೆ';
-
-  @override
-  String get a11yNotInterested => 'ಆಸಕ್ತಿ ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿ';
-
-  @override
-  String get feedMoreActionsSemantic => 'ಹೆಚ್ಚಿನ ಕ್ರಿಯೆಗಳು';
 }

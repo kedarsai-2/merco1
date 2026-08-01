@@ -68,3 +68,24 @@ android {
 flutter {
     source = "../.."
 }
+
+// integration_test is a dev-only SDK plugin that has Android native code.
+// Flutter's Gradle plugin registers it in GeneratedPluginRegistrant.java for all build types,
+// but the native class is not compiled into release APKs, causing a javac error.
+// This hook strips the integration_test entry from the generated registrant before release compilation.
+afterEvaluate {
+    tasks.matching { it.name == "compileReleaseJavaWithJavac" }.configureEach {
+        doFirst {
+            val registrant = project.file(
+                "src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java"
+            )
+            if (registrant.exists()) {
+                val cleaned = registrant.readText()
+                    .lines()
+                    .filterNot { it.contains("integration_test") }
+                    .joinToString("\n")
+                registrant.writeText(cleaned)
+            }
+        }
+    }
+}

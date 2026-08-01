@@ -5,7 +5,12 @@ import '../../network/dio_client.dart';
 import '../../network/network_info.dart';
 import '../../storage/storage_providers.dart';
 
-enum AuthStatus { uninitialized, authenticating, authenticated, unauthenticated }
+enum AuthStatus {
+  uninitialized,
+  authenticating,
+  authenticated,
+  unauthenticated
+}
 
 final class AuthState {
   const AuthState({

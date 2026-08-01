@@ -42,5 +42,6 @@ abstract final class ApiConstants {
   static const Duration retryDelay = Duration(milliseconds: 500);
 
   /// Default publisher UUID for Way2News content-service payloads.
-  static const String defaultPublisherId = '00000000-0000-4000-8000-000000000001';
+  static const String defaultPublisherId =
+      '00000000-0000-4000-8000-000000000001';
 }

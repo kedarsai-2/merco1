@@ -41,7 +41,10 @@ class TaxonomyCategory {
   static List<TaxonomyCategory> listFromJsonString(String raw) {
     final decoded = jsonDecode(raw);
     if (decoded is! List) return const [];
-    return decoded.whereType<Map<String, dynamic>>().map(TaxonomyCategory.fromJson).toList();
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(TaxonomyCategory.fromJson)
+        .toList();
   }
 
   static String listToJsonString(List<TaxonomyCategory> items) =>
@@ -86,7 +89,10 @@ class TaxonomyDistrict {
   static List<TaxonomyDistrict> listFromJsonString(String raw) {
     final decoded = jsonDecode(raw);
     if (decoded is! List) return const [];
-    return decoded.whereType<Map<String, dynamic>>().map(TaxonomyDistrict.fromJson).toList();
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(TaxonomyDistrict.fromJson)
+        .toList();
   }
 
   static String listToJsonString(List<TaxonomyDistrict> items) =>
@@ -110,7 +116,10 @@ class GeoState {
   static List<GeoState> listFromJsonString(String raw) {
     final decoded = jsonDecode(raw);
     if (decoded is! List) return const [];
-    return decoded.whereType<Map<String, dynamic>>().map(GeoState.fromJson).toList();
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(GeoState.fromJson)
+        .toList();
   }
 
   static String listToJsonString(List<GeoState> items) =>
@@ -229,18 +238,20 @@ class ReporterStory {
       resolvedCategory = category;
     } else {
       resolvedCategory = categories
-          .where((c) => c.id == categoryId)
-          .map((c) => c.name)
-          .firstOrNull ?? '';
+              .where((c) => c.id == categoryId)
+              .map((c) => c.name)
+              .firstOrNull ??
+          '';
     }
     final String resolvedLocation;
     if (locationId == null) {
       resolvedLocation = location;
     } else {
       resolvedLocation = districts
-          .where((d) => d.id == locationId)
-          .map((d) => d.name)
-          .firstOrNull ?? '';
+              .where((d) => d.id == locationId)
+              .map((d) => d.name)
+              .firstOrNull ??
+          '';
     }
     return copyWith(category: resolvedCategory, location: resolvedLocation);
   }

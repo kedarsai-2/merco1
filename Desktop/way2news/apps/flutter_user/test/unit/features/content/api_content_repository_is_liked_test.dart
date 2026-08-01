@@ -20,7 +20,8 @@ void main() {
   });
 
   group('ApiContentRepository — isLiked propagation', () {
-    test('feed articles with isLiked: true from API surface as isLiked: true', () async {
+    test('feed articles with isLiked: true from API surface as isLiked: true',
+        () async {
       adapter.response = jsonEncode({
         'articles': [
           {
@@ -41,7 +42,8 @@ void main() {
       expect(articles.first.isLiked, isTrue);
     });
 
-    test('feed articles with isLiked: false from API surface as isLiked: false', () async {
+    test('feed articles with isLiked: false from API surface as isLiked: false',
+        () async {
       adapter.response = jsonEncode({
         'articles': [
           {
@@ -78,7 +80,8 @@ void main() {
       expect(articles.first.isLiked, isFalse);
     });
 
-    test('getArticleById parses isLiked: true from article-detail response', () async {
+    test('getArticleById parses isLiked: true from article-detail response',
+        () async {
       adapter.response = jsonEncode({
         'id': 'art-1',
         'title': 'Detail story',
@@ -90,7 +93,8 @@ void main() {
 
       final result = await repo.getArticleById('art-1');
       expect(result.isRight, isTrue);
-      final detail = result.fold((_) => throw StateError('no detail'), (r) => r);
+      final detail =
+          result.fold((_) => throw StateError('no detail'), (r) => r);
       expect(detail.isLiked, isTrue);
     });
 
@@ -104,7 +108,8 @@ void main() {
       });
 
       final result = await repo.getArticleById('art-2');
-      final detail = result.fold((_) => throw StateError('no detail'), (r) => r);
+      final detail =
+          result.fold((_) => throw StateError('no detail'), (r) => r);
       expect(detail.isLiked, isFalse);
     });
 
@@ -127,7 +132,8 @@ void main() {
       expect(articles.first.isLiked, isTrue);
     });
 
-    test('SampleContentCatalog.toPreview preserves isLiked from ArticleDetail', () async {
+    test('SampleContentCatalog.toPreview preserves isLiked from ArticleDetail',
+        () async {
       adapter.response = jsonEncode({
         'articles': [
           {

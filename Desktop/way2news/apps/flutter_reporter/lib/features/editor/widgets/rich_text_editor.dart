@@ -92,7 +92,8 @@ class _RichTextEditorState extends ConsumerState<RichTextEditor> {
     if (currentSelection == null || !currentSelection.isValid) return;
 
     String formattedText = '';
-    final selectedText = currentText.substring(currentSelection.start, currentSelection.end);
+    final selectedText =
+        currentText.substring(currentSelection.start, currentSelection.end);
 
     switch (format) {
       case 'bold':
@@ -154,17 +155,23 @@ class _RichTextEditorState extends ConsumerState<RichTextEditor> {
               ),
               child: Row(
                 children: [
-                  _buildFormatButton(Icons.format_bold_outlined, 'bold', 'Bold'),
+                  _buildFormatButton(
+                      Icons.format_bold_outlined, 'bold', 'Bold'),
                   const SizedBox(width: AppSpacing.sm),
-                  _buildFormatButton(Icons.format_italic_outlined, 'italic', 'Italic'),
+                  _buildFormatButton(
+                      Icons.format_italic_outlined, 'italic', 'Italic'),
                   const SizedBox(width: AppSpacing.sm),
-                  _buildFormatButton(Icons.format_underlined_outlined, 'underline', 'Underline'),
+                  _buildFormatButton(Icons.format_underlined_outlined,
+                      'underline', 'Underline'),
                   const SizedBox(width: AppSpacing.sm),
-                  _buildFormatButton(Icons.format_strikethrough_outlined, 'strike', 'Strike'),
+                  _buildFormatButton(
+                      Icons.format_strikethrough_outlined, 'strike', 'Strike'),
                   const SizedBox(width: AppSpacing.sm),
-                  _buildFormatButton(Icons.format_quote_outlined, 'quote', 'Quote'),
+                  _buildFormatButton(
+                      Icons.format_quote_outlined, 'quote', 'Quote'),
                   const SizedBox(width: AppSpacing.sm),
-                  _buildFormatButton(Icons.format_list_bulleted_outlined, 'list', 'List'),
+                  _buildFormatButton(
+                      Icons.format_list_bulleted_outlined, 'list', 'List'),
                   const SizedBox(width: AppSpacing.sm),
                   _buildFormatButton(Icons.link_outlined, 'link', 'Link'),
                   const SizedBox(width: AppSpacing.sm),

@@ -260,13 +260,12 @@ class _ReporterLoginScreenState extends ConsumerState<ReporterLoginScreen> {
             ],
             if (_error != null) ...[
               const SizedBox(height: Space.md),
-              Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(_error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ],
             const SizedBox(height: Space.xl),
             FilledButton(
-              onPressed: _loading
-                  ? null
-                  : (_otpSent ? _verifyOtp : _sendOtp),
+              onPressed: _loading ? null : (_otpSent ? _verifyOtp : _sendOtp),
               child: _loading
                   ? const SizedBox(
                       height: 20,
@@ -326,8 +325,9 @@ class DashboardScreen extends ConsumerWidget {
                 leading: const Icon(Icons.info_outline),
                 actions: [
                   TextButton(
-                    onPressed: () =>
-                        ref.read(reporterStateProvider.notifier).loadDashboard(),
+                    onPressed: () => ref
+                        .read(reporterStateProvider.notifier)
+                        .loadDashboard(),
                     child: const Text('Retry'),
                   ),
                 ],
@@ -336,7 +336,8 @@ class DashboardScreen extends ConsumerWidget {
           if (viewState.isOffline)
             const Padding(
               padding: EdgeInsets.only(bottom: Space.sm),
-              child: Text('Offline mode', style: TextStyle(color: AppColors.warning)),
+              child: Text('Offline mode',
+                  style: TextStyle(color: AppColors.warning)),
             ),
           Text('Welcome, ${state.profile.name.split(' ').first}',
               style: Theme.of(context)
@@ -720,7 +721,8 @@ class _StoryEditorScreenState extends ConsumerState<StoryEditorScreen> {
           const SizedBox(height: Space.base),
           RichTextEditor(
             controller: _content,
-            hintText: 'Lead with verified facts. Add names, places, numbers, and attribution.',
+            hintText:
+                'Lead with verified facts. Add names, places, numbers, and attribution.',
             minLines: 12,
             maxLines: 20,
             onTextChanged: _onContentChanged,
@@ -740,14 +742,14 @@ class _StoryEditorScreenState extends ConsumerState<StoryEditorScreen> {
             runSpacing: Space.sm,
             children: [
               ..._selectedTags.map((tag) => Chip(
-                label: Text(tag),
-                onDeleted: () => setState(() => _selectedTags.remove(tag)),
-                backgroundColor: AppColors.brand.withValues(alpha: 0.1),
-                labelStyle: TextStyle(
-                  color: AppColors.brand,
-                  fontWeight: FontWeight.w500,
-                ),
-              )),
+                    label: Text(tag),
+                    onDeleted: () => setState(() => _selectedTags.remove(tag)),
+                    backgroundColor: AppColors.brand.withValues(alpha: 0.1),
+                    labelStyle: TextStyle(
+                      color: AppColors.brand,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  )),
             ],
           ),
           const SizedBox(height: Space.lg),

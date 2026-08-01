@@ -87,7 +87,9 @@ class ReporterApiClient {
       return data.whereType<Map<String, dynamic>>().toList();
     }
     if (data is Map && data['articles'] is List) {
-      return (data['articles'] as List).whereType<Map<String, dynamic>>().toList();
+      return (data['articles'] as List)
+          .whereType<Map<String, dynamic>>()
+          .toList();
     }
     return [];
   }
@@ -108,8 +110,8 @@ class ReporterApiClient {
       category: json['categoryName']?.toString() ?? '',
       locationId: json['regionId']?.toString(),
       location: json['regionName']?.toString() ?? '',
-      updatedAt:
-          DateTime.tryParse(json['updatedAt']?.toString() ?? '') ?? DateTime.now(),
+      updatedAt: DateTime.tryParse(json['updatedAt']?.toString() ?? '') ??
+          DateTime.now(),
       status: _mapStoryStatus(status),
       views: (json['views'] as num?)?.toInt() ?? 0,
       engagement: (json['engagement'] as num?)?.toDouble() ?? 0,
@@ -120,7 +122,9 @@ class ReporterApiClient {
   StoryStatus _mapStoryStatus(String status) => switch (status) {
         'published' => StoryStatus.approved,
         'pending_review' || 'pendingReview' => StoryStatus.pendingReview,
-        'changes_requested' || 'changesRequested' => StoryStatus.changesRequested,
+        'changes_requested' ||
+        'changesRequested' =>
+          StoryStatus.changesRequested,
         _ => StoryStatus.draft,
       };
 

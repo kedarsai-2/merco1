@@ -166,7 +166,8 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
           isLoading: false,
           isOffline: true,
           data: _localRepository.seed(),
-          error: 'Could not reach the server. Showing your last saved assignments.',
+          error:
+              'Could not reach the server. Showing your last saved assignments.',
         );
       } else {
         state = state.copyWith(
@@ -202,8 +203,7 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
         state = state.copyWith(
           data: state.data.copyWith(
             assignments: [
-              for (final a in state.data.assignments)
-                a.id == id ? updated : a,
+              for (final a in state.data.assignments) a.id == id ? updated : a,
             ],
           ),
           clearError: true,
@@ -232,8 +232,7 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
         state = state.copyWith(
           data: state.data.copyWith(
             assignments: [
-              for (final a in state.data.assignments)
-                a.id == id ? updated : a,
+              for (final a in state.data.assignments) a.id == id ? updated : a,
             ],
           ),
           clearError: true,
@@ -260,7 +259,8 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
       data: state.data.copyWith(
         stories: exists
             ? [
-                for (final s in state.data.stories) s.id == story.id ? story : s,
+                for (final s in state.data.stories)
+                  s.id == story.id ? story : s,
               ]
             : [story, ...state.data.stories],
       ),
@@ -275,14 +275,14 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
       state = state.copyWith(
         data: state.data.copyWith(
           stories: [
-            for (final s in state.data.stories)
-              s.id == story.id ? saved : s,
+            for (final s in state.data.stories) s.id == story.id ? saved : s,
           ],
         ),
       );
     } catch (e) {
       state = state.copyWith(
-        error: 'Could not save draft to the server. Your changes are saved on this device.',
+        error:
+            'Could not save draft to the server. Your changes are saved on this device.',
       );
       rethrow;
     }
@@ -317,9 +317,8 @@ class ReporterNotifier extends StateNotifier<ReporterViewState> {
 
   Future<void> addMedia(MediaType type) async {
     final api = _apiClient;
-    final placeholder = type == MediaType.image
-        ? 'field-photo.jpg'
-        : 'interview-clip.mp4';
+    final placeholder =
+        type == MediaType.image ? 'field-photo.jpg' : 'interview-clip.mp4';
     final mimeType = type == MediaType.image ? 'image/jpeg' : 'video/mp4';
     const bytes = <int>[0xFF, 0xD8, 0xFF, 0xE0];
 
@@ -472,9 +471,8 @@ class TaxonomyNotifier extends StateNotifier<TaxonomyViewState> {
       districts: distJson != null
           ? TaxonomyDistrict.listFromJsonString(distJson)
           : const [],
-      states: stateJson != null
-          ? GeoState.listFromJsonString(stateJson)
-          : const [],
+      states:
+          stateJson != null ? GeoState.listFromJsonString(stateJson) : const [],
     );
   }
 

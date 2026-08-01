@@ -186,7 +186,7 @@ function AuthGate() {
   const user = getStoredUser()
 
   if (!token || !user) {
-    return <LoginPage onLogin={(u) => {}} />
+    return <LoginPage onLogin={() => {}} />
   }
 
   return <AdminShell user={user} />
@@ -1032,7 +1032,7 @@ function ValidatedForm({ schema, fields, submitLabel }: { schema: z.ZodType<Reco
   })
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<Record<string, string>>({
-    resolver: zodResolver(schema) as never,
+    resolver: zodResolver(schema as z.ZodType<Record<string, string>, Record<string, string>>) as never,
   })
 
   return (

@@ -213,7 +213,8 @@ void main() {
         status: StoryStatus.draft,
         views: 0,
         engagement: 0,
-        content: 'Ready body with enough characters for backend validation rules.',
+        content:
+            'Ready body with enough characters for backend validation rules.',
       );
 
       await notifier.submitStory(draft);

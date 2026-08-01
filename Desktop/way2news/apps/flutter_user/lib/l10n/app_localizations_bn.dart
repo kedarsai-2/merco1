@@ -1514,6 +1514,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get feedActionBookmark => 'বুকমার্ক';
 
   @override
+  String get feedNotInterestedAction => 'আগ্রহী নই';
+
+  @override
+  String get feedNotInterestedSubtitle => 'এই খবরটি আপনার ফিড থেকে লুকান';
+
+  @override
+  String get feedStoryHidden => 'খবর লুকানো হয়েছে';
+
+  @override
+  String get a11yNotInterested => 'আগ্রহী নই হিসেবে চিহ্নিত করুন';
+
+  @override
+  String get feedMoreActionsSemantic => 'আরও বিকল্প';
+
+  @override
   String get feedActionRemoveBookmark => 'বুকমার্ক সরান';
 
   @override
@@ -1673,19 +1688,4 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'মন্তব্য';
-
-  @override
-  String get feedNotInterestedAction => 'আগ্রহী নই';
-
-  @override
-  String get feedNotInterestedSubtitle => 'এই খবরটি আপনার ফিড থেকে লুকান';
-
-  @override
-  String get feedStoryHidden => 'খবর লুকানো হয়েছে';
-
-  @override
-  String get a11yNotInterested => 'আগ্রহী নই হিসেবে চিহ্নিত করুন';
-
-  @override
-  String get feedMoreActionsSemantic => 'আরও বিকল্প';
 }

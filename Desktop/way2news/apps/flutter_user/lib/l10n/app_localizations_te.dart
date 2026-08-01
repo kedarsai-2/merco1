@@ -1530,6 +1530,21 @@ class AppLocalizationsTe extends AppLocalizations {
   String get feedActionBookmark => 'బుక్‌మార్క్';
 
   @override
+  String get feedNotInterestedAction => 'ఆసక్తి లేదు';
+
+  @override
+  String get feedNotInterestedSubtitle => 'ఈ కథనాన్ని మీ ఫీడ్ నుండి దాచు';
+
+  @override
+  String get feedStoryHidden => 'కథనం దాచబడింది';
+
+  @override
+  String get a11yNotInterested => 'ఆసక్తి లేదు అని గుర్తించు';
+
+  @override
+  String get feedMoreActionsSemantic => 'మరిన్ని చర్యలు';
+
+  @override
   String get feedActionRemoveBookmark => 'బుక్‌మార్క్ తొలగించు';
 
   @override
@@ -1689,19 +1704,4 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'వ్యాఖ్య';
-
-  @override
-  String get feedNotInterestedAction => 'ఆసక్తి లేదు';
-
-  @override
-  String get feedNotInterestedSubtitle => 'ఈ కథనాన్ని మీ ఫీడ్ నుండి దాచు';
-
-  @override
-  String get feedStoryHidden => 'కథనం దాచబడింది';
-
-  @override
-  String get a11yNotInterested => 'ఆసక్తి లేదు అని గుర్తించు';
-
-  @override
-  String get feedMoreActionsSemantic => 'మరిన్ని చర్యలు';
 }

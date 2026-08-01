@@ -44,7 +44,8 @@ class FakeTaxonomyRepository extends TaxonomyRepository {
   @override
   Future<List<TaxonomyCategory>> fetchCategories() async {
     fetchCategoriesCalls++;
-    if (_throwOnCategories) throw DioException(requestOptions: RequestOptions());
+    if (_throwOnCategories)
+      throw DioException(requestOptions: RequestOptions());
     return _categories;
   }
 
@@ -66,7 +67,8 @@ class FakeTaxonomyRepository extends TaxonomyRepository {
   }
 
   static final List<TaxonomyCategory> _defaultCategories = [
-    const TaxonomyCategory(id: 'cat-politics', name: 'Politics', slug: 'politics'),
+    const TaxonomyCategory(
+        id: 'cat-politics', name: 'Politics', slug: 'politics'),
     const TaxonomyCategory(id: 'cat-health', name: 'Health', slug: 'health'),
     const TaxonomyCategory(id: 'cat-sports', name: 'Sports', slug: 'sports'),
   ];
@@ -113,7 +115,8 @@ Future<(TaxonomyNotifier, PreferencesStorage)> _buildNotifier({
   final notifier = TaxonomyNotifier(
     repository: repo ?? FakeTaxonomyRepository(),
     prefs: prefs,
-    networkInfo: offline ? AlwaysOfflineNetworkInfo() : AlwaysOnlineNetworkInfo(),
+    networkInfo:
+        offline ? AlwaysOfflineNetworkInfo() : AlwaysOnlineNetworkInfo(),
     loadOnInit: loadOnInit,
   );
   return (notifier, prefs);
@@ -149,7 +152,9 @@ void main() {
     });
 
     test('round-trips GeoState list through JSON string', () {
-      final items = [const GeoState(id: 'andhra-pradesh', name: 'Andhra Pradesh')];
+      final items = [
+        const GeoState(id: 'andhra-pradesh', name: 'Andhra Pradesh')
+      ];
       final jsonStr = GeoState.listToJsonString(items);
       final restored = GeoState.listFromJsonString(jsonStr);
       expect(restored.single.id, 'andhra-pradesh');
@@ -166,7 +171,8 @@ void main() {
   group('TaxonomyNotifier — loading', () {
     test('seeds from cache before API call completes', () async {
       final cachedCategories = TaxonomyCategory.listToJsonString([
-        const TaxonomyCategory(id: 'cached-cat', name: 'Cached', slug: 'cached'),
+        const TaxonomyCategory(
+            id: 'cached-cat', name: 'Cached', slug: 'cached'),
       ]);
       final (notifier, _) = await _buildNotifier(
         prefValues: {'way2news.reporter.taxonomy.categories': cachedCategories},
@@ -209,8 +215,7 @@ void main() {
   group('TaxonomyNotifier — API failure', () {
     test('partial failure: category error, districts still loaded', () async {
       final repo = FakeTaxonomyRepository(throwOnCategories: true);
-      final (notifier, _) =
-          await _buildNotifier(repo: repo, loadOnInit: false);
+      final (notifier, _) = await _buildNotifier(repo: repo, loadOnInit: false);
       await notifier.load();
 
       expect(notifier.state.isLoading, isFalse);
@@ -220,7 +225,8 @@ void main() {
 
     test('full failure: error is set, retains cached data', () async {
       final cachedJson = TaxonomyCategory.listToJsonString([
-        const TaxonomyCategory(id: 'cached-cat', name: 'Cached', slug: 'cached'),
+        const TaxonomyCategory(
+            id: 'cached-cat', name: 'Cached', slug: 'cached'),
       ]);
       final repo = FakeTaxonomyRepository(
         throwOnCategories: true,
@@ -286,13 +292,16 @@ void main() {
     setUp(() {
       taxonomyState = const TaxonomyViewState(
         categories: [
-          TaxonomyCategory(id: 'cat-politics', name: 'Politics', slug: 'politics'),
+          TaxonomyCategory(
+              id: 'cat-politics', name: 'Politics', slug: 'politics'),
         ],
         districts: [
           TaxonomyDistrict(
               id: 'dist-guntur', name: 'Guntur', state: 'Andhra Pradesh'),
           TaxonomyDistrict(
-              id: 'dist-vijayawada', name: 'Vijayawada', state: 'Andhra Pradesh'),
+              id: 'dist-vijayawada',
+              name: 'Vijayawada',
+              state: 'Andhra Pradesh'),
           TaxonomyDistrict(
               id: 'dist-hyderabad', name: 'Hyderabad', state: 'Telangana'),
         ],
@@ -342,7 +351,8 @@ void main() {
       TaxonomyCategory(id: 'cat-health', name: 'Health', slug: 'health'),
     ];
     const dists = [
-      TaxonomyDistrict(id: 'dist-guntur', name: 'Guntur', state: 'Andhra Pradesh'),
+      TaxonomyDistrict(
+          id: 'dist-guntur', name: 'Guntur', state: 'Andhra Pradesh'),
       TaxonomyDistrict(id: 'dist-hyd', name: 'Hyderabad', state: 'Telangana'),
     ];
 
@@ -407,7 +417,8 @@ void main() {
   // ---------------------------------------------------------------------------
 
   group('ReporterApiClient — submission with real IDs', () {
-    test('upsertStory payload includes categoryId and regionId from story', () async {
+    test('upsertStory payload includes categoryId and regionId from story',
+        () async {
       Map<String, dynamic>? capturedPayload;
       final dio = Dio();
       dio.interceptors.add(InterceptorsWrapper(
@@ -449,7 +460,8 @@ void main() {
       expect(capturedPayload?['regionId'], 'dist-guntur');
     });
 
-    test('upsertStory omits categoryId/regionId when story has no IDs', () async {
+    test('upsertStory omits categoryId/regionId when story has no IDs',
+        () async {
       Map<String, dynamic>? capturedPayload;
       final dio = Dio();
       dio.interceptors.add(InterceptorsWrapper(
@@ -490,7 +502,8 @@ void main() {
       expect(capturedPayload?.containsKey('regionId'), isFalse);
     });
 
-    test('_storyFromJson stores categoryId and locationId from API response', () async {
+    test('_storyFromJson stores categoryId and locationId from API response',
+        () async {
       final dio = Dio();
       dio.interceptors.add(InterceptorsWrapper(
         onRequest: (options, handler) {

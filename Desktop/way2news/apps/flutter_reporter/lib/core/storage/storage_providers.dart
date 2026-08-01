@@ -25,8 +25,10 @@ class TokenStorage {
     required String refreshToken,
     String? userId,
   }) async {
-    await _secureStorage.write(key: AppConstants.accessTokenKey, value: accessToken);
-    await _secureStorage.write(key: AppConstants.refreshTokenKey, value: refreshToken);
+    await _secureStorage.write(
+        key: AppConstants.accessTokenKey, value: accessToken);
+    await _secureStorage.write(
+        key: AppConstants.refreshTokenKey, value: refreshToken);
     if (userId != null) {
       await _secureStorage.write(key: AppConstants.userIdKey, value: userId);
     }
@@ -38,7 +40,8 @@ class TokenStorage {
   Future<String?> getRefreshToken() =>
       _secureStorage.read(key: AppConstants.refreshTokenKey);
 
-  Future<String?> getUserId() => _secureStorage.read(key: AppConstants.userIdKey);
+  Future<String?> getUserId() =>
+      _secureStorage.read(key: AppConstants.userIdKey);
 
   Future<void> clearTokens() async {
     await _secureStorage.delete(key: AppConstants.accessTokenKey);
@@ -62,7 +65,8 @@ class PreferencesStorage {
   Future<void> setThemeMode(ThemeMode mode) =>
       _prefs.setString(AppConstants.themeKey, mode.name);
 
-  String get language => _prefs.getString(AppConstants.languageKey) ?? 'English';
+  String get language =>
+      _prefs.getString(AppConstants.languageKey) ?? 'English';
 
   Future<void> setLanguage(String language) =>
       _prefs.setString(AppConstants.languageKey, language);
@@ -80,11 +84,13 @@ class PreferencesStorage {
       _prefs.setBool(AppConstants.offlineUploadsKey, value);
 
   // Taxonomy JSON cache — stored as raw JSON strings, deserialized by callers.
-  String? getCachedCategories() => _prefs.getString(AppConstants.taxonomyCategoriesKey);
+  String? getCachedCategories() =>
+      _prefs.getString(AppConstants.taxonomyCategoriesKey);
   Future<void> cacheCategories(String json) =>
       _prefs.setString(AppConstants.taxonomyCategoriesKey, json);
 
-  String? getCachedDistricts() => _prefs.getString(AppConstants.taxonomyDistrictsKey);
+  String? getCachedDistricts() =>
+      _prefs.getString(AppConstants.taxonomyDistrictsKey);
   Future<void> cacheDistricts(String json) =>
       _prefs.setString(AppConstants.taxonomyDistrictsKey, json);
 

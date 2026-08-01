@@ -5,7 +5,8 @@ import 'package:flutter_reporter/app.dart';
 import 'package:flutter_reporter/core/storage/storage_providers.dart';
 
 void main() {
-  testWidgets('Reporter app renders login when unauthenticated', (tester) async {
+  testWidgets('Reporter app renders login when unauthenticated',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(

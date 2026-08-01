@@ -1519,6 +1519,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get feedActionBookmark => 'बुकमार्क';
 
   @override
+  String get feedNotInterestedAction => 'रुचि नहीं';
+
+  @override
+  String get feedNotInterestedSubtitle => 'इस समाचार को अपने फ़ीड से हटाएं';
+
+  @override
+  String get feedStoryHidden => 'समाचार छुपाया गया';
+
+  @override
+  String get a11yNotInterested => 'रुचि नहीं के रूप में चिह्नित करें';
+
+  @override
+  String get feedMoreActionsSemantic => 'अधिक विकल्प';
+
+  @override
   String get feedActionRemoveBookmark => 'बुकमार्क हटाएं';
 
   @override
@@ -1678,19 +1693,4 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'टिप्पणी';
-
-  @override
-  String get feedNotInterestedAction => 'रुचि नहीं';
-
-  @override
-  String get feedNotInterestedSubtitle => 'इस समाचार को अपने फ़ीड से हटाएं';
-
-  @override
-  String get feedStoryHidden => 'समाचार छुपाया गया';
-
-  @override
-  String get a11yNotInterested => 'रुचि नहीं के रूप में चिह्नित करें';
-
-  @override
-  String get feedMoreActionsSemantic => 'अधिक विकल्प';
 }

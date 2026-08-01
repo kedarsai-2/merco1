@@ -1533,6 +1533,21 @@ class AppLocalizationsTa extends AppLocalizations {
   String get feedActionBookmark => 'புக்மார்க்';
 
   @override
+  String get feedNotInterestedAction => 'ஆர்வமில்லை';
+
+  @override
+  String get feedNotInterestedSubtitle => 'இந்த கதையை உங்கள் ஃபீடிலிருந்து மறை';
+
+  @override
+  String get feedStoryHidden => 'கதை மறைக்கப்பட்டது';
+
+  @override
+  String get a11yNotInterested => 'ஆர்வமில்லை என்று குறிக்கவும்';
+
+  @override
+  String get feedMoreActionsSemantic => 'மேலும் செயல்கள்';
+
+  @override
   String get feedActionRemoveBookmark => 'புக்மார்க்கை அகற்று';
 
   @override
@@ -1692,19 +1707,4 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'கருத்து';
-
-  @override
-  String get feedNotInterestedAction => 'ஆர்வமில்லை';
-
-  @override
-  String get feedNotInterestedSubtitle => 'இந்த கதையை உங்கள் ஃபீடிலிருந்து மறை';
-
-  @override
-  String get feedStoryHidden => 'கதை மறைக்கப்பட்டது';
-
-  @override
-  String get a11yNotInterested => 'ஆர்வமில்லை என்று குறிக்கவும்';
-
-  @override
-  String get feedMoreActionsSemantic => 'மேலும் செயல்கள்';
 }
