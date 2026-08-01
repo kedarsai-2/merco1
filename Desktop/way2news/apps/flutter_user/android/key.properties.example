@@ -1,14 +1,7 @@
-## Android release signing for flutter_user
-##
-## 1. Generate a keystore (once):
-##    keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-##
-## 2. Copy this file to `key.properties` (gitignored) next to this example:
-##    apps/flutter_user/android/key.properties
-##
-## 3. Fill in the values below (paths are relative to apps/flutter_user/android/).
-
-storePassword=REPLACE_WITH_STORE_PASSWORD
-keyPassword=REPLACE_WITH_KEY_PASSWORD
+# Example signing configuration — copy to key.properties and fill in real values.
+# NEVER commit key.properties or the actual keystore file.
+# See docs/beta/SIGNING_AND_BUILD_CHECKLIST.md for setup instructions.
+storePassword=<YOUR_STORE_PASSWORD>
+keyPassword=<YOUR_KEY_PASSWORD>
 keyAlias=upload
-storeFile=upload-keystore.jks
+storeFile=<ABSOLUTE_PATH_TO_UPLOAD_KEYSTORE.jks>
