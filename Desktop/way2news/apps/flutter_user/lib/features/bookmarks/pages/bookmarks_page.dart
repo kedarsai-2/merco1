@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/database/database_service.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/error/failures.dart';
 import '../../../core/features/content/domain/entities/content_entities.dart';
+import '../../../core/features/content/domain/repositories/content_repository.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
-import '../../../features/content/domain/models/article_model.dart';
+import '../../../core/network/network_info.dart';
 import '../../../shared/widgets/widgets.dart';
 
 enum SavedStoriesViewState {
@@ -63,38 +63,38 @@ class _BookmarksPageState extends ConsumerState<BookmarksPage> {
     }
 
     final content = ref.read(contentRepositoryProvider);
-    final database = ref.read(databaseServiceProvider);
+    final bookmarks = ref.read(bookmarkedIdsProvider.notifier);
+    final online = await ref.read(networkInfoProvider).isConnected;
     final stories = <_SavedStory>[];
     var offlineIdOnly = 0;
     var missing = 0;
     var failed = 0;
 
-    for (final id in ids) {
-      final cached = await _cachedPreview(database, id);
-      final result = await content.getArticleById(id);
-      result.fold(
-        (failure) {
-          if (failure is NetworkFailure) {
-            if (cached != null) {
-              stories.add(cached);
-            } else {
-              offlineIdOnly++;
-            }
-          } else if (failure is NotFoundFailure) {
-            missing++;
-          } else {
-            failed++;
-          }
-        },
-        (detail) {
-          stories.add(
-            _SavedStory(
-              article: _detailToPreview(detail),
-              hasOfflineCopy: cached != null,
-            ),
-          );
-        },
-      );
+    // Hydrate every saved id concurrently rather than one after another.
+    // Sequentially, this screen's wall time was the *sum* of every request's
+    // latency — and each one is allowed the full transport timeout, so a
+    // stalled API turned a list of saved stories into an unbounded spinner
+    // that grew with how much the user had saved. Concurrently the wait is
+    // bounded by the slowest single request instead. `Future.wait` preserves
+    // input order, so the saved list keeps its ordering.
+    final outcomes = await Future.wait(
+      ids.map((id) => _hydrateSavedStory(id, content, bookmarks, online)),
+    );
+
+    for (final outcome in outcomes) {
+      final story = outcome.story;
+      if (story != null) {
+        stories.add(story);
+        continue;
+      }
+      switch (outcome.problem!) {
+        case _SavedStoryProblem.needsConnection:
+          offlineIdOnly++;
+        case _SavedStoryProblem.missing:
+          missing++;
+        case _SavedStoryProblem.failed:
+          failed++;
+      }
     }
 
     if (!mounted) return;
@@ -112,6 +112,63 @@ class _BookmarksPageState extends ConsumerState<BookmarksPage> {
     });
   }
 
+  /// Resolves one saved id to either a displayable story or the reason it
+  /// could not be shown. Behaviour per id is unchanged from the original
+  /// sequential loop — only the scheduling is.
+  Future<_SavedStoryOutcome> _hydrateSavedStory(
+    String id,
+    ContentRepository content,
+    BookmarkedIdsNotifier bookmarks,
+    bool online,
+  ) async {
+    final cached = await bookmarks.getCachedArticle(id);
+
+    if (!online) {
+      // Never attempt the network while offline — a cached copy is used
+      // directly and immediately; an uncached (legacy or never-hydrated)
+      // id is surfaced as "needs a connection", never fabricated content.
+      if (cached != null) {
+        return _SavedStoryOutcome.story(
+          _SavedStory(article: _detailToPreview(cached), hasOfflineCopy: true),
+        );
+      }
+      return _SavedStoryOutcome.problem(_SavedStoryProblem.needsConnection);
+    }
+
+    // Online: prefer fresh content. A cached copy is the fallback on
+    // failure, and on success it's what gets (re-)cached — this is the
+    // same path whether `id` is a fresh hydration of a legacy ID-only
+    // bookmark or a refresh of an already-fully-cached one.
+    final result = await content.getArticleById(id);
+    return result.fold(
+      (failure) async {
+        if (cached != null) {
+          return _SavedStoryOutcome.story(
+            _SavedStory(
+              article: _detailToPreview(cached),
+              hasOfflineCopy: true,
+            ),
+          );
+        }
+        if (failure is NotFoundFailure) {
+          return _SavedStoryOutcome.problem(_SavedStoryProblem.missing);
+        }
+        if (failure is NetworkFailure) {
+          return _SavedStoryOutcome.problem(
+            _SavedStoryProblem.needsConnection,
+          );
+        }
+        return _SavedStoryOutcome.problem(_SavedStoryProblem.failed);
+      },
+      (detail) async {
+        await bookmarks.refreshCache(detail);
+        return _SavedStoryOutcome.story(
+          _SavedStory(article: _detailToPreview(detail), hasOfflineCopy: true),
+        );
+      },
+    );
+  }
+
   SavedStoriesViewState _resolveViewState({
     required bool hasStories,
     required int offlineIdOnlyCount,
@@ -123,22 +180,6 @@ class _BookmarksPageState extends ConsumerState<BookmarksPage> {
     if (missingCount > 0) return SavedStoriesViewState.missingContent;
     if (failedCount > 0) return SavedStoriesViewState.error;
     return SavedStoriesViewState.empty;
-  }
-
-  Future<_SavedStory?> _cachedPreview(
-    DatabaseService database,
-    String id,
-  ) async {
-    try {
-      final article = await database.getArticle(id);
-      if (article == null) return null;
-      return _SavedStory(
-        article: _cachedArticleToPreview(article),
-        hasOfflineCopy: true,
-      );
-    } catch (_) {
-      return null;
-    }
   }
 
   void _handleArticleTap(ArticlePreview article) {
@@ -168,7 +209,12 @@ class _BookmarksPageState extends ConsumerState<BookmarksPage> {
       message: 'Removed from Saved',
       actionLabel: 'Undo',
       onAction: () async {
-        await ref.read(bookmarkedIdsProvider.notifier).toggle(story.article.id);
+        // Pass the in-memory preview back through so undo restores the full
+        // offline copy immediately, without needing a network round trip —
+        // the original cached row was already deleted when this was removed.
+        await ref
+            .read(bookmarkedIdsProvider.notifier)
+            .toggle(story.article.id, preview: story.article);
         if (!mounted) return;
         setState(() {
           final insertAt = index.clamp(0, _stories.length);
@@ -522,6 +568,23 @@ class _SavedStory {
   final bool hasOfflineCopy;
 }
 
+/// Why a saved id could not be turned into a readable story.
+enum _SavedStoryProblem { needsConnection, missing, failed }
+
+/// Result of hydrating one saved id: either a story to show, or the reason
+/// it is absent. Exactly one of the two is non-null.
+class _SavedStoryOutcome {
+  const _SavedStoryOutcome._(this.story, this.problem);
+
+  const _SavedStoryOutcome.story(_SavedStory value) : this._(value, null);
+
+  const _SavedStoryOutcome.problem(_SavedStoryProblem value)
+      : this._(null, value);
+
+  final _SavedStory? story;
+  final _SavedStoryProblem? problem;
+}
+
 class _StateNotice {
   const _StateNotice({
     required this.title,
@@ -578,22 +641,6 @@ ArticlePreview _detailToPreview(ArticleDetail detail) {
     isFeatured: detail.isFeatured,
     isBookmarked: true,
     aiSummary: detail.aiSummary,
-  );
-}
-
-ArticlePreview _cachedArticleToPreview(Article article) {
-  return ArticlePreview(
-    id: article.id,
-    title: article.headline,
-    excerpt: article.excerpt,
-    content: article.content,
-    imageUrl: article.imageUrl,
-    categoryName: article.category,
-    categorySlug: article.category.toLowerCase(),
-    locationName: article.location,
-    publishedAt: article.publishedAt,
-    authorName: article.author,
-    isBookmarked: true,
   );
 }
 

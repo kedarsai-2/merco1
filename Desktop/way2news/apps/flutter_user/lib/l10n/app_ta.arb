@@ -710,6 +710,12 @@
   "feedReactionRemoved": "எதிர்வினை அகற்றப்பட்டது",
   "feedActionClose": "மூடு",
   "feedActionBookmark": "புக்மார்க்",
+  "feedNotInterestedAction": "ஆர்வமில்லை",
+  "feedNotInterestedSubtitle": "இந்த கதையை உங்கள் ஃபீடிலிருந்து மறை",
+  "feedStoryHidden": "கதை மறைக்கப்பட்டது",
+  "a11yNotInterested": "ஆர்வமில்லை என்று குறிக்கவும்",
+  "feedMoreActionsSemantic": "மேலும் செயல்கள்",
+  
   "feedActionRemoveBookmark": "புக்மார்க்கை அகற்று",
   "feedActionSaveOffline": "ஆஃப்லைனில் படிக்க சேமி",
   "feedActionRemoveSaved": "சேமித்தவற்றிலிருந்து அகற்று",

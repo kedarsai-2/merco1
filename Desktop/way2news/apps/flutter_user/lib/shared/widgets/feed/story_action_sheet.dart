@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/design_system/design_tokens.dart';
+import '../../../core/design_system/app_icons.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Modal bottom sheet with story action options.
 /// Fully theme-aware — adapts to light/dark mode.
@@ -10,6 +12,7 @@ class StoryActionSheet {
     required BuildContext context,
     required VoidCallback onBookmark,
     required bool isBookmarked,
+    VoidCallback? onHide,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -18,6 +21,7 @@ class StoryActionSheet {
       builder: (ctx) => _SheetContent(
         onBookmark: onBookmark,
         isBookmarked: isBookmarked,
+        onHide: onHide,
       ),
     );
   }
@@ -27,13 +31,16 @@ class _SheetContent extends StatelessWidget {
   const _SheetContent({
     required this.onBookmark,
     required this.isBookmarked,
+    this.onHide,
   });
 
   final VoidCallback onBookmark;
   final bool isBookmarked;
+  final VoidCallback? onHide;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surface =
         isDark ? AppColors.surfaceDarkRaised : AppColors.surfaceRaised;
@@ -61,7 +68,7 @@ class _SheetContent extends StatelessWidget {
             children: [
               IconButton(
                 icon: Icon(Icons.close, color: onSurfaceMuted),
-                tooltip: 'Close',
+                tooltip: l10n.feedActionClose,
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -70,14 +77,31 @@ class _SheetContent extends StatelessWidget {
           _OptionTile(
             icon: isBookmarked ? Icons.bookmark : Icons.bookmark_border_rounded,
             iconColor: AppColors.brand,
-            title: isBookmarked ? 'Remove Bookmark' : 'Bookmark',
-            subtitle:
-                isBookmarked ? 'Remove from saved' : 'Save to read offline',
+            title: isBookmarked
+                ? l10n.feedActionRemoveBookmark
+                : l10n.feedActionBookmark,
+            subtitle: isBookmarked
+                ? l10n.feedActionRemoveSaved
+                : l10n.feedActionSaveOffline,
+            semanticLabel:
+                isBookmarked ? l10n.feedRemoveSemantic : l10n.feedSaveSemantic,
             onTap: () {
               Navigator.pop(context);
               onBookmark();
             },
           ),
+          if (onHide != null)
+            _OptionTile(
+              icon: AppIcons.notInterested,
+              iconColor: AppColors.onSurfaceMuted,
+              title: l10n.feedNotInterestedAction,
+              subtitle: l10n.feedNotInterestedSubtitle,
+              semanticLabel: l10n.a11yNotInterested,
+              onTap: () {
+                Navigator.pop(context);
+                onHide!();
+              },
+            ),
         ],
       ),
     );
@@ -90,6 +114,7 @@ class _OptionTile extends StatelessWidget {
     required this.iconColor,
     required this.title,
     required this.subtitle,
+    required this.semanticLabel,
     required this.onTap,
   });
 
@@ -97,6 +122,7 @@ class _OptionTile extends StatelessWidget {
   final Color iconColor;
   final String title;
   final String subtitle;
+  final String semanticLabel;
   final VoidCallback onTap;
 
   @override
@@ -107,47 +133,52 @@ class _OptionTile extends StatelessWidget {
         ? AppColors.onSurfaceDarkSecondary
         : AppColors.onSurfaceSecondary;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.base,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AppRadius.md),
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.base,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Icon(icon, color: iconColor, size: 22),
               ),
-              child: Icon(icon, color: iconColor, size: 22),
-            ),
-            const SizedBox(width: AppSpacing.base),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: AppTextStyles.labelLarge.copyWith(
-                      color: onSurface,
+              const SizedBox(width: AppSpacing.base),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppTextStyles.labelLarge.copyWith(
+                        color: onSurface,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: onSurfaceSecondary,
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: onSurfaceSecondary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

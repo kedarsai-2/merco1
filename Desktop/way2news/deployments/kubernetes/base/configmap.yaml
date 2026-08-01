@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: way2news-config
+  namespace: way2news
+data:
+  NODE_ENV: "production"
+  LOG_LEVEL: "warn"
+  RATE_LIMIT_WINDOW_MS: "60000"
+  RATE_LIMIT_MAX: "100"
+  POSTGRES_PORT: "5432"
+  KAFKA_CLIENT_ID: "way2news-prod"
+  KAFKA_TOPIC_PREFIX: "way2news"

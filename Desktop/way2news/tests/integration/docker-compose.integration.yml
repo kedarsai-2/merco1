@@ -1,0 +1,125 @@
+# Integration test overrides for docker-compose.prod.yml
+# Starts postgres + only the services under test (faster boot).
+# Usage:
+#   docker compose -f docker-compose.prod.yml -f tests/integration/docker-compose.integration.yml up postgres content-service feed-service user-service auth-service -d
+#   docker compose -f docker-compose.prod.yml -f tests/integration/docker-compose.integration.yml up --abort-on-container-exit
+version: '3.8'
+
+x-it-env: &it-env
+  NODE_ENV: test
+  CORS_ORIGIN: http://localhost:5173
+  JWT_SECRET: way2news-local-docker-jwt-secret-key-min-32-chars
+  JWT_ISSUER: way2news-auth
+  JWT_AUDIENCE: way2news-api
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: 5432
+  POSTGRES_DB: way2news_test
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_POOL_MAX: 5
+
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: way2news_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_it_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d way2news_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-service:
+    environment:
+      <<: *it-env
+      AUTH_SERVICE_PORT: 3000
+      AUTH_ACCESS_TOKEN_TTL: 900
+      AUTH_REFRESH_TOKEN_TTL: 1209600
+      AUTH_ISSUER: way2news-auth
+      AUTH_AUDIENCE: way2news-api
+      AUTH_ADMIN_EMAIL: admin@way2news.local
+      AUTH_ADMIN_PASSWORD: Way2News@Admin2026!
+      AUTH_SERVICE_CLIENT_SECRET: way2news-auth-client-secret-local
+      HEALTH_URL: http://localhost:3000/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3000/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    ports:
+      - "3000:3000"
+
+  user-service:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    environment:
+      <<: *it-env
+      USER_SERVICE_PORT: 3001
+      USER_SERVICE_AUTO_MIGRATE: "true"
+      SERVICE_VERSION: test
+      OTP_TEST_MODE: "true"
+      OTP_TEST_CODE: "123456"
+      OTP_TEST_EMAIL_SUFFIX: "@integration.way2news.test"
+      HEALTH_URL: http://localhost:3001/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3001/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    ports:
+      - "3001:3001"
+
+  content-service:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+    environment:
+      <<: *it-env
+      CONTENT_SERVICE_PORT: 3002
+      CONTENT_SERVICE_AUTO_MIGRATE: "true"
+      SERVICE_VERSION: test
+      HEALTH_URL: http://localhost:3002/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3002/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    ports:
+      - "3002:3002"
+
+  feed-service:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *it-env
+      FEED_SERVICE_PORT: 3003
+      FEED_SERVICE_AUTO_MIGRATE: "true"
+      SERVICE_VERSION: test
+      HEALTH_URL: http://localhost:3003/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3003/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    ports:
+      - "3003:3003"
+
+volumes:
+  postgres_it_data:

@@ -1,0 +1,1978 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Way2News API Gateway (v1)",
+    "version": "0.1.0",
+    "description": "OpenAPI inventory generated from NestJS controllers + nginx gateway routes as of 2026-07-25. Base path is /v1 via api-gateway :8081. Monetization paths exist on monetization-service but nginx currently returns 404 for public exposure."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081/v1",
+      "description": "Local docker api-gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "auth-service"
+    },
+    {
+      "name": "user-service"
+    },
+    {
+      "name": "content-service"
+    },
+    {
+      "name": "feed-service"
+    },
+    {
+      "name": "notification-service"
+    },
+    {
+      "name": "analytics-service"
+    },
+    {
+      "name": "monetization-service"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Gateway health (static ok)",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/auth/token": {
+      "post": {
+        "tags": [
+          "auth-service"
+        ],
+        "summary": "Issue admin/service/refresh tokens",
+        "responses": {
+          "200": {
+            "description": "Token response"
+          }
+        }
+      }
+    },
+    "/auth/introspect": {
+      "post": {
+        "tags": [
+          "auth-service"
+        ],
+        "summary": "Introspect token",
+        "responses": {
+          "200": {
+            "description": "Introspection result"
+          }
+        }
+      }
+    },
+    "/.well-known/jwks.json": {
+      "get": {
+        "tags": [
+          "auth-service"
+        ],
+        "summary": "JWKS",
+        "responses": {
+          "200": {
+            "description": "JWKS document"
+          }
+        }
+      }
+    },
+    "/auth/otp/send": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Send email OTP",
+        "responses": {
+          "200": {
+            "description": "OTP sent"
+          }
+        }
+      }
+    },
+    "/auth/otp/verify": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Verify OTP and issue user JWTs",
+        "responses": {
+          "200": {
+            "description": "Access + refresh tokens"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Refresh access token",
+        "responses": {
+          "200": {
+            "description": "New tokens"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Logout / invalidate session",
+        "responses": {
+          "200": {
+            "description": "Logged out"
+          }
+        }
+      }
+    },
+    "/users/me": {
+      "get": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Current user profile",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Update current user",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated user"
+          }
+        }
+      }
+    },
+    "/users/me/history": {
+      "get": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Reading history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History list"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Record read history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recorded"
+          }
+        }
+      }
+    },
+    "/users/me/bookmarks": {
+      "get": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "List bookmarks",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bookmarks"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Add bookmark",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/users/me/bookmarks/{articleId}": {
+      "delete": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Remove bookmark",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted"
+          }
+        }
+      }
+    },
+    "/users/me/device-tokens": {
+      "get": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "List device push tokens",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tokens"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Register device push token",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Registered"
+          }
+        }
+      }
+    },
+    "/users/me/device-tokens/unregister": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Unregister device push token",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unregistered"
+          }
+        }
+      }
+    },
+    "/articles": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List articles (anon limited to published)",
+        "responses": {
+          "200": {
+            "description": "Article list"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "pending_review",
+                "published",
+                "archived"
+              ]
+            }
+          },
+          {
+            "name": "authorId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "regionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/LanguagesParam"
+          },
+          {
+            "name": "interests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CursorParam"
+          },
+          {
+            "$ref": "#/components/parameters/LimitParam"
+          }
+        ],
+        "description": "Anonymous callers are limited to status=published. Results always exclude soft-deleted and future-scheduled articles regardless of the status filter."
+      },
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Create article",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/articles/{id}": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Get article by id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Article"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Update article",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated"
+          }
+        }
+      }
+    },
+    "/articles/{id}/publish": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Publish article",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published"
+          }
+        },
+        "description": "Direct publish \u2014 moves article to `published` status from any non-published state. For standard workflow use POST /articles/{id}/approve instead. Roles: editor, admin, super_admin."
+      }
+    },
+    "/articles/{id}/submit-review": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Submit article for editor review",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Submitted"
+          }
+        },
+        "description": "Submit article for editorial review. Valid from: `draft`, `changes_requested`, `unpublished`. Roles: reporter, editor, admin."
+      }
+    },
+    "/articles/{articleId}/comments": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List comments",
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comments"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Add comment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List categories",
+        "description": "Real, DB-backed categories with UUID ids matching articles.category_id. Not a hardcoded sample.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Categories"
+          }
+        }
+      }
+    },
+    "/districts": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List districts",
+        "description": "Real, DB-backed regions with UUID ids matching articles.region_id. Not a hardcoded sample. A \"district\" is a `regions` row.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Filter to districts within one state (matches the `id` returned by GET /states, case-insensitively against the state name).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Districts"
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Search published articles",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Results"
+          }
+        }
+      }
+    },
+    "/search/suggestions": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Search suggestions",
+        "responses": {
+          "200": {
+            "description": "Suggestions"
+          }
+        }
+      }
+    },
+    "/media/presign": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Presign media upload",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Presign payload"
+          }
+        }
+      }
+    },
+    "/media/upload/{assetId}": {
+      "put": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Upload media bytes",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uploaded"
+          }
+        }
+      }
+    },
+    "/media/confirm": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Confirm media upload",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Confirmed"
+          }
+        }
+      }
+    },
+    "/assignments": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List assignments",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assignments"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Create assignment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/assignments/{id}/accept": {
+      "patch": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Accept assignment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/assignments/{id}/decline": {
+      "patch": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Decline assignment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Declined"
+          }
+        }
+      }
+    },
+    "/feed": {
+      "get": {
+        "tags": [
+          "feed-service"
+        ],
+        "summary": "Feed (personalized / district / state / category / followed / video)",
+        "description": "userId is never accepted as input \u2014 it is derived from the bearer token when present (see security), never from the caller. Omitting the Authorization header returns a safe, non-personalized guest feed rather than an error. feedType=followed requires authentication and a non-empty interests filter; feedType=district/state/category require the matching regionId-or-district/state/categoryId filter. Results exclude soft-deleted content, unpublished/future-scheduled content, and (when authenticated) articles the caller has hidden.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "parameters": [
+          {
+            "name": "feedType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "personalized",
+                "district",
+                "state",
+                "category",
+                "followed",
+                "video"
+              ],
+              "default": "personalized"
+            }
+          },
+          {
+            "name": "regionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/LanguagesParam"
+          },
+          {
+            "name": "interests",
+            "in": "query",
+            "description": "Comma-separated category slugs. Also the filter used by feedType=followed.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CursorParam"
+          },
+          {
+            "$ref": "#/components/parameters/LimitParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed page: { articles: FeedArticle[], nextCursor: string | null }"
+          },
+          "400": {
+            "description": "Invalid cursor, or missing required filter for the requested feedType"
+          }
+        }
+      }
+    },
+    "/feed/read": {
+      "post": {
+        "tags": [
+          "feed-service"
+        ],
+        "summary": "Record an article read (backward-compatible alias \u2014 see /users/me/history)",
+        "description": "userId is derived from the bearer token, never accepted as input. Writes to the same canonical read-history store as POST /users/me/history and publishes the same user.read_article event; the two endpoints are interchangeable.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recorded"
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "tags": [
+          "notification-service"
+        ],
+        "summary": "List notifications",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notifications"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notification-service"
+        ],
+        "summary": "Create notification",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/events/article-published": {
+      "post": {
+        "tags": [
+          "notification-service"
+        ],
+        "summary": "Internal article-published event",
+        "responses": {
+          "200": {
+            "description": "Queued / broadcast"
+          }
+        }
+      }
+    },
+    "/ws": {
+      "get": {
+        "tags": [
+          "notification-service"
+        ],
+        "summary": "WebSocket upgrade for realtime (breaking news)",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols"
+          }
+        }
+      }
+    },
+    "/analytics/dashboard": {
+      "get": {
+        "tags": [
+          "analytics-service"
+        ],
+        "summary": "Analytics dashboard (analyst|admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard"
+          }
+        }
+      }
+    },
+    "/events/user-read-article": {
+      "post": {
+        "tags": [
+          "analytics-service"
+        ],
+        "summary": "Ingest user-read event",
+        "responses": {
+          "200": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/events/notification-sent": {
+      "post": {
+        "tags": [
+          "analytics-service"
+        ],
+        "summary": "Ingest notification-sent event",
+        "responses": {
+          "200": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/events/article-published-processed": {
+      "post": {
+        "tags": [
+          "analytics-service"
+        ],
+        "summary": "Ingest article-published-processed event",
+        "responses": {
+          "200": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/plans": {
+      "get": {
+        "tags": [
+          "monetization-service"
+        ],
+        "summary": "List subscription plans (gateway returns 404 until approved)",
+        "responses": {
+          "200": {
+            "description": "Plans (direct service)"
+          },
+          "404": {
+            "description": "Blocked at gateway"
+          }
+        }
+      }
+    },
+    "/subscriptions": {
+      "get": {
+        "tags": [
+          "monetization-service"
+        ],
+        "summary": "List subscriptions (gateway 404)",
+        "responses": {
+          "404": {
+            "description": "Blocked at gateway"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "monetization-service"
+        ],
+        "summary": "Create subscription (gateway 404)",
+        "responses": {
+          "404": {
+            "description": "Blocked at gateway"
+          }
+        }
+      }
+    },
+    "/payments": {
+      "post": {
+        "tags": [
+          "monetization-service"
+        ],
+        "summary": "Record payment (gateway 404)",
+        "responses": {
+          "404": {
+            "description": "Blocked at gateway"
+          }
+        }
+      }
+    },
+    "/feed/trending": {
+      "get": {
+        "tags": [
+          "feed-service"
+        ],
+        "summary": "Trending feed \u2014 engagement-ranked (views/likes/comments), recency-decayed",
+        "description": "Not personalized and does not require authentication \u2014 safe to cache publicly.",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LanguagesParam"
+          },
+          {
+            "$ref": "#/components/parameters/CursorParam"
+          },
+          {
+            "$ref": "#/components/parameters/LimitParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed page: { articles: FeedArticle[], nextCursor: string | null }"
+          },
+          "400": {
+            "description": "Invalid cursor"
+          }
+        }
+      }
+    },
+    "/feed/breaking": {
+      "get": {
+        "tags": [
+          "feed-service"
+        ],
+        "summary": "Breaking-news feed \u2014 breaking=true, recency-ordered",
+        "description": "Not personalized and does not require authentication \u2014 safe to cache publicly.",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LanguagesParam"
+          },
+          {
+            "$ref": "#/components/parameters/CursorParam"
+          },
+          {
+            "$ref": "#/components/parameters/LimitParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed page: { articles: FeedArticle[], nextCursor: string | null }"
+          },
+          "400": {
+            "description": "Invalid cursor"
+          }
+        }
+      }
+    },
+    "/states": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "List states",
+        "description": "Derived from the distinct regions.state_province values \u2014 there is no separate states table. Each state's `id` is a stable slug of its name (not a sequential number), safe to use as a filter value.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "States"
+          }
+        }
+      }
+    },
+    "/articles/{id}/reactions": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Like an article",
+        "description": "Idempotent \u2014 liking an already-liked article is a no-op, not an error.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ liked: true }"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Unlike an article",
+        "description": "Idempotent \u2014 unliking a non-liked article is a no-op, not an error.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ liked: false }"
+          }
+        }
+      }
+    },
+    "/articles/{id}/share": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Record that an article was shared",
+        "description": "Best-effort, guest-safe (userId is attached only when a valid bearer token is sent). Publishes an article.shared analytics event.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ recorded: true }"
+          }
+        }
+      }
+    },
+    "/users/me/hidden-articles": {
+      "get": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "List the caller's hidden (\"not interested\") articles",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hidden articles"
+          }
+        }
+      }
+    },
+    "/users/me/hidden-articles/{articleId}": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Hide an article (\"not interested\") \u2014 excluded from all feeds for this user",
+        "description": "Idempotent \u2014 hiding an already-hidden article just re-affirms it (and can update the reason).",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hidden-article record"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Unhide a previously hidden article",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ removed: true }"
+          },
+          "404": {
+            "description": "Article was not hidden"
+          }
+        }
+      }
+    },
+    "/users/me/topics/{slug}": {
+      "post": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Follow a topic (category slug)",
+        "description": "Idempotent. Thin wrapper around the caller's `interests` preferences array \u2014 GET /feed?feedType=followed reads the same field.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated user record"
+          },
+          "400": {
+            "description": "Unknown topic slug"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "user-service"
+        ],
+        "summary": "Unfollow a topic (category slug)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated user record"
+          },
+          "400": {
+            "description": "Unknown topic slug"
+          }
+        }
+      }
+    },
+    "/articles/{id}/approve": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Approve article \u2014 publishes immediately or schedules for future publication",
+        "description": "Transitions the article from `pending_review` to `published` (immediate) or `scheduled` (future). Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scheduledPublishAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "If provided and in the future, schedules the article instead of publishing immediately"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Article approved"
+          },
+          "400": {
+            "description": "Invalid state transition"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/reject": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Reject article with a mandatory reason",
+        "description": "Transitions the article from `pending_review` to `rejected`. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Article rejected"
+          },
+          "400": {
+            "description": "Invalid state transition"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/request-changes": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Request changes from the reporter",
+        "description": "Transitions from `pending_review` to `changes_requested`. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Changes requested"
+          },
+          "400": {
+            "description": "Invalid state transition"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/unpublish": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Unpublish a live article",
+        "description": "Transitions from `published` to `unpublished`. Removes the article from reader feeds and the search index. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Article unpublished"
+          },
+          "400": {
+            "description": "Invalid state transition"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/archive": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Archive an article (terminal state)",
+        "description": "Transitions from `published` or `unpublished` to `archived`. Removes from search index. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Article archived"
+          },
+          "400": {
+            "description": "Invalid state transition"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/assign-editor": {
+      "patch": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Assign an editor to an article",
+        "description": "Sets `assigned_editor_id` on the article. Admins can assign any editor; editors may only self-assign. Logs the action to the editorial audit log.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "editorId"
+                ],
+                "properties": {
+                  "editorId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Editor assigned"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/breaking": {
+      "patch": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Toggle breaking-news designation",
+        "description": "Sets or clears the `breaking` flag on a published article. Setting `breaking: true` re-fires the article-published notification to trigger a breaking-news broadcast. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "breaking"
+                ],
+                "properties": {
+                  "breaking": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Breaking flag updated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found or not published"
+          }
+        }
+      }
+    },
+    "/articles/{id}/corrections": {
+      "post": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Add a published correction to an article",
+        "description": "Snapshots the existing content into `article_correction_history`, applies the updated fields in-place, increments `correction_count`, and re-indexes the article for search. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "summary",
+                  "correctionType"
+                ],
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 2000
+                  },
+                  "correctionType": {
+                    "type": "string",
+                    "enum": [
+                      "factual",
+                      "typo",
+                      "update",
+                      "retraction"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correction applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "article": {
+                      "type": "object"
+                    },
+                    "correction": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found or not published"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Get correction history for an article",
+        "description": "Returns all published corrections in reverse chronological order, each containing the pre-correction content snapshot. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of correction records"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/articles/{id}/editorial-log": {
+      "get": {
+        "tags": [
+          "content-service"
+        ],
+        "summary": "Get immutable editorial audit log for an article",
+        "description": "Returns all editorial actions (state transitions, assignments, corrections) in reverse chronological order. Roles: editor, admin, super_admin.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of editorial log entries"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "CursorParam": {
+        "name": "cursor",
+        "in": "query",
+        "description": "Opaque pagination token from a previous response's `nextCursor`. Clients must treat it as an opaque string \u2014 do not construct, parse, or persist its internal shape (it is a base64url-encoded, signed-in-spirit keyset position: a ranking score/timestamp plus a row id tie-breaker). A malformed cursor returns 400. Ordering is deterministic across pages (ties are broken by row id), so paging through a feed/list never skips or repeats a row even when many rows share the same timestamp or score.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "LimitParam": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "LanguagesParam": {
+        "name": "languages",
+        "in": "query",
+        "description": "Comma-separated ISO language codes, e.g. \"en,te\".",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

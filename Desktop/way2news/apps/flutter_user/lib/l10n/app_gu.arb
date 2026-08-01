@@ -710,6 +710,12 @@
   "feedReactionRemoved": "પ્રતિક્રિયા દૂર થઈ",
   "feedActionClose": "બંધ",
   "feedActionBookmark": "બુકમાર્ક",
+  "feedNotInterestedAction": "રસ નથી",
+  "feedNotInterestedSubtitle": "આ સ્ટોરીને તમારા ફીડમાંથી છુપાવો",
+  "feedStoryHidden": "સ્ટોરી છુપાવવામાં આવી",
+  "a11yNotInterested": "રસ નથી તરીકે ચિહ્નિત કરો",
+  "feedMoreActionsSemantic": "વધુ વિકલ્પો",
+  
   "feedActionRemoveBookmark": "બુકમાર્ક કાઢો",
   "feedActionSaveOffline": "ઓફ્લાઈન વાંચવા સાચવો",
   "feedActionRemoveSaved": "સાચવેલ માંથી કાઢો",

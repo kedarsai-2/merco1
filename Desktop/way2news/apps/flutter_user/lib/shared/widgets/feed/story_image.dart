@@ -133,45 +133,48 @@ class _StoryImageFallback extends StatelessWidget {
         borderRadius: AppRadius.card,
       ),
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: AppColors.categoryContainerOf(
-                    context,
-                    article.categorySlug,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: AppColors.categoryContainerOf(
+                      context,
+                      article.categorySlug,
+                    ),
+                    shape: BoxShape.circle,
                   ),
-                  shape: BoxShape.circle,
+                  child: Icon(
+                    _categoryIcon(article.categorySlug),
+                    color: categoryColor,
+                    size: 34,
+                  ),
                 ),
-                child: Icon(
-                  _categoryIcon(article.categorySlug),
-                  color: categoryColor,
-                  size: 34,
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.metadata.copyWith(
+                    color: colors.textMuted,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: AppTypography.metadata.copyWith(
-                  color: colors.textMuted,
-                  fontWeight: FontWeight.w700,
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  article.categoryName,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.sectionTitle.copyWith(
+                    color: colors.textPrimary,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                article.categoryName,
-                textAlign: TextAlign.center,
-                style: AppTypography.sectionTitle.copyWith(
-                  color: colors.textPrimary,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

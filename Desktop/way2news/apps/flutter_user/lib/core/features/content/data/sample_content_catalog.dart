@@ -258,6 +258,7 @@ abstract final class SampleContentCatalog {
       isBookmarked: isBookmarked,
       likeCount: article.likeCount,
       commentCount: article.commentCount,
+      isLiked: article.isLiked,
       aiSummary: article.aiSummary,
     );
   }

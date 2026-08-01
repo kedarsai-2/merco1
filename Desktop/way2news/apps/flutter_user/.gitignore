@@ -43,3 +43,30 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Signing material — never commit. (android/.gitignore also covers
+# key.properties and keystores; repeated here so a keystore dropped anywhere
+# under apps/flutter_user is still ignored.)
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.mobileprovision
+ios/Runner/ExportOptions.plist
+
+# Firebase platform config — provisioned per environment from the Firebase
+# console, not from source control.
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
+
+# Release/evidence archives — build outputs, not sources.
+*.tar.gz
+*.zip
+*.apk
+*.aab
+*.ipa

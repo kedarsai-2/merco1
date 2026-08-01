@@ -710,6 +710,12 @@
   "feedReactionRemoved": "প্রতিক্রিয়া সরানো হয়েছে",
   "feedActionClose": "বন্ধ করুন",
   "feedActionBookmark": "বুকমার্ক",
+  "feedNotInterestedAction": "আগ্রহী নই",
+  "feedNotInterestedSubtitle": "এই খবরটি আপনার ফিড থেকে লুকান",
+  "feedStoryHidden": "খবর লুকানো হয়েছে",
+  "a11yNotInterested": "আগ্রহী নই হিসেবে চিহ্নিত করুন",
+  "feedMoreActionsSemantic": "আরও বিকল্প",
+  
   "feedActionRemoveBookmark": "বুকমার্ক সরান",
   "feedActionSaveOffline": "অফলাইনে পড়তে সংরক্ষণ করুন",
   "feedActionRemoveSaved": "সংরক্ষিত থেকে সরান",

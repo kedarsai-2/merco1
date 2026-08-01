@@ -1687,4 +1687,20 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'അഭിപ്രായം';
+
+  @override
+  String get feedNotInterestedAction => 'താൽപ്പര്യമില്ല';
+
+  @override
+  String get feedNotInterestedSubtitle =>
+      'ഈ വാർത്ത നിങ്ങളുടെ ഫീഡിൽ നിന്ന് മറയ്ക്കുക';
+
+  @override
+  String get feedStoryHidden => 'വാർത്ത മറഞ്ഞു';
+
+  @override
+  String get a11yNotInterested => 'താൽപ്പര്യമില്ല എന്ന് അടയാളപ്പെടുത്തുക';
+
+  @override
+  String get feedMoreActionsSemantic => 'കൂടുതൽ പ്രവർത്തനങ്ങൾ';
 }

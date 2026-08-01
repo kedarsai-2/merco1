@@ -26,7 +26,6 @@ final dioProvider = Provider<Dio>((ref) {
     AuthInterceptor(tokenStorage.getAccessToken),
     RefreshTokenInterceptor(
       refreshTokenProvider: tokenStorage.getRefreshToken,
-      userIdProvider: tokenStorage.getUserId,
       saveTokens: (access, refresh) => tokenStorage.saveTokens(
         accessToken: access,
         refreshToken: refresh,

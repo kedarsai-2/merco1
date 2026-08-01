@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,7 +7,9 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/constants/api_constants.dart';
 import '../../../core/design_system/design_system.dart';
+import '../../../core/error/failure_user_message.dart';
 import '../../../core/features/content/domain/entities/content_entities.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
 import '../../../core/storage/storage_providers.dart';
@@ -128,6 +132,14 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
                     label: 'Open source link',
                   ),
                 ),
+              if (_hasText(article.sourceName))
+                PopupMenuItem(
+                  value: _ArticleMenuAction.muteSource,
+                  child: _MenuRow(
+                    icon: Icons.volume_off_outlined,
+                    label: 'Mute source: ${article.sourceName!.trim()}',
+                  ),
+                ),
               const PopupMenuItem(
                 value: _ArticleMenuAction.report,
                 child: _MenuRow(
@@ -159,6 +171,9 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
                   : () => _confirmOpenSource(article),
             ),
           ),
+          SliverToBoxAdapter(
+            child: _RelatedStories(articleId: article.id),
+          ),
         ],
       ),
     );
@@ -189,15 +204,30 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
         context.push('/comments/${widget.articleId}');
       case _ArticleMenuAction.source:
         await _confirmOpenSource(article);
+      case _ArticleMenuAction.muteSource:
+        await _muteSource(article);
       case _ArticleMenuAction.report:
         await _showReportDialog(article);
     }
   }
 
+  Future<void> _muteSource(ArticleDetail article) async {
+    final source = article.sourceName?.trim();
+    if (source == null || source.isEmpty) return;
+    await ref.read(mutedSourcesProvider.notifier).mute(source);
+    if (!mounted) return;
+    AppSnackbar.show(
+      context,
+      message: 'Muted "$source". Stories from this source are hidden.',
+      type: AppSnackbarType.success,
+    );
+  }
+
   void _shareArticle(ArticleDetail article) {
-    final url =
-        'https://way2news.com/article/${Uri.encodeComponent(article.id)}';
+    final url = ApiConstants.articleShareUrl(article.id);
     Share.share('${article.title}\n\n$url', subject: article.title);
+    unawaited(
+        ref.read(contentRepositoryProvider).recordArticleShare(article.id));
   }
 
   Future<void> _showReportDialog(ArticleDetail article) async {
@@ -229,10 +259,17 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
       },
     );
     if (!mounted || reason == null) return;
-    AppSnackbar.show(
-      context,
-      message: l10n.articleReportConfirm(reason),
-      type: AppSnackbarType.info,
+    final result = await ref
+        .read(contentRepositoryProvider)
+        .reportArticle(article.id, reason);
+    if (!mounted) return;
+    result.fold(
+      (failure) => AppSnackbar.error(context, failure.userMessage),
+      (_) => AppSnackbar.show(
+        context,
+        message: l10n.articleReportConfirm(reason),
+        type: AppSnackbarType.success,
+      ),
     );
   }
 
@@ -364,6 +401,10 @@ class _ArticleReader extends StatelessWidget {
               _MetadataBlock(article: article),
               const SizedBox(height: AppSpacing.lg),
               _HeroMedia(article: article),
+              if (_validHttpUri(article.audioUrl) != null) ...[
+                const SizedBox(height: AppSpacing.lg),
+                _AudioPlayer(url: article.audioUrl!.trim()),
+              ],
               const SizedBox(height: AppSpacing.xl),
               _InlineActions(
                 isBookmarked: isBookmarked,
@@ -390,6 +431,10 @@ class _ArticleReader extends StatelessWidget {
                   locale: locale,
                   readingScale: readingScale,
                 ),
+              if (article.corrections?.isNotEmpty ?? false) ...[
+                const SizedBox(height: AppSpacing.xl),
+                _CorrectionsCard(corrections: article.corrections!),
+              ],
             ],
           ),
         ),
@@ -869,7 +914,230 @@ class _ApiUnavailableBanner extends StatelessWidget {
   }
 }
 
-enum _ArticleMenuAction { share, comments, source, report }
+class _AudioPlayer extends ConsumerWidget {
+  const _AudioPlayer({required this.url});
+
+  final String url;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = AppColors.semanticOf(context);
+    return Container(
+      padding: AppSpacing.cardPadding,
+      decoration: BoxDecoration(
+        color: colors.surfaceSubtle,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: colors.divider),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.headphones_rounded, color: colors.primary),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              'Listen to this story',
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.onSurfaceOf(context),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          OutlinedButton.icon(
+            onPressed: () => _play(context, ref),
+            icon: const Icon(Icons.play_arrow_rounded, size: 20),
+            label: const Text('Play'),
+            style: OutlinedButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _play(BuildContext context, WidgetRef ref) async {
+    final uri = _validHttpUri(url);
+    if (uri == null) return;
+    final opened = await ref.read(articleSourceLauncherProvider)(uri);
+    if (!context.mounted || opened) return;
+    AppSnackbar.error(context, 'Could not play audio for this story.');
+  }
+}
+
+class _CorrectionsCard extends StatelessWidget {
+  const _CorrectionsCard({required this.corrections});
+
+  final List<ArticleCorrection> corrections;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: AppSpacing.cardPadding,
+      decoration: BoxDecoration(
+        color: AppColors.warningLight,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.warning),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.edit_note_rounded,
+                  size: 20, color: AppColors.warningDark),
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                'Corrections',
+                style: AppTextStyles.titleMedium.copyWith(
+                  color: AppColors.warningDark,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          for (final correction in corrections) ...[
+            Text(
+              correction.correctionText,
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.onSurfaceOf(context),
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              _formatDate(correction.correctedAt),
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.onSurfaceMutedOf(context),
+              ),
+            ),
+            if (correction != corrections.last)
+              const SizedBox(height: AppSpacing.md),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _RelatedStories extends ConsumerWidget {
+  const _RelatedStories({required this.articleId});
+
+  final String articleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final related = ref.watch(relatedArticlesProvider(articleId));
+    return related.maybeWhen(
+      data: (articles) {
+        if (articles.isEmpty) return const SizedBox.shrink();
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.base,
+                0,
+                AppSpacing.base,
+                AppSpacing.xxxl,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Related stories',
+                    style: AppTextStyles.sectionHeadline.copyWith(
+                      color: AppColors.onSurfaceOf(context),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  for (final article in articles)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: _RelatedStoryTile(article: article),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      orElse: () => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _RelatedStoryTile extends StatelessWidget {
+  const _RelatedStoryTile({required this.article});
+
+  final ArticlePreview article;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.semanticOf(context);
+    final imageUri = _validHttpUri(article.imageUrl);
+    return Material(
+      color: colors.surfaceSubtle,
+      borderRadius: AppRadius.card,
+      child: InkWell(
+        borderRadius: AppRadius.card,
+        onTap: () => context.push('/article/${article.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (imageUri != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  child: SizedBox(
+                    width: 72,
+                    height: 72,
+                    child: Image.network(
+                      imageUri.toString(),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const _MediaUnavailable(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_hasText(article.categoryName))
+                      Text(
+                        article.categoryName,
+                        style: AppTextStyles.caption.copyWith(
+                          color: colors.textSecondary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    Text(
+                      article.title,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.onSurfaceOf(context),
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum _ArticleMenuAction { share, comments, source, muteSource, report }
 
 class _MetadataItem {
   const _MetadataItem(this.label, this.value);

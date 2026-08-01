@@ -28,6 +28,7 @@ abstract final class AppIcons {
   static const likeFilled = Icons.favorite_rounded;
   static const textToSpeech = Icons.volume_up_outlined;
   static const more = Icons.more_horiz_rounded;
+  static const notInterested = Icons.visibility_off_rounded;
 
   // Editorial / reporter
   static const edit = Icons.edit_outlined;

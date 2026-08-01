@@ -127,6 +127,7 @@ class PreferencesStorage extends ChangeNotifier {
   static const _langKey = AppConstants.languageKey;
   static const _regionKey = AppConstants.regionIdKey;
   static const _districtKey = 'district';
+  static const _stateKey = 'state';
   static const _onboardingKey = AppConstants.onboardingCompleteKey;
   static const _onboardingResumePathKey = 'onboarding_resume_path';
   static const _lastSyncKey = AppConstants.lastSyncKey;
@@ -193,6 +194,22 @@ class PreferencesStorage extends ChangeNotifier {
       await _prefs.remove(_districtKey);
     } else {
       await _prefs.setString(_districtKey, district);
+      // Every district currently offered in onboarding/settings belongs to
+      // Andhra Pradesh (see district_selection_page.dart) — there is no
+      // multi-state picker yet, so state is derived directly from district
+      // rather than collected separately.
+      await _prefs.setString(_stateKey, 'Andhra Pradesh');
+    }
+    notifyListeners();
+  }
+
+  String? get state => _prefs.getString(_stateKey);
+
+  Future<void> setState(String? state) async {
+    if (state == null) {
+      await _prefs.remove(_stateKey);
+    } else {
+      await _prefs.setString(_stateKey, state);
     }
     notifyListeners();
   }

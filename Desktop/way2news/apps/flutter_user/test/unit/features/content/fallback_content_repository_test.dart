@@ -39,6 +39,11 @@ void main() {
     final repository = FallbackContentRepository(
       ApiContentRepository(dio),
       LocalContentRepository(),
+      // With fallback disabled the read budget tracks the transport receive
+      // timeout (30s), which is deliberately too long to wait for in a unit
+      // test — see fallback_content_repository_timeout_test.dart for why the
+      // production ceiling is no longer the 1.5s sample-swap budget.
+      readTimeout: const Duration(milliseconds: 200),
     );
 
     final read = await repository.getFeedWithFallbackStatus(limit: 3);

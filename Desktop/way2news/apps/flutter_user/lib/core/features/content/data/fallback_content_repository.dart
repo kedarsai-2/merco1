@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../constants/api_constants.dart';
 import '../../../error/failures.dart';
 import '../../../error/typedefs.dart';
 import '../../../../shared/models/article_preview.dart';
@@ -20,13 +21,31 @@ class FallbackContentRepository implements ContentRepository {
     this._api,
     this._local, {
     bool allowSampleFallback = false,
-  }) : _allowSampleFallback = allowSampleFallback;
+    Duration? readTimeout,
+  })  : _allowSampleFallback = allowSampleFallback,
+        _readTimeout = readTimeout ??
+            (allowSampleFallback ? sampleSwapTimeout : liveReadTimeout);
 
   final ApiContentRepository _api;
   final LocalContentRepository _local;
   final bool _allowSampleFallback;
+  final Duration _readTimeout;
 
-  static const Duration _readFallbackTimeout = Duration(milliseconds: 1500);
+  /// How long to wait before *swapping in sample content*. Deliberately
+  /// short: when sample fallback is enabled (integration/demo builds) the
+  /// point is to stop staring at a spinner and show the local catalog fast.
+  static const Duration sampleSwapTimeout = Duration(milliseconds: 1500);
+
+  /// How long a real read may take before it is reported as a timeout.
+  ///
+  /// Must track the transport-level budget (`ApiConstants.receiveTimeout`)
+  /// rather than [sampleSwapTimeout]: with sample fallback disabled — i.e.
+  /// every production build — a shorter ceiling here does not degrade to
+  /// cached content, it hard-fails the read. Capping production reads at
+  /// 1.5s turned every request slower than that (routine on mobile data and
+  /// on the first TLS handshake after a cold start) into a user-visible
+  /// "API timeout" even though the response was on its way.
+  static const Duration liveReadTimeout = ApiConstants.receiveTimeout;
 
   bool _shouldFallback(Failure f) =>
       f is NetworkFailure || f is ServerFailure || f is UnknownFailure;
@@ -36,7 +55,7 @@ class FallbackContentRepository implements ContentRepository {
     ResultFuture<T> Function() localRead,
   ) async {
     final result = await apiRead.timeout(
-      _readFallbackTimeout,
+      _readTimeout,
       onTimeout: () => Left<Failure, T>(
         Failure.network(message: 'Network request timed out'),
       ),
@@ -65,28 +84,43 @@ class FallbackContentRepository implements ContentRepository {
     String? categorySlug,
     int limit = 20,
     String? cursor,
+    List<String>? languages,
+    List<String>? interests,
+    String? district,
   }) =>
       getFeedWithFallbackStatus(
         categorySlug: categorySlug,
         limit: limit,
         cursor: cursor,
+        languages: languages,
+        interests: interests,
+        district: district,
       ).then((read) => read.result);
 
   Future<FallbackRead<List<ArticlePreview>>> getFeedWithFallbackStatus({
     String? categorySlug,
     int limit = 20,
     String? cursor,
+    List<String>? languages,
+    List<String>? interests,
+    String? district,
   }) =>
       _readWithFallbackStatus(
         _api.getFeed(
           categorySlug: categorySlug,
           limit: limit,
           cursor: cursor,
+          languages: languages,
+          interests: interests,
+          district: district,
         ),
         () => _local.getFeed(
           categorySlug: categorySlug,
           limit: limit,
           cursor: cursor,
+          languages: languages,
+          interests: interests,
+          district: district,
         ),
       );
 
@@ -131,6 +165,78 @@ class FallbackContentRepository implements ContentRepository {
   }
 
   @override
+  ResultFuture<List<CommentPreview>> getReplies(
+          String articleId, String commentId) =>
+      _readWithFallbackStatus(
+        _api.getReplies(articleId, commentId),
+        () => _local.getReplies(articleId, commentId),
+      ).then((read) => read.result);
+
+  @override
+  ResultFuture<CommentPreview> postReply(
+          String articleId, String parentCommentId, String body) =>
+      _api.postReply(articleId, parentCommentId, body);
+
+  @override
+  ResultFuture<CommentPreview> editComment(
+          String articleId, String commentId, String newBody) =>
+      _api.editComment(articleId, commentId, newBody);
+
+  @override
+  ResultFuture<void> deleteComment(String articleId, String commentId) =>
+      _api.deleteComment(articleId, commentId);
+
+  @override
+  ResultFuture<CommentPreview> toggleCommentReaction(
+          String articleId, String commentId) =>
+      _api.toggleCommentReaction(articleId, commentId);
+
+  @override
+  ResultFuture<void> likeArticle(String articleId) =>
+      _api.likeArticle(articleId);
+
+  @override
+  ResultFuture<void> unlikeArticle(String articleId) =>
+      _api.unlikeArticle(articleId);
+
+  @override
+  ResultFuture<void> hideArticle(String articleId) =>
+      _api.hideArticle(articleId);
+
+  @override
+  ResultFuture<void> unhideArticle(String articleId) =>
+      _api.unhideArticle(articleId);
+
+  @override
+  ResultFuture<void> reportComment(
+          String articleId, String commentId, String reason) =>
+      _api.reportComment(articleId, commentId, reason);
+
+  @override
+  ResultFuture<void> reportArticle(String articleId, String reason) =>
+      _api.reportArticle(articleId, reason);
+
+  @override
+  ResultFuture<List<ArticlePreview>> getRelatedArticles(String articleId) =>
+      _readWithFallbackStatus(
+        _api.getRelatedArticles(articleId),
+        () => _local.getRelatedArticles(articleId),
+      ).then((read) => read.result);
+
+  @override
+  ResultFuture<List<String>> getMutedSources() => _readWithFallbackStatus(
+        _api.getMutedSources(),
+        _local.getMutedSources,
+      ).then((read) => read.result);
+
+  @override
+  ResultFuture<void> muteSource(String sourceId) => _api.muteSource(sourceId);
+
+  @override
+  ResultFuture<void> unmuteSource(String sourceId) =>
+      _api.unmuteSource(sourceId);
+
+  @override
   ResultFuture<List<NotificationItem>> getNotifications() =>
       _readWithFallbackStatus(_api.getNotifications(), _local.getNotifications)
           .then((read) => read.result);
@@ -140,10 +246,24 @@ class FallbackContentRepository implements ContentRepository {
       _api.markNotificationRead(id);
 
   @override
+  ResultFuture<int> markAllNotificationsRead() =>
+      _api.markAllNotificationsRead();
+
+  @override
+  ResultFuture<int> getUnreadNotificationsCount() => _readWithFallbackStatus(
+        _api.getUnreadNotificationsCount(),
+        _local.getUnreadNotificationsCount,
+      ).then((read) => read.result);
+
+  @override
   Future<void> recordArticleRead(String articleId,
           {int readDurationSeconds = 0}) =>
       _api.recordArticleRead(articleId,
           readDurationSeconds: readDurationSeconds);
+
+  @override
+  Future<void> recordArticleShare(String articleId) =>
+      _api.recordArticleShare(articleId);
 
   @override
   String? getBreakingHeadline() => _api.getBreakingHeadline();

@@ -1,0 +1,111 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _firebaseEnabled = bool.fromEnvironment('FIREBASE_ENABLED');
+const _crashReportingEnabled = bool.fromEnvironment(
+  'CRASH_REPORTING_ENABLED',
+);
+const crashReportingConsentKey = 'crash_reporting_consent';
+
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+}
+
+/// Owns optional Firebase startup and converts notification opens into article
+/// identifiers. Firebase remains fail-closed until platform configuration is
+/// supplied and FIREBASE_ENABLED=true is set on a signed build.
+abstract final class MobileServices {
+  MobileServices._();
+
+  static final _openedArticleIds = StreamController<String>.broadcast();
+  static bool _initialized = false;
+  static String? _pendingInitialArticleId;
+
+  static Stream<String> get openedArticleIds => _openedArticleIds.stream;
+  static bool get isInitialized => _initialized;
+
+  static Future<void> initialize(SharedPreferences preferences) async {
+    if (!_firebaseEnabled || _initialized) return;
+
+    await Firebase.initializeApp();
+    _initialized = true;
+
+    FirebaseMessaging.onBackgroundMessage(
+      firebaseMessagingBackgroundHandler,
+    );
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleOpenedMessage);
+    final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+    if (initialMessage != null) {
+      _pendingInitialArticleId = _articleId(initialMessage);
+    }
+
+    final crashConsent = preferences.getBool(crashReportingConsentKey) == true;
+    final collectCrashes = _crashReportingEnabled && crashConsent;
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+      collectCrashes,
+    );
+    if (collectCrashes) {
+      FlutterError.onError = (details) {
+        FlutterError.presentError(details);
+        FirebaseCrashlytics.instance.recordFlutterFatalError(details);
+      };
+      PlatformDispatcher.instance.onError = (error, stack) {
+        FirebaseCrashlytics.instance.recordError(
+          error,
+          stack,
+          fatal: true,
+        );
+        return true;
+      };
+    }
+  }
+
+  static Future<bool> requestNotificationPermission() async {
+    if (!_initialized) return false;
+    final settings = await FirebaseMessaging.instance.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false,
+    );
+    return settings.authorizationStatus == AuthorizationStatus.authorized ||
+        settings.authorizationStatus == AuthorizationStatus.provisional;
+  }
+
+  static Future<String?> getToken() async {
+    if (!_initialized) return null;
+    return FirebaseMessaging.instance.getToken();
+  }
+
+  static Stream<String> get tokenRefreshes => _initialized
+      ? FirebaseMessaging.instance.onTokenRefresh
+      : const Stream.empty();
+
+  static String? takeInitialArticleId() {
+    final articleId = _pendingInitialArticleId;
+    _pendingInitialArticleId = null;
+    return articleId;
+  }
+
+  static void _handleOpenedMessage(RemoteMessage message) {
+    final articleId = _articleId(message);
+    if (articleId != null) _openedArticleIds.add(articleId);
+  }
+
+  static String? _articleId(RemoteMessage message) {
+    return articleIdFromData(message.data);
+  }
+
+  @visibleForTesting
+  static String? articleIdFromData(Map<String, dynamic> data) {
+    final articleId = data['articleId'] ?? data['storyId'];
+    if (articleId is! String) return null;
+    return articleId.trim().isEmpty ? null : articleId.trim();
+  }
+}

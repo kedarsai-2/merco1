@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: way2news
+  labels:
+    name: way2news
+    environment: production

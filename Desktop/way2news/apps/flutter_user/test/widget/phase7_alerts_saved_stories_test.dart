@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_user/core/database/database_service.dart';
 import 'package:flutter_user/core/error/failures.dart';
 import 'package:flutter_user/core/features/auth/presentation/providers/auth_providers.dart';
 import 'package:flutter_user/core/features/auth/presentation/providers/repository_providers.dart';
@@ -12,7 +11,6 @@ import 'package:flutter_user/core/network/network_info.dart';
 import 'package:flutter_user/core/storage/storage_providers.dart';
 import 'package:flutter_user/core/theme/app_theme.dart';
 import 'package:flutter_user/features/bookmarks/pages/bookmarks_page.dart';
-import 'package:flutter_user/features/content/domain/models/article_model.dart';
 import 'package:flutter_user/features/notifications/pages/notifications_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -60,8 +58,10 @@ void main() {
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Yesterday', skipOffstage: false), findsOneWidget);
     expect(find.text('Unread'), findsOneWidget);
-    expect(find.text('Read sync unavailable'), findsWidgets);
-    expect(find.text('Mark all read'), findsNothing);
+    // Read-sync is now always available for authenticated users — with one
+    // unread alert loaded, the "Mark all read" action is shown (icon-only,
+    // to stay overflow-safe at narrow widths / large text scale).
+    expect(find.byTooltip('Mark all read'), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp('Unread alert.*గుంటూరు flood alert')),
       findsOneWidget,
@@ -88,71 +88,98 @@ void main() {
     expect(find.textContaining('socket closed'), findsNothing);
   });
 
-  testWidgets('saved stories show ID-only metadata and support undo removal',
+  testWidgets(
+      'a legacy ID-only bookmark is hydrated automatically when online, and supports undo removal',
       (tester) async {
+    // No cachedContent seeded — this is a pre-migration bookmark, id-only.
     final bookmarks = FakeBookmarksRepository(['story-1']);
+    final content = FakeContentRepository(
+      articleDetails: {
+        'story-1': _detail(
+          id: 'story-1',
+          title: 'Saved గుంటూరు story',
+          excerpt: 'A useful local update.',
+        ),
+      },
+    );
     await _pumpRoute(
       tester,
       initialLocation: '/bookmarks',
       bookmarks: bookmarks,
-      content: FakeContentRepository(
-        articleDetails: {
-          'story-1': _detail(
-            id: 'story-1',
-            title: 'Saved గుంటూరు story',
-            excerpt: 'A useful local update.',
-          ),
-        },
-      ),
+      content: content,
       textScale: 2,
       surfaceSize: const Size(320, 720),
     );
 
+    // Being online, the page hydrates the legacy id-only bookmark from the
+    // network and caches it — it no longer stays a bare id needing a
+    // connection every time it's opened.
     expect(find.text('Saved గుంటూరు story'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Needs connection for full story'), findsOneWidget);
-    expect(find.text('Offline copy available'), findsNothing);
+    expect(find.text('Offline copy available'), findsOneWidget);
+    expect(find.text('Needs connection for full story'), findsNothing);
+    expect(await bookmarks.getCachedArticle('story-1'), isNotNull);
 
     await tester.tap(find.byTooltip('Remove from Saved'));
     await tester.pumpAndSettle();
 
     expect(bookmarks.isBookmarked('story-1'), isFalse);
+    expect(await bookmarks.getCachedArticle('story-1'), isNull);
     expect(find.text('Removed from Saved'), findsOneWidget);
     expect(find.text('Saved గుంటూరు story'), findsNothing);
 
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
 
+    // Undo restores the full offline copy from the in-memory preview,
+    // without another network round trip.
     expect(bookmarks.isBookmarked('story-1'), isTrue);
     expect(find.text('Saved గుంటూరు story'), findsOneWidget);
+    expect(await bookmarks.getCachedArticle('story-1'), isNotNull);
   });
 
-  testWidgets('saved stories render cached content when offline',
+  testWidgets(
+      'saved stories render cached content while offline, with zero network calls',
       (tester) async {
+    final content = FakeContentRepository();
     await _pumpRoute(
       tester,
       initialLocation: '/bookmarks',
-      bookmarks: FakeBookmarksRepository(['cached-1']),
-      content: FakeContentRepository(
-        articleError: const Failure.network(message: 'no route to host'),
-      ),
-      database: FakeSavedDatabaseService({
-        'cached-1': Article(
+      bookmarks: FakeBookmarksRepository([
+        'cached-1'
+      ], {
+        'cached-1': _detail(
           id: 'cached-1',
-          headline: 'Cached civic story',
+          title: 'Cached civic story',
           excerpt: 'Stored full article summary.',
-          content: 'Stored full article body.',
-          category: 'Districts',
-          location: 'Guntur',
-          publishedAt: DateTime(2026, 7, 27),
-          author: 'Local Desk',
         ),
       }),
+      content: content,
+      networkInfo: _OfflineNetworkInfo(),
     );
 
     expect(find.text('Cached civic story'), findsOneWidget);
     expect(find.text('Offline copy available'), findsOneWidget);
-    expect(find.textContaining('no route'), findsNothing);
+    // Opening a saved article while offline must never require an API
+    // request — assert the network path was never even attempted.
+    expect(content.getArticleByIdCalls, isEmpty);
+  });
+
+  testWidgets(
+      'an uncached bookmark while offline shows a clear unavailable state, not sample content',
+      (tester) async {
+    final content = FakeContentRepository();
+    await _pumpRoute(
+      tester,
+      initialLocation: '/bookmarks',
+      bookmarks: FakeBookmarksRepository(['never-cached']),
+      content: content,
+      networkInfo: _OfflineNetworkInfo(),
+    );
+
+    expect(find.text('No connection'), findsOneWidget);
+    expect(find.text('Cached civic story'), findsNothing);
+    expect(content.getArticleByIdCalls, isEmpty);
   });
 
   testWidgets('saved stories separate offline ID-only and missing content',
@@ -190,7 +217,7 @@ Future<void> _pumpRoute(
   required String initialLocation,
   FakeContentRepository? content,
   FakeBookmarksRepository? bookmarks,
-  DatabaseService? database,
+  NetworkInfo? networkInfo,
   Brightness brightness = Brightness.light,
   Locale locale = const Locale('en'),
   double textScale = 1,
@@ -249,15 +276,14 @@ Future<void> _pumpRoute(
         sharedPreferencesProvider.overrideWithValue(prefs),
         tokenStorageProvider.overrideWithValue(tokens),
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
-        networkInfoProvider.overrideWithValue(_OnlineNetworkInfo()),
+        networkInfoProvider.overrideWithValue(
+          networkInfo ?? _OnlineNetworkInfo(),
+        ),
         contentRepositoryProvider.overrideWithValue(
           content ?? FakeContentRepository(),
         ),
         bookmarksRepositoryProvider.overrideWithValue(
           bookmarks ?? FakeBookmarksRepository(),
-        ),
-        databaseServiceProvider.overrideWithValue(
-          database ?? FakeSavedDatabaseService(),
         ),
       ],
       child: MaterialApp.router(
@@ -299,16 +325,6 @@ ArticleDetail _detail({
   );
 }
 
-class FakeSavedDatabaseService extends DatabaseService {
-  FakeSavedDatabaseService([Map<String, Article> cached = const {}])
-      : _cached = cached;
-
-  final Map<String, Article> _cached;
-
-  @override
-  Future<Article?> getArticle(String id) async => _cached[id];
-}
-
 class _OnlineNetworkInfo implements NetworkInfo {
   @override
   Stream<bool> get connectionStream async* {
@@ -317,4 +333,14 @@ class _OnlineNetworkInfo implements NetworkInfo {
 
   @override
   Future<bool> get isConnected async => true;
+}
+
+class _OfflineNetworkInfo implements NetworkInfo {
+  @override
+  Stream<bool> get connectionStream async* {
+    yield false;
+  }
+
+  @override
+  Future<bool> get isConnected async => false;
 }

@@ -1,0 +1,7 @@
+{
+  "expect": {
+    "columns": ["title", "heading", "nav_count", "metric_cards", "url"],
+    "min_rows": 1
+  },
+  "seed_args": ["http://localhost:4173"]
+}

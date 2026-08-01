@@ -21,6 +21,7 @@ class StoryPage extends StatelessWidget {
     required this.onReactToggle,
     required this.onShare,
     required this.onReadMore,
+    this.onMore,
   });
 
   final ArticlePreview article;
@@ -32,6 +33,7 @@ class StoryPage extends StatelessWidget {
   final FutureOr<void> Function(bool nextValue) onReactToggle;
   final FutureOr<void> Function() onShare;
   final VoidCallback onReadMore;
+  final VoidCallback? onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +66,6 @@ class StoryPage extends StatelessWidget {
               ),
               child: accessibilityLayout
                   ? SingleChildScrollView(
-                      primary: false,
                       child: _StoryPageContent(
                         article: article,
                         body: body,
@@ -76,6 +77,7 @@ class StoryPage extends StatelessWidget {
                         onReactToggle: onReactToggle,
                         onShare: onShare,
                         onReadMore: onReadMore,
+                        onMore: onMore,
                         fixedTextArea: false,
                       ),
                     )
@@ -90,6 +92,7 @@ class StoryPage extends StatelessWidget {
                       onReactToggle: onReactToggle,
                       onShare: onShare,
                       onReadMore: onReadMore,
+                      onMore: onMore,
                     ),
             );
           },
@@ -111,6 +114,7 @@ class _StoryPageContent extends StatelessWidget {
     required this.onReactToggle,
     required this.onShare,
     required this.onReadMore,
+    this.onMore,
     this.fixedTextArea = true,
   });
 
@@ -124,6 +128,7 @@ class _StoryPageContent extends StatelessWidget {
   final FutureOr<void> Function(bool nextValue) onReactToggle;
   final FutureOr<void> Function() onShare;
   final VoidCallback onReadMore;
+  final VoidCallback? onMore;
   final bool fixedTextArea;
 
   @override
@@ -166,6 +171,7 @@ class _StoryPageContent extends StatelessWidget {
           onReactToggle: onReactToggle,
           onShare: onShare,
           onReadMore: onReadMore,
+          onMore: onMore,
         ),
         if (!fixedTextArea) const SizedBox(height: 132),
       ],

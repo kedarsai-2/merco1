@@ -10,9 +10,6 @@ import '../../../core/features/content/domain/entities/content_entities.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
 import '../../../shared/widgets/widgets.dart';
 
-const bool _notificationReadSyncSupported =
-    bool.fromEnvironment('NOTIFICATION_READ_SYNC_ENABLED');
-
 class NotificationsPage extends ConsumerWidget {
   const NotificationsPage({super.key});
 
@@ -25,12 +22,12 @@ class NotificationsPage extends ConsumerWidget {
       appBar: AppShellAppBar(
         title: 'Alerts',
         actions: [
-          if (_notificationReadSyncSupported && !isGuest && unreadCount > 0)
-            TextButton.icon(
+          if (!isGuest && unreadCount > 0)
+            IconButton(
+              tooltip: 'Mark all read',
               onPressed: () =>
                   ref.read(notificationsProvider.notifier).markAllRead(),
-              icon: const Icon(Icons.done_all_rounded, size: 18),
-              label: const Text('Mark all read'),
+              icon: const Icon(Icons.done_all_rounded),
             ),
         ],
       ),
@@ -120,16 +117,24 @@ class _AuthenticatedNotificationsBody extends ConsumerWidget {
             item: item,
             isSyncing: state.readSyncingIds.contains(item.id),
             hasSyncFailure: state.readFailedIds.contains(item.id),
-            readSyncSupported: _notificationReadSyncSupported,
             onRetryRead: () => notifier.markRead(item.id),
             onMarkRead: () => notifier.markRead(item.id),
             onOpen: () async {
-              if (_notificationReadSyncSupported && !item.isRead) {
+              if (!item.isRead) {
                 await notifier.markRead(item.id);
               }
-              if (context.mounted && _hasText(item.articleId)) {
+              if (!context.mounted) return;
+              if (_hasText(item.articleId)) {
                 context.push(
                   '/article/${Uri.encodeComponent(item.articleId!.trim())}',
+                );
+              } else if (_hasText(item.pollId)) {
+                context.push(
+                  '/poll/${Uri.encodeComponent(item.pollId!.trim())}',
+                );
+              } else if (_hasText(item.categoryId)) {
+                context.push(
+                  '/category/${Uri.encodeComponent(item.categoryId!.trim())}',
                 );
               }
             },
@@ -173,7 +178,6 @@ class _NotificationTile extends StatelessWidget {
     required this.item,
     required this.isSyncing,
     required this.hasSyncFailure,
-    required this.readSyncSupported,
     required this.onOpen,
     required this.onMarkRead,
     required this.onRetryRead,
@@ -182,7 +186,6 @@ class _NotificationTile extends StatelessWidget {
   final NotificationItem item;
   final bool isSyncing;
   final bool hasSyncFailure;
-  final bool readSyncSupported;
   final VoidCallback onOpen;
   final VoidCallback onMarkRead;
   final VoidCallback onRetryRead;
@@ -262,11 +265,6 @@ class _NotificationTile extends StatelessWidget {
                               icon: Icons.open_in_new_rounded,
                               label: 'Opens story',
                             ),
-                          if (!readSyncSupported)
-                            const _MetaChip(
-                              icon: Icons.sync_disabled_rounded,
-                              label: 'Read sync unavailable',
-                            ),
                           if (isSyncing)
                             const _MetaChip(
                               icon: Icons.sync_rounded,
@@ -279,7 +277,7 @@ class _NotificationTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (readSyncSupported && isUnread)
+                if (isUnread)
                   IconButton(
                     tooltip: 'Mark alert as read',
                     onPressed: isSyncing ? null : onMarkRead,

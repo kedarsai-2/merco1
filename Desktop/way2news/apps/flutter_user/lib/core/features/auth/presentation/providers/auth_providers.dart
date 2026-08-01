@@ -7,6 +7,9 @@ import '../../../../storage/storage_providers.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../../../error/failure_user_message.dart';
+import '../../../../error/failures.dart';
+import '../../../../error/typedefs.dart';
+import 'personalization_sync_service.dart';
 import 'repository_providers.dart';
 
 enum AuthStatus {
@@ -76,6 +79,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
         _preferencesStorage = preferencesStorage,
         _networkInfo = networkInfo,
         _dio = dio,
+        _syncService = PersonalizationSyncService(
+          authRepository: authRepository,
+          preferencesStorage: preferencesStorage,
+          networkInfo: networkInfo,
+        ),
         super(const AuthState.initial()) {
     _bootstrap();
   }
@@ -85,6 +93,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   final PreferencesStorage _preferencesStorage;
   final NetworkInfo _networkInfo;
   final Dio _dio;
+  final PersonalizationSyncService _syncService;
   bool _isBusy = false;
 
   Future<void> _bootstrap() async {
@@ -136,6 +145,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
           state = AuthState.unauthenticated(error: failure.userMessage),
       (user) => state = AuthState.authenticated(user),
     );
+    if (result is Right<Failure, User>) {
+      // Reopening the app with a valid session restores server-backed
+      // personalization (or pushes any not-yet-synced local selections).
+      await _syncService.syncOnAuthenticated(result.value);
+    }
   }
 
   Future<bool> sendOtp(String email) async {
@@ -186,6 +200,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
           userResult.fold((_) => throw StateError('unreachable'), (u) => u);
       await _preferencesStorage.clearPendingOtpEmail();
       state = AuthState.authenticated(user);
+      // The user just authenticated for the first time this session — this is
+      // where any onboarding selections made while a guest (language,
+      // district, interests) get pushed to the newly-linked backend profile,
+      // or a returning user's saved profile gets restored locally.
+      await _syncService.syncOnAuthenticated(user);
       await DeviceTokenRegistrar.registerIfConfigured(_dio);
       return true;
     } finally {

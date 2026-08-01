@@ -476,6 +476,12 @@
   "feedReactionRemoved": "రియాక్షన్ తొలగించబడింది",
   "feedActionClose": "మూసివేయి",
   "feedActionBookmark": "బుక్‌మార్క్",
+  "feedNotInterestedAction": "ఆసక్తి లేదు",
+  "feedNotInterestedSubtitle": "ఈ కథనాన్ని మీ ఫీడ్ నుండి దాచు",
+  "feedStoryHidden": "కథనం దాచబడింది",
+  "a11yNotInterested": "ఆసక్తి లేదు అని గుర్తించు",
+  "feedMoreActionsSemantic": "మరిన్ని చర్యలు",
+  
   "feedActionRemoveBookmark": "బుక్‌మార్క్ తొలగించు",
   "feedActionSaveOffline": "ఆఫ్‌లైన్‌లో చదవడానికి సేవ్ చేయి",
   "feedActionRemoveSaved": "సేవ్ నుండి తొలగించు",

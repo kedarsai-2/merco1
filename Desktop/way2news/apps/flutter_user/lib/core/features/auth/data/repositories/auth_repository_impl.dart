@@ -74,6 +74,25 @@ class AuthRepositoryImpl implements AuthRepository {
     });
   }
 
+  @override
+  ResultFuture<User> updateProfile({
+    List<String>? interests,
+    List<String>? preferredLanguages,
+    String? district,
+    String? state,
+  }) async {
+    return _guard(() async {
+      final dto = await _api.updateProfile({
+        if (interests != null) 'interests': interests,
+        if (preferredLanguages != null)
+          'preferredLanguages': preferredLanguages,
+        if (district != null) 'district': district,
+        if (state != null) 'state': state,
+      });
+      return dto.toEntity();
+    });
+  }
+
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() action) async {
     try {
       final result = await action();

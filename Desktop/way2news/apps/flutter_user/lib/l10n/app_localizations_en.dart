@@ -1677,4 +1677,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'Comment';
+
+  @override
+  String get feedNotInterestedAction => 'Not interested';
+
+  @override
+  String get feedNotInterestedSubtitle => 'Hide this story from your feed';
+
+  @override
+  String get feedStoryHidden => 'Story hidden';
+
+  @override
+  String get a11yNotInterested => 'Mark as not interested';
+
+  @override
+  String get feedMoreActionsSemantic => 'More actions';
 }

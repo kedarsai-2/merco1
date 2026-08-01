@@ -31,7 +31,16 @@ Future<void> bootstrapApp({SharedPreferences? prefs}) async {
     usePathUrlStrategy();
     SemanticsBinding.instance.ensureSemantics();
   }
-  await initHive();
+  // Startup must reach `runApp` even when an optional subsystem fails. Hive
+  // backs `lib/core/offline` only, which nothing currently reads, so a
+  // corrupt or unopenable box must not be the difference between a working
+  // app and a permanent blank screen the user cannot clear without
+  // reinstalling. (`MobileServices.initialize` guards itself the same way.)
+  try {
+    await initHive();
+  } catch (error) {
+    debugPrint('Hive initialization failed, continuing without it: $error');
+  }
   final resolvedPrefs = prefs ?? await SharedPreferences.getInstance();
   await MobileServices.initialize(resolvedPrefs);
 

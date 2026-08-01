@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_user/core/features/content/domain/entities/content_entities.dart';
 import 'package:flutter_user/core/features/content/presentation/providers/content_providers.dart';
+import 'package:flutter_user/core/network/network_info.dart';
 import 'package:flutter_user/core/storage/storage_providers.dart';
 import 'package:flutter_user/features/article/pages/story_detail_page.dart';
 import 'package:flutter_user/shared/models/article_preview.dart';
@@ -82,6 +83,7 @@ void main() {
           bookmarksRepositoryProvider.overrideWithValue(
             FakeBookmarksRepository(),
           ),
+          networkInfoProvider.overrideWithValue(_OnlineNetworkInfo()),
         ],
         child: const MaterialApp(
           home: StoryDetailPage(articleId: 'requested-story'),
@@ -94,4 +96,14 @@ void main() {
     expect(find.text('Requested story body'), findsOneWidget);
     expect(find.text('Story not found'), findsNothing);
   });
+}
+
+class _OnlineNetworkInfo implements NetworkInfo {
+  @override
+  Stream<bool> get connectionStream async* {
+    yield true;
+  }
+
+  @override
+  Future<bool> get isConnected async => true;
 }

@@ -1,11 +1,11 @@
 {
-    "name": "flutter_user",
-    "short_name": "flutter_user",
+    "name": "Way2News",
+    "short_name": "Way2News",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Way2News — short, local news in your language.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

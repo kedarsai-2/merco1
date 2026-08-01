@@ -37,9 +37,36 @@ abstract final class MobileServices {
   static Stream<String> get openedArticleIds => _openedArticleIds.stream;
   static bool get isInitialized => _initialized;
 
+  /// Set when [initialize] was asked to start Firebase but could not. The
+  /// app runs without push/crash reporting in that case rather than failing
+  /// to launch.
+  static Object? _initializationError;
+
+  static Object? get initializationError => _initializationError;
+
   static Future<void> initialize(SharedPreferences preferences) async {
     if (!_firebaseEnabled || _initialized) return;
+    try {
+      await _initializeFirebase(preferences);
+    } catch (error, stack) {
+      // Firebase startup depends on platform config that lives outside this
+      // repo (google-services.json / GoogleService-Info.plist). If it is
+      // missing, stale, or points at a deleted project, `initializeApp`
+      // throws — and because this runs before `runApp`, an uncaught throw
+      // here is a blank screen on every launch with no way for the user to
+      // recover. Push and crash reporting are optional; launching is not.
+      _initializationError = error;
+      _initialized = false;
+      if (kDebugMode) {
+        debugPrint('Firebase initialization failed, continuing without it: '
+            '$error\n$stack');
+      }
+    }
+  }
 
+  static Future<void> _initializeFirebase(
+    SharedPreferences preferences,
+  ) async {
     await Firebase.initializeApp();
     _initialized = true;
 

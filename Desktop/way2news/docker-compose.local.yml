@@ -1,0 +1,105 @@
+# Local development overlay for docker-compose.prod.yml.
+# Adds a Redis container (prod expects an external managed Redis, so the
+# base file has none), turns on auto-migrations and OTP test mode, and
+# exposes every service's port on localhost for direct debugging.
+#
+# Usage:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.local.yml up -d --build
+#   docker compose -f docker-compose.prod.yml -f docker-compose.local.yml ps
+#   docker compose -f docker-compose.prod.yml -f docker-compose.local.yml down
+
+services:
+  postgres:
+    ports:
+      # Host already runs a native Postgres on 5432 (/Library/PostgreSQL/18);
+      # publish on 5433 to avoid the conflict. Internal container networking
+      # (POSTGRES_HOST=postgres, POSTGRES_PORT=5432) is unaffected.
+      - "5433:5432"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    environment:
+      REDIS_PASSWORD: "${REDIS_PASSWORD}"
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  auth-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+  user-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      USER_SERVICE_AUTO_MIGRATE: "true"
+      OTP_TEST_MODE: "true"
+      OTP_TEST_CODE: "123456"
+      OTP_TEST_EMAIL_SUFFIX: "@integration.way2news.test"
+    ports:
+      - "3001:3001"
+
+  content-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      CONTENT_SERVICE_AUTO_MIGRATE: "true"
+      # /tmp is world-writable in the base image; avoids a root-owned
+      # /app/uploads that the non-root "nodejs" container user can't write to.
+      STORAGE_LOCAL_PATH: /tmp/uploads
+    ports:
+      - "3002:3002"
+
+  feed-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      FEED_SERVICE_AUTO_MIGRATE: "true"
+    ports:
+      - "3003:3003"
+
+  notification-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      NOTIFICATION_SERVICE_AUTO_MIGRATE: "true"
+    ports:
+      - "3004:3004"
+
+  analytics-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      ANALYTICS_SERVICE_AUTO_MIGRATE: "true"
+    ports:
+      - "3005:3005"
+
+  monetization-service:
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SKIP_MIGRATIONS: "false"
+      MONETIZATION_SERVICE_AUTO_MIGRATE: "true"
+    ports:
+      - "3006:3006"

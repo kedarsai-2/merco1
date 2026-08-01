@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/design_system/design_system.dart';
+import '../../../core/features/auth/presentation/providers/auth_providers.dart';
+import '../../../core/features/auth/presentation/providers/personalization_sync_service.dart';
 import '../../../core/storage/storage_providers.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -796,6 +800,13 @@ class LanguageSettingsPage extends ConsumerWidget {
           selectedCode: languageCode,
           onSelected: (code) async {
             await ref.read(preferencesStorageProvider).setLanguageCode(code);
+            if (ref.read(authStateProvider).isAuthenticated) {
+              unawaited(
+                ref
+                    .read(personalizationSyncServiceProvider)
+                    .pushLocalToServer(),
+              );
+            }
             if (context.mounted) {
               AppSnackbar.success(context,
                   AppLocalizations.of(context)!.settingsLanguageUpdated);

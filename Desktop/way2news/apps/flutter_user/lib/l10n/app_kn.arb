@@ -710,6 +710,12 @@
   "feedReactionRemoved": "ಪ್ರತಿಕ್ರಿಯೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
   "feedActionClose": "ಮುಚ್ಚಿ",
   "feedActionBookmark": "ಬುಕ್‌ಮಾರ್ಕ್",
+  "feedNotInterestedAction": "ಆಸಕ್ತಿ ಇಲ್ಲ",
+  "feedNotInterestedSubtitle": "ಈ ಸುದ್ದಿಯನ್ನು ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಿ",
+  "feedStoryHidden": "ಸುದ್ದಿ ಮರೆಮಾಡಲಾಗಿದೆ",
+  "a11yNotInterested": "ಆಸಕ್ತಿ ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿ",
+  "feedMoreActionsSemantic": "ಹೆಚ್ಚಿನ ಕ್ರಿಯೆಗಳು",
+  
   "feedActionRemoveBookmark": "ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆದುಹಾಕಿ",
   "feedActionSaveOffline": "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಲು ಉಳಿಸಿ",
   "feedActionRemoveSaved": "ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆಹಾಕಿ",

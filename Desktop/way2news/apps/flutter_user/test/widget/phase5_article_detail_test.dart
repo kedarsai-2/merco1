@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_user/core/error/failures.dart';
 import 'package:flutter_user/core/features/content/domain/entities/content_entities.dart';
 import 'package:flutter_user/core/features/content/presentation/providers/content_providers.dart';
+import 'package:flutter_user/core/network/network_info.dart';
 import 'package:flutter_user/core/storage/storage_providers.dart';
 import 'package:flutter_user/core/theme/app_theme.dart';
 import 'package:flutter_user/features/article/pages/story_detail_page.dart';
@@ -43,6 +44,7 @@ Future<SharedPreferences> _pumpArticle(
         sharedPreferencesProvider.overrideWithValue(prefs),
         contentRepositoryProvider.overrideWithValue(content),
         bookmarksRepositoryProvider.overrideWithValue(bookmarks),
+        networkInfoProvider.overrideWithValue(_OnlineNetworkInfo()),
         if (sourceLauncher != null)
           articleSourceLauncherProvider.overrideWithValue(sourceLauncher),
       ],
@@ -280,4 +282,14 @@ ArticleDetail _article({
     publishedAt: DateTime(2026, 7, 27, 9, 15),
     updatedAt: updatedAt,
   );
+}
+
+class _OnlineNetworkInfo implements NetworkInfo {
+  @override
+  Stream<bool> get connectionStream async* {
+    yield true;
+  }
+
+  @override
+  Future<bool> get isConnected async => true;
 }

@@ -3147,6 +3147,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment'**
   String get a11yStoryComment;
+
+  /// No description provided for @feedNotInterestedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get feedNotInterestedAction;
+
+  /// No description provided for @feedNotInterestedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this story from your feed'**
+  String get feedNotInterestedSubtitle;
+
+  /// No description provided for @feedStoryHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Story hidden'**
+  String get feedStoryHidden;
+
+  /// No description provided for @a11yNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not interested'**
+  String get a11yNotInterested;
+
+  /// No description provided for @feedMoreActionsSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get feedMoreActionsSemantic;
 }
 
 class _AppLocalizationsDelegate

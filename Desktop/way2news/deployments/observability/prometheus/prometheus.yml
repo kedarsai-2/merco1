@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['prometheus:9090']
+
+  - job_name: way2news-auth-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['auth-service:3000']
+
+  - job_name: way2news-user-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['user-service:3001']
+
+  - job_name: way2news-content-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['content-service:3002']
+
+  - job_name: way2news-feed-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['feed-service:3003']
+
+  - job_name: way2news-notification-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['notification-service:3004']
+
+  - job_name: way2news-analytics-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['analytics-service:3005']
+
+  - job_name: way2news-monetization-service
+    metrics_path: /v1/metrics
+    static_configs:
+      - targets: ['monetization-service:3006']

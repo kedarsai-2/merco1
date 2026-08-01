@@ -45,16 +45,20 @@ class _FakeAuthRepo implements AuthRepository {
     Either<Failure, OtpSendResponse>? sendResult,
     Either<Failure, AuthTokens>? verifyResult,
     Either<Failure, void>? logoutResult,
+    Either<Failure, User>? currentUserResult,
   })  : _send = sendResult ??
             Right(const OtpSendResponse(maskedEmail: 't***t@ex.com')),
         _verify = verifyResult ??
             Right(const AuthTokens(
                 accessToken: 'a', refreshToken: 'r', expiresIn: 3600)),
-        _logout = logoutResult ?? const Right(null);
+        _logout = logoutResult ?? const Right(null),
+        _currentUser = currentUserResult ??
+            Right(const User(id: 'user-1', email: 'test@ex.com', name: 'Test'));
 
   final Either<Failure, OtpSendResponse> _send;
   final Either<Failure, AuthTokens> _verify;
   final Either<Failure, void> _logout;
+  final Either<Failure, User> _currentUser;
 
   final List<String> sentEmails = [];
   final List<_VC> verifyCalls = [];
@@ -86,8 +90,25 @@ class _FakeAuthRepo implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, User>> getCurrentUser() async =>
-      Right(const User(id: 'user-1', email: 'test@ex.com', name: 'Test'));
+  Future<Either<Failure, User>> getCurrentUser() async => _currentUser;
+
+  final List<Map<String, dynamic>> updateProfileCalls = [];
+
+  @override
+  Future<Either<Failure, User>> updateProfile({
+    List<String>? interests,
+    List<String>? preferredLanguages,
+    String? district,
+    String? state,
+  }) async {
+    updateProfileCalls.add({
+      if (interests != null) 'interests': interests,
+      if (preferredLanguages != null) 'preferredLanguages': preferredLanguages,
+      if (district != null) 'district': district,
+      if (state != null) 'state': state,
+    });
+    return Right(const User(id: 'user-1', email: 'test@ex.com', name: 'Test'));
+  }
 }
 
 class _VC {
@@ -243,6 +264,79 @@ void main() {
       await notifier.logout();
 
       expect(repo.logoutCalled, isTrue);
+    });
+  });
+
+  group('AuthNotifier — personalization sync', () {
+    test(
+        'verifyOtp pushes local onboarding selections to the backend when the server profile is empty',
+        () async {
+      final storages = await _makeStorages();
+      await storages.prefs.setLanguageCode('te');
+      await storages.prefs.setInterests({'Politics', 'Sports'});
+      await storages.prefs.setDistrict('Guntur');
+      await storages.prefs.setOnboardingComplete(true);
+
+      // getCurrentUser (called right after verifyOtp) returns an empty
+      // profile — as a brand-new backend user would have, since onboarding
+      // happens before authentication in this app.
+      final repo = _FakeAuthRepo(
+        currentUserResult:
+            Right(const User(id: 'user-1', email: 'test@ex.com', name: 'Test')),
+      );
+      final notifier = await _makeNotifier(repo: repo, prefs: storages.prefs);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      await notifier.verifyOtp('user@example.com', '123456');
+      // Sync runs after state is set — give its internal awaits a tick.
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      expect(repo.updateProfileCalls, hasLength(1));
+      expect(
+          repo.updateProfileCalls.single['interests'], ['politics', 'sports']);
+      expect(repo.updateProfileCalls.single['preferredLanguages'], ['te']);
+      expect(repo.updateProfileCalls.single['district'], 'Guntur');
+    });
+
+    test(
+        'bootstrap (reopening the app) restores server-backed personalization into local prefs',
+        () async {
+      // _makeNotifier() always re-initializes the global secure-storage mock
+      // internally, even when explicit storages are passed in — which would
+      // wipe out a token saved beforehand. Construct AuthNotifier directly so
+      // the pre-seeded token survives.
+      final storages = await _makeStorages();
+      await storages.tokens.saveTokens(
+        accessToken: 'existing-access',
+        refreshToken: 'existing-refresh',
+      );
+      final repo = _FakeAuthRepo(
+        currentUserResult: Right(const User(
+          id: 'user-1',
+          email: 'test@ex.com',
+          name: 'Test',
+          interests: ['technology'],
+          preferredLanguages: ['ta'],
+          district: 'Krishna',
+          state: 'Andhra Pradesh',
+        )),
+      );
+
+      final notifier = AuthNotifier(
+        authRepository: repo,
+        tokenStorage: storages.tokens,
+        preferencesStorage: storages.prefs,
+        networkInfo: _FakeNetworkInfo(),
+        dio: Dio(BaseOptions(baseUrl: 'http://localhost:8081/v1')),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(notifier.state.isAuthenticated, isTrue);
+      expect(storages.prefs.languageCode, 'ta');
+      expect(storages.prefs.interests, {'Technology'});
+      expect(storages.prefs.district, 'Krishna');
+      // A restore must never turn around and push back to the server.
+      expect(repo.updateProfileCalls, isEmpty);
     });
   });
 

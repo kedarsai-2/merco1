@@ -18,6 +18,7 @@ import '../../features/search/pages/search_page.dart';
 import '../../features/notifications/pages/notifications_page.dart';
 import '../../features/article/pages/comments_page.dart';
 import '../../features/article/pages/story_detail_page.dart';
+import '../../features/polls/presentation/pages/poll_page.dart';
 import '../../features/profile/pages/profile_page.dart';
 import '../../features/profile/pages/reading_history_page.dart';
 import '../../features/settings/pages/settings_page.dart';
@@ -32,6 +33,10 @@ const _onboardingRoutes = {
   '/interests',
   '/onboarding/notifications',
 };
+
+/// SharedPreferences key holding the location a guest intended to reach before
+/// being sent to sign in. Consumed once, on the first authenticated redirect.
+const _pendingRedirectKey = 'auth_redirect_after';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -54,18 +59,34 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : prefs.onboardingResumePath;
       }
 
+      final sharedPrefs = ref.read(sharedPreferencesProvider);
+
       // Auth-gated routes
       if (!authState.isAuthenticated) {
-        if (location == '/login' || location == '/otp') return null;
+        if (location == '/login' || location == '/otp') {
+          // Remember where to return after a successful sign-in, if the
+          // caller passed one (e.g. profile/notifications "Sign in").
+          final target = state.uri.queryParameters['redirectAfterAuth'];
+          if (target != null && target.isNotEmpty) {
+            sharedPrefs.setString(_pendingRedirectKey, target);
+          }
+          return null;
+        }
         if (location == '/' || location == '/home') return '/home';
         return null;
       }
 
-      // Logged-in users: redirect landing/auth pages to home
+      // Logged-in users: redirect landing/auth pages to their intended target
+      // (captured pre-login) or home.
       if (authState.isAuthenticated &&
           (location == '/' ||
               _onboardingRoutes.contains(location) ||
               location == '/login')) {
+        final pending = sharedPrefs.getString(_pendingRedirectKey);
+        if (pending != null && pending.isNotEmpty) {
+          sharedPrefs.remove(_pendingRedirectKey);
+          return pending;
+        }
         return '/home';
       }
 
@@ -185,6 +206,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/article/:id',
         builder: (context, state) => StoryDetailPage(
           articleId: state.pathParameters['id']!,
+        ),
+      ),
+
+      // ── Poll (non-shell route — full screen) ────────────────────────────
+      GoRoute(
+        path: '/poll/:id',
+        builder: (context, state) => PollPage(
+          pollId: state.pathParameters['id']!,
         ),
       ),
 

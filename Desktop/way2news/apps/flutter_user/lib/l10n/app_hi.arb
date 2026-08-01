@@ -476,6 +476,12 @@
   "feedReactionRemoved": "प्रतिक्रिया हटाई",
   "feedActionClose": "बंद करें",
   "feedActionBookmark": "बुकमार्क",
+  "feedNotInterestedAction": "रुचि नहीं",
+  "feedNotInterestedSubtitle": "इस समाचार को अपने फ़ीड से हटाएं",
+  "feedStoryHidden": "समाचार छुपाया गया",
+  "a11yNotInterested": "रुचि नहीं के रूप में चिह्नित करें",
+  "feedMoreActionsSemantic": "अधिक विकल्प",
+  
   "feedActionRemoveBookmark": "बुकमार्क हटाएं",
   "feedActionSaveOffline": "ऑफ़लाइन पढ़ने के लिए सहेजें",
   "feedActionRemoveSaved": "सहेजे से हटाएं",

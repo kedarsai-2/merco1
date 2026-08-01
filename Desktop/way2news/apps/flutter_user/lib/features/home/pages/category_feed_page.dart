@@ -93,7 +93,7 @@ class _CategoryFeedPageState extends ConsumerState<CategoryFeedPage> {
                             ),
                             onBookmarkToggle: (_) => ref
                                 .read(bookmarkedIdsProvider.notifier)
-                                .toggle(article.id),
+                                .toggle(article.id, preview: article),
                           );
                         },
                       ),

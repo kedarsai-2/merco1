@@ -10,6 +10,8 @@ class User with _$User {
     required String name,
     @Default([]) List<String> interests,
     @Default([]) List<String> preferredLanguages,
+    String? district,
+    String? state,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) = _User;

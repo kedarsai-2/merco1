@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/features/auth/presentation/providers/auth_providers.dart';
+import '../../../core/features/auth/presentation/providers/personalization_sync_service.dart';
 import '../../../core/storage/storage_providers.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../l10n/app_localizations.dart';
@@ -280,6 +283,13 @@ class DistrictSettingsPage extends ConsumerWidget {
                 await ref
                     .read(preferencesStorageProvider)
                     .setDistrict(district);
+                if (ref.read(authStateProvider).isAuthenticated) {
+                  unawaited(
+                    ref
+                        .read(personalizationSyncServiceProvider)
+                        .pushLocalToServer(),
+                  );
+                }
                 if (context.mounted) {
                   AppSnackbar.success(context, l10n.settingsDistrictUpdated);
                 }
@@ -349,6 +359,13 @@ class InterestsSettingsPage extends ConsumerWidget {
                   next.remove(interest);
                 }
                 await ref.read(preferencesStorageProvider).setInterests(next);
+                if (ref.read(authStateProvider).isAuthenticated) {
+                  unawaited(
+                    ref
+                        .read(personalizationSyncServiceProvider)
+                        .pushLocalToServer(),
+                  );
+                }
               },
             ),
         ],

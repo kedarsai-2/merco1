@@ -16,6 +16,7 @@ class FullStoryPage extends StatelessWidget {
     this.onShareTap,
     this.onReadMoreTap,
     this.onMoreTap,
+    this.onActionSheetTap,
     this.pageLabel,
     this.pageIndex,
     this.pageCount,
@@ -34,6 +35,10 @@ class FullStoryPage extends StatelessWidget {
 
   /// Retained for callers that still pass the legacy sheet action.
   final VoidCallback? onMoreTap;
+
+  /// Opens the story action sheet (not interested / hide).
+  final VoidCallback? onActionSheetTap;
+
   final String? pageLabel;
   final int? pageIndex;
   final int? pageCount;
@@ -57,6 +62,7 @@ class FullStoryPage extends StatelessWidget {
       onReactToggle: onReactToggle ?? (_) {},
       onShare: onShareTap ?? () {},
       onReadMore: onReadMoreTap ?? onMoreTap ?? () {},
+      onMore: onActionSheetTap,
     );
   }
 }

@@ -4,8 +4,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/content/domain/models/article_model.dart';
 
 class DatabaseService {
+  /// [databasePath] overrides where the database file lives — tests pass
+  /// `inMemoryDatabasePath` (or a unique temp file) for isolation; production
+  /// always uses the default (null), which resolves via `getDatabasesPath()`.
+  DatabaseService({String? databasePath})
+      : _databasePathOverride = databasePath;
+
+  final String? _databasePathOverride;
+
   static const String _databaseName = 'way2news.db';
-  static const int _databaseVersion = 1;
+  // v2 adds sourceName/sourceUrl/language/savedAt to `articles` so a bookmark
+  // can carry the complete offline-reading snapshot (see
+  // BookmarksRepositoryImpl) instead of just an id. `savedAt` is distinct
+  // from `createdAt`/`lastAccessed` — it is set once, when the user bookmarks
+  // the story, and preserved across later content refreshes.
+  static const int _databaseVersion = 2;
 
   Database? _database;
 
@@ -16,11 +29,13 @@ class DatabaseService {
   }
 
   Future<Database> _initDatabase() async {
-    String path = join(await getDatabasesPath(), _databaseName);
+    final path =
+        _databasePathOverride ?? join(await getDatabasesPath(), _databaseName);
     return await openDatabase(
       path,
       version: _databaseVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
@@ -38,10 +53,14 @@ class DatabaseService {
         publishedAt INTEGER NOT NULL,
         author TEXT,
         authorAvatarUrl TEXT,
+        sourceName TEXT,
+        sourceUrl TEXT,
+        language TEXT,
         isBookmarked INTEGER DEFAULT 0,
         isRead INTEGER DEFAULT 0,
         createdAt INTEGER DEFAULT (strftime('%%s', 'now')),
         lastAccessed INTEGER DEFAULT 0,
+        savedAt INTEGER,
         syncStatus TEXT DEFAULT 'synced'
       )
     ''');
@@ -76,6 +95,17 @@ class DatabaseService {
         FOREIGN KEY (articleId) REFERENCES articles(id) ON DELETE CASCADE
       )
     ''');
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      // Idempotent-by-construction: onUpgrade only runs for dbs that existed
+      // at a lower version, so these columns are never already present.
+      await db.execute('ALTER TABLE articles ADD COLUMN sourceName TEXT');
+      await db.execute('ALTER TABLE articles ADD COLUMN sourceUrl TEXT');
+      await db.execute('ALTER TABLE articles ADD COLUMN language TEXT');
+      await db.execute('ALTER TABLE articles ADD COLUMN savedAt INTEGER');
+    }
   }
 
   // Article operations

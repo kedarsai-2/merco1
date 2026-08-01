@@ -710,6 +710,12 @@
   "feedReactionRemoved": "प्रतिक्रिया काढली",
   "feedActionClose": "बंद करा",
   "feedActionBookmark": "बुकमार्क",
+  "feedNotInterestedAction": "रस नाही",
+  "feedNotInterestedSubtitle": "ही बातमी तुमच्या फीडमधून लपवा",
+  "feedStoryHidden": "बातमी लपवली",
+  "a11yNotInterested": "रस नाही म्हणून चिन्हांकित करा",
+  "feedMoreActionsSemantic": "अधिक पर्याय",
+  
   "feedActionRemoveBookmark": "बुकमार्क काढा",
   "feedActionSaveOffline": "ऑफलाइन वाचण्यासाठी जतन करा",
   "feedActionRemoveSaved": "जतन केलेल्यांमधून काढा",

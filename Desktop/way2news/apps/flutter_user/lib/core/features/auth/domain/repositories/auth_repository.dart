@@ -16,4 +16,14 @@ abstract interface class AuthRepository {
   ResultFuture<void> logout();
 
   ResultFuture<User> getCurrentUser();
+
+  /// Persists onboarding personalization (language, interests, district,
+  /// state) to the authenticated user's backend profile. Only non-null
+  /// fields are sent — omitted fields are left unchanged server-side.
+  ResultFuture<User> updateProfile({
+    List<String>? interests,
+    List<String>? preferredLanguages,
+    String? district,
+    String? state,
+  });
 }

@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../database/database_service.dart';
 import '../../../../network/dio_client.dart';
+import '../../../../network/network_info.dart';
 import '../../../../storage/storage_providers.dart';
 import '../../../../../shared/models/article_preview.dart';
 import '../../../../../shared/models/comment_preview.dart';
@@ -33,6 +35,7 @@ final bookmarksRepositoryProvider = Provider<BookmarksRepository>((ref) {
     ref.watch(sharedPreferencesProvider),
     ref.watch(dioProvider),
     ref.watch(contentRepositoryProvider),
+    ref.watch(databaseServiceProvider),
   );
 });
 
@@ -47,8 +50,12 @@ class BookmarkedIdsNotifier extends StateNotifier<Set<String>> {
   BookmarkedIdsNotifier(this._repo) : super(_repo.getBookmarkedIds());
   final BookmarksRepository _repo;
 
-  Future<void> toggle(String articleId) async {
-    await _repo.toggleBookmark(articleId);
+  Future<void> toggle(
+    String articleId, {
+    ArticlePreview? preview,
+    ArticleDetail? detail,
+  }) async {
+    await _repo.toggleBookmark(articleId, preview: preview, detail: detail);
     state = _repo.getBookmarkedIds();
   }
 
@@ -60,6 +67,15 @@ class BookmarkedIdsNotifier extends StateNotifier<Set<String>> {
   }
 
   bool isBookmarked(String id) => state.contains(id);
+
+  /// Full cached content for a saved article — reads local storage only,
+  /// never the network.
+  Future<ArticleDetail?> getCachedArticle(String id) =>
+      _repo.getCachedArticle(id);
+
+  /// Refreshes the cached content for an already-saved article without
+  /// resetting when it was originally saved.
+  Future<void> refreshCache(ArticleDetail detail) => _repo.refreshCache(detail);
 }
 
 // ─── Feed ────────────────────────────────────────────────────────────────────
@@ -488,16 +504,50 @@ class FeedNotifier extends StateNotifier<FeedState> {
     String? cursor,
   }) {
     final content = _content;
+    final personalization = _savedPersonalization();
     if (content is FallbackContentRepository) {
       return content.getFeedWithFallbackStatus(
         categorySlug: categorySlug,
         limit: limit,
         cursor: cursor,
+        languages: personalization.languages,
+        interests: personalization.interests,
+        district: personalization.district,
       );
     }
     return content
-        .getFeed(categorySlug: categorySlug, limit: limit, cursor: cursor)
+        .getFeed(
+          categorySlug: categorySlug,
+          limit: limit,
+          cursor: cursor,
+          languages: personalization.languages,
+          interests: personalization.interests,
+          district: personalization.district,
+        )
         .then((result) => FallbackRead(result));
+  }
+
+  /// The device's saved onboarding personalization, read fresh on every feed
+  /// request so a change in Settings takes effect on the next load/refresh
+  /// without needing to reconstruct the notifier.
+  ///
+  /// Safe default: if preferences storage isn't available for any reason,
+  /// this returns no filters at all rather than failing the feed load — an
+  /// unfiltered feed is always a valid fallback.
+  ({List<String>? languages, List<String>? interests, String? district})
+      _savedPersonalization() {
+    try {
+      final prefs = _ref.read(preferencesStorageProvider);
+      final interests = prefs.interests;
+      final district = prefs.district;
+      return (
+        languages: [prefs.languageCode],
+        interests: interests.isEmpty ? null : interests.toList(),
+        district: district,
+      );
+    } catch (_) {
+      return (languages: null, interests: null, district: null);
+    }
   }
 
   /// Pre-fetch full story bodies for adjacent pages in the page-turn feed.
@@ -512,20 +562,97 @@ class FeedNotifier extends StateNotifier<FeedState> {
     }
   }
 
-  void toggleReaction(String articleId, bool isLiked) {
-    state = state.copyWith(
-      articles: state.articles.map((article) {
-        if (article.id != articleId) return article;
-        final delta = isLiked && !article.isLiked
-            ? 1
-            : !isLiked && article.isLiked
-                ? -1
-                : 0;
-        return article.copyWith(
-          isLiked: isLiked,
-          likeCount: (article.likeCount + delta).clamp(0, 1 << 31).toInt(),
+  /// Optimistically flips the like on [articleId] and persists it to the
+  /// backend (`POST`/`DELETE /articles/:id/reactions`). On failure the local
+  /// state is rolled back so the UI never reports a like the server rejected.
+  Future<void> toggleReaction(String articleId, bool isLiked) async {
+    final index = state.articles.indexWhere((a) => a.id == articleId);
+    if (index == -1) return;
+    final original = state.articles[index];
+    // No-op if already in the requested state (avoids double-counting).
+    if (original.isLiked == isLiked) return;
+
+    state = state.copyWith(articles: _applyReaction(articleId, isLiked));
+
+    final result = isLiked
+        ? await _content.likeArticle(articleId)
+        : await _content.unlikeArticle(articleId);
+    if (!mounted) return;
+    result.fold(
+      (_) {
+        // Roll back to the pre-tap like state/count for just this article.
+        final i = state.articles.indexWhere((a) => a.id == articleId);
+        if (i == -1) return;
+        final rolled = [...state.articles];
+        rolled[i] = rolled[i].copyWith(
+          isLiked: original.isLiked,
+          likeCount: original.likeCount,
         );
-      }).toList(),
+        state = state.copyWith(articles: rolled);
+      },
+      (_) {},
+    );
+  }
+
+  List<ArticlePreview> _applyReaction(String articleId, bool isLiked) {
+    return state.articles.map((article) {
+      if (article.id != articleId) return article;
+      final delta = isLiked && !article.isLiked
+          ? 1
+          : !isLiked && article.isLiked
+              ? -1
+              : 0;
+      return article.copyWith(
+        isLiked: isLiked,
+        likeCount: (article.likeCount + delta).clamp(0, 1 << 31).toInt(),
+      );
+    }).toList();
+  }
+
+  /// Optimistically removes [articleId] from the feed and persists the hide
+  /// to the backend. On backend failure the article is restored to its
+  /// original position. The caller is responsible for showing an Undo snackbar
+  /// and calling [unhideStory] if the user taps it.
+  Future<void> hideStory(String articleId) async {
+    final index = state.articles.indexWhere((a) => a.id == articleId);
+    if (index == -1) return;
+    final original = state.articles[index];
+
+    final updated = [...state.articles];
+    updated.removeAt(index);
+    state = state.copyWith(articles: updated);
+
+    final result = await _content.hideArticle(articleId);
+    if (!mounted) return;
+    result.fold(
+      (_) {
+        final restored = [...state.articles];
+        restored.insert(index.clamp(0, restored.length), original);
+        state = state.copyWith(articles: restored);
+      },
+      (_) {},
+    );
+  }
+
+  /// Re-inserts [article] at [originalIndex] and calls the backend to undo the
+  /// hide. Guards against duplicate insertion (race condition: Undo tapped
+  /// after a backend-triggered rollback already restored the article).
+  Future<void> unhideStory(ArticlePreview article, int originalIndex) async {
+    if (state.articles.any((a) => a.id == article.id)) return;
+
+    final insertAt = originalIndex.clamp(0, state.articles.length);
+    final restored = [...state.articles]..insert(insertAt, article);
+    state = state.copyWith(articles: restored);
+
+    final result = await _content.unhideArticle(article.id);
+    if (!mounted) return;
+    result.fold(
+      (_) {
+        final rolled = [...state.articles];
+        rolled.removeWhere((a) => a.id == article.id);
+        state = state.copyWith(articles: rolled);
+      },
+      (_) {},
     );
   }
 
@@ -534,12 +661,24 @@ class FeedNotifier extends StateNotifier<FeedState> {
     String? cursor,
   ]) async {
     try {
+      final personalization = _savedPersonalization();
       final response = await _dio.get<Map<String, dynamic>>(
         '/feed',
         queryParameters: {
           'userId': userId,
           'limit': FeedState.pageSize.toString(),
           if (cursor != null) 'cursor': cursor,
+          if (personalization.languages != null &&
+              personalization.languages!.isNotEmpty)
+            'languages': personalization.languages!.join(','),
+          if (personalization.interests != null &&
+              personalization.interests!.isNotEmpty)
+            'interests': personalization.interests!
+                .map((i) => i.toLowerCase())
+                .join(','),
+          if (personalization.district != null &&
+              personalization.district!.isNotEmpty)
+            'district': personalization.district,
         },
       );
       return _PersonalizedFeedPage(
@@ -691,19 +830,31 @@ final articleDetailProvider = StateNotifierProvider.family<
     id,
     ref.watch(contentRepositoryProvider),
     ref.watch(bookmarkedIdsProvider.notifier),
+    ref.watch(networkInfoProvider),
   );
 });
 
 class ArticleDetailNotifier extends StateNotifier<ArticleDetailState> {
-  ArticleDetailNotifier(this._id, this._content, this._bookmarks)
-      : super(const ArticleDetailState(isLoading: true)) {
+  ArticleDetailNotifier(
+    this._id,
+    this._content,
+    this._bookmarks,
+    this._networkInfo,
+  ) : super(const ArticleDetailState(isLoading: true)) {
     load();
   }
 
   final String _id;
   final ContentRepository _content;
   final BookmarkedIdsNotifier _bookmarks;
+  final NetworkInfo _networkInfo;
 
+  /// Opening a saved article must never require a successful API request:
+  /// while offline, this reads the local cache directly and never attempts
+  /// the network at all (no timeout wait); while online, it prefers fresh
+  /// content but falls back to the cache on failure, and refreshes the
+  /// cache on success for anything already bookmarked (content stays
+  /// current without ever clearing the saved status).
   Future<void> load() async {
     state = state.copyWith(
       isLoading: true,
@@ -711,14 +862,62 @@ class ArticleDetailNotifier extends StateNotifier<ArticleDetailState> {
       issue: null,
       isFallbackContent: false,
     );
+
+    final online = await _networkInfo.isConnected;
+    final cached = await _bookmarks.getCachedArticle(_id);
+    // This notifier is a family member that watches the repository, bookmark,
+    // and connectivity providers, so a sign-in/sign-out (or any rebuild of
+    // `dioProvider`) disposes it mid-load. Assigning `state` after that throws
+    // a StateError out of an async gap where nothing can catch it.
+    if (!mounted) return;
+
+    if (!online) {
+      if (cached != null) {
+        state = state.copyWith(
+          isLoading: false,
+          article: cached,
+          error: null,
+          issue: null,
+          isFallbackContent: false,
+        );
+      } else {
+        state = state.copyWith(
+          isLoading: false,
+          article: null,
+          error: 'This saved story hasn\'t been downloaded yet. Connect to '
+              'the internet to load it.',
+          issue: const FeedIssue(
+            kind: FeedIssueKind.offline,
+            message: 'This saved story hasn\'t been downloaded yet. '
+                'Connect to the internet to load it.',
+          ),
+          isFallbackContent: false,
+        );
+      }
+      return;
+    }
+
     final read = await _getArticleWithStatus();
+    if (!mounted) return;
     read.result.fold(
-      (f) => state = state.copyWith(
-        isLoading: false,
-        error: f.userMessage,
-        issue: FeedIssue.fromFailure(f),
-        isFallbackContent: false,
-      ),
+      (f) {
+        if (cached != null) {
+          state = state.copyWith(
+            isLoading: false,
+            article: cached,
+            error: null,
+            issue: FeedIssue.fromFailure(f),
+            isFallbackContent: true,
+          );
+          return;
+        }
+        state = state.copyWith(
+          isLoading: false,
+          error: f.userMessage,
+          issue: FeedIssue.fromFailure(f),
+          isFallbackContent: false,
+        );
+      },
       (article) {
         final issue = read.fallbackCause == null
             ? null
@@ -733,6 +932,10 @@ class ArticleDetailNotifier extends StateNotifier<ArticleDetailState> {
         // Best-effort read tracking for /users/me/history (non-blocking).
         // ignore: unawaited_futures
         _content.recordArticleRead(article.id);
+        // Keep an already-saved story's offline copy current (requirement:
+        // updates refresh cached content without clearing saved status).
+        // ignore: unawaited_futures
+        _bookmarks.refreshCache(article);
       },
     );
   }
@@ -745,7 +948,8 @@ class ArticleDetailNotifier extends StateNotifier<ArticleDetailState> {
     return content.getArticleById(_id).then((result) => FallbackRead(result));
   }
 
-  Future<void> toggleBookmark() => _bookmarks.toggle(_id);
+  Future<void> toggleBookmark() =>
+      _bookmarks.toggle(_id, detail: state.article);
 
   bool get isBookmarked => _bookmarks.isBookmarked(_id);
 
@@ -1032,6 +1236,7 @@ class NotificationsState {
     this.issue,
     this.readSyncingIds = const {},
     this.readFailedIds = const {},
+    this.unreadCount = 0,
   });
 
   final List<NotificationItem> items;
@@ -1039,6 +1244,12 @@ class NotificationsState {
   final NotificationsIssue? issue;
   final Set<String> readSyncingIds;
   final Set<String> readFailedIds;
+
+  /// Authoritative unread count from the backend (see
+  /// `ContentRepository.getUnreadNotificationsCount`) — adjusted optimistically
+  /// alongside [items] by [NotificationsNotifier.markRead]/[markAllRead], and
+  /// rolled back together with [items] if the server call fails.
+  final int unreadCount;
 
   String? get error => issue?.message;
 
@@ -1048,6 +1259,7 @@ class NotificationsState {
     NotificationsIssue? issue,
     Set<String>? readSyncingIds,
     Set<String>? readFailedIds,
+    int? unreadCount,
     bool clearIssue = false,
   }) {
     return NotificationsState(
@@ -1056,13 +1268,17 @@ class NotificationsState {
       issue: clearIssue ? null : issue ?? this.issue,
       readSyncingIds: readSyncingIds ?? this.readSyncingIds,
       readFailedIds: readFailedIds ?? this.readFailedIds,
+      unreadCount: unreadCount ?? this.unreadCount,
     );
   }
 }
 
 final notificationsProvider =
     StateNotifierProvider<NotificationsNotifier, NotificationsState>((ref) {
-  return NotificationsNotifier(ref.watch(contentRepositoryProvider));
+  return NotificationsNotifier(
+    ref.watch(contentRepositoryProvider),
+    networkInfo: ref.watch(networkInfoProvider),
+  );
 });
 
 final unreadNotificationsCountProvider = Provider<int>((ref) {
@@ -1071,27 +1287,63 @@ final unreadNotificationsCountProvider = Provider<int>((ref) {
   );
   if (!authenticated) return 0;
   return ref.watch(
-    notificationsProvider.select(
-      (state) => state.items.where((item) => !item.isRead).length,
-    ),
+    notificationsProvider.select((state) => state.unreadCount),
   );
 });
 
 class NotificationsNotifier extends StateNotifier<NotificationsState> {
-  NotificationsNotifier(this._content)
-      : super(const NotificationsState(isLoading: true)) {
+  NotificationsNotifier(
+    this._content, {
+    required NetworkInfo networkInfo,
+  })  : _networkInfo = networkInfo,
+        super(const NotificationsState(isLoading: true)) {
     load();
+    _connectivitySubscription =
+        _networkInfo.connectionStream.listen(_onConnectivityChanged);
   }
 
   final ContentRepository _content;
+  final NetworkInfo _networkInfo;
+  StreamSubscription<bool>? _connectivitySubscription;
+  bool _wasOnline = true;
   int _requestId = 0;
+
+  @override
+  void dispose() {
+    _connectivitySubscription?.cancel();
+    super.dispose();
+  }
+
+  /// Reconnect sync: when connectivity flips from offline to online, refresh
+  /// from the server (the source of truth) and retry any mark-read calls that
+  /// previously failed while offline.
+  void _onConnectivityChanged(bool online) {
+    final justReconnected = online && !_wasOnline;
+    _wasOnline = online;
+    if (!justReconnected) return;
+    unawaited(_resync());
+  }
+
+  Future<void> _resync() async {
+    await load();
+    if (!mounted) return;
+    for (final id in state.readFailedIds.toList()) {
+      if (!mounted) return;
+      await markRead(id);
+    }
+  }
 
   Future<void> load() async {
     final requestId = ++_requestId;
     state = state.copyWith(isLoading: true, clearIssue: true);
-    final result = await _content.getNotifications();
+    // Both requests are started before either is awaited, so they run
+    // concurrently rather than sequentially.
+    final itemsFuture = _content.getNotifications();
+    final countFuture = _content.getUnreadNotificationsCount();
+    final itemsResult = await itemsFuture;
+    final countResult = await countFuture;
     if (!mounted || requestId != _requestId) return;
-    result.fold(
+    itemsResult.fold(
       (failure) => state = state.copyWith(
         isLoading: false,
         issue: NotificationsIssue.fromFailure(failure),
@@ -1099,23 +1351,51 @@ class NotificationsNotifier extends StateNotifier<NotificationsState> {
       (items) => state = state.copyWith(
         items: items,
         isLoading: false,
+        // Fall back to a local count only if the dedicated endpoint failed —
+        // the list call itself succeeded, so this is still a real count, just
+        // not backend-authoritative.
+        unreadCount: countResult.fold(
+          (_) => items.where((item) => !item.isRead).length,
+          (count) => count,
+        ),
         clearIssue: true,
       ),
     );
   }
 
+  /// Flips [id] to read immediately (optimistic), then confirms with the
+  /// server. On failure, the item and unread count are rolled back and [id]
+  /// is added to `readFailedIds` for retry (surfaced in the UI, and retried
+  /// automatically on reconnect).
   Future<bool> markRead(String id) async {
     if (state.readSyncingIds.contains(id)) return false;
+    final index = state.items.indexWhere((item) => item.id == id);
+    if (index == -1) return false;
+    final original = state.items[index];
+    if (original.isRead) return true;
+
+    final optimisticItems = [...state.items];
+    optimisticItems[index] = original.copyWith(isRead: true);
     state = state.copyWith(
+      items: optimisticItems,
+      unreadCount: (state.unreadCount - 1).clamp(0, 1 << 31),
       readSyncingIds: {...state.readSyncingIds, id},
       readFailedIds: state.readFailedIds.difference({id}),
       clearIssue: true,
     );
+
     final result = await _content.markNotificationRead(id);
     if (!mounted) return false;
     return result.fold(
       (failure) {
+        final rolledBack = [...state.items];
+        final rollbackIndex = rolledBack.indexWhere((item) => item.id == id);
+        if (rollbackIndex != -1) {
+          rolledBack[rollbackIndex] = original;
+        }
         state = state.copyWith(
+          items: rolledBack,
+          unreadCount: state.unreadCount + 1,
           readSyncingIds: state.readSyncingIds.difference({id}),
           readFailedIds: {...state.readFailedIds, id},
           issue: NotificationsIssue.fromFailure(failure),
@@ -1124,9 +1404,6 @@ class NotificationsNotifier extends StateNotifier<NotificationsState> {
       },
       (_) {
         state = state.copyWith(
-          items: state.items
-              .map((item) => item.id == id ? _asRead(item) : item)
-              .toList(),
           readSyncingIds: state.readSyncingIds.difference({id}),
           readFailedIds: state.readFailedIds.difference({id}),
           clearIssue: true,
@@ -1136,26 +1413,90 @@ class NotificationsNotifier extends StateNotifier<NotificationsState> {
     );
   }
 
+  /// Flips every currently-unread item to read immediately (optimistic), then
+  /// confirms with a single batch server call. On failure, all of them are
+  /// rolled back together.
   Future<bool> markAllRead() async {
-    var allSynced = true;
-    for (final item in state.items.where((item) => !item.isRead).toList()) {
-      final synced = await markRead(item.id);
-      allSynced = allSynced && synced;
-    }
-    return allSynced;
-  }
+    final unreadIds =
+        state.items.where((item) => !item.isRead).map((i) => i.id).toSet();
+    if (unreadIds.isEmpty) return true;
 
-  NotificationItem _asRead(NotificationItem item) {
-    return NotificationItem(
-      id: item.id,
-      title: item.title,
-      body: item.body,
-      createdAt: item.createdAt,
-      articleId: item.articleId,
-      isRead: true,
-      type: item.type,
+    final original = state.items;
+    state = state.copyWith(
+      items: state.items
+          .map((item) =>
+              unreadIds.contains(item.id) ? item.copyWith(isRead: true) : item)
+          .toList(),
+      unreadCount: 0,
+      readSyncingIds: {...state.readSyncingIds, ...unreadIds},
+      readFailedIds: state.readFailedIds.difference(unreadIds),
+      clearIssue: true,
+    );
+
+    final result = await _content.markAllNotificationsRead();
+    if (!mounted) return false;
+    return result.fold(
+      (failure) {
+        state = state.copyWith(
+          items: original,
+          unreadCount: unreadIds.length,
+          readSyncingIds: state.readSyncingIds.difference(unreadIds),
+          readFailedIds: {...state.readFailedIds, ...unreadIds},
+          issue: NotificationsIssue.fromFailure(failure),
+        );
+        return false;
+      },
+      (_) {
+        state = state.copyWith(
+          readSyncingIds: state.readSyncingIds.difference(unreadIds),
+          readFailedIds: state.readFailedIds.difference(unreadIds),
+          clearIssue: true,
+        );
+        return true;
+      },
     );
   }
+}
+
+// ─── Related articles ────────────────────────────────────────────────────────
+
+final relatedArticlesProvider =
+    FutureProvider.family<List<ArticlePreview>, String>((ref, articleId) async {
+  final result =
+      await ref.read(contentRepositoryProvider).getRelatedArticles(articleId);
+  return result.fold((_) => [], (articles) => articles);
+});
+
+// ─── Muted sources ───────────────────────────────────────────────────────────
+
+final mutedSourcesProvider =
+    StateNotifierProvider<MutedSourcesNotifier, Set<String>>((ref) {
+  return MutedSourcesNotifier(ref.watch(contentRepositoryProvider));
+});
+
+class MutedSourcesNotifier extends StateNotifier<Set<String>> {
+  MutedSourcesNotifier(this._repo) : super(const {}) {
+    _load();
+  }
+  final ContentRepository _repo;
+
+  Future<void> _load() async {
+    final result = await _repo.getMutedSources();
+    if (!mounted) return;
+    result.fold((_) {}, (sources) => state = sources.toSet());
+  }
+
+  Future<void> mute(String sourceId) async {
+    state = {...state, sourceId};
+    await _repo.muteSource(sourceId);
+  }
+
+  Future<void> unmute(String sourceId) async {
+    state = state.where((s) => s != sourceId).toSet();
+    await _repo.unmuteSource(sourceId);
+  }
+
+  bool isMuted(String sourceId) => state.contains(sourceId);
 }
 
 // ─── Comments ────────────────────────────────────────────────────────────────
@@ -1166,12 +1507,49 @@ class CommentsState {
     this.isLoading = false,
     this.isPosting = false,
     this.error,
+    this.hasMore = false,
+    this.nextCursor,
+    this.expandedReplies = const {},
+    this.replyLoading = const {},
   });
 
   final List<CommentPreview> comments;
   final bool isLoading;
   final bool isPosting;
   final String? error;
+  final bool hasMore;
+  final String? nextCursor;
+
+  /// Comment IDs whose reply threads are currently expanded in the UI.
+  final Set<String> expandedReplies;
+
+  /// Comment IDs whose replies are currently being fetched.
+  final Set<String> replyLoading;
+
+  CommentsState copyWith({
+    List<CommentPreview>? comments,
+    bool? isLoading,
+    bool? isPosting,
+    String? error,
+    bool? hasMore,
+    Object? nextCursor = _unsetCursor,
+    Set<String>? expandedReplies,
+    Set<String>? replyLoading,
+    bool clearError = false,
+  }) {
+    return CommentsState(
+      comments: comments ?? this.comments,
+      isLoading: isLoading ?? this.isLoading,
+      isPosting: isPosting ?? this.isPosting,
+      error: clearError ? null : error ?? this.error,
+      hasMore: hasMore ?? this.hasMore,
+      nextCursor: identical(nextCursor, _unsetCursor)
+          ? this.nextCursor
+          : nextCursor as String?,
+      expandedReplies: expandedReplies ?? this.expandedReplies,
+      replyLoading: replyLoading ?? this.replyLoading,
+    );
+  }
 }
 
 final commentsProvider =
@@ -1192,32 +1570,243 @@ class CommentsNotifier extends StateNotifier<CommentsState> {
   final String _articleId;
   final ContentRepository _content;
 
+  static const _pageSize = 20;
+
   Future<void> load() async {
+    state = state.copyWith(isLoading: true, clearError: true);
     final result = await _content.getComments(_articleId);
+    // Same disposal hazard as ArticleDetailNotifier: this is a family member
+    // watching contentRepositoryProvider, so an auth change mid-load disposes
+    // it and a later `state =` would throw into an uncatchable async gap.
+    if (!mounted) return;
     result.fold(
       (f) => state = CommentsState(error: f.userMessage),
-      (comments) => state = CommentsState(comments: comments),
+      (comments) {
+        final top = comments.where((c) => c.parentId == null).toList();
+        state = CommentsState(
+          comments: top,
+          hasMore: top.length >= _pageSize,
+          nextCursor: _cursorAfter(top),
+        );
+      },
     );
+  }
+
+  Future<void> loadMore() async {
+    if (state.isLoading || !state.hasMore) return;
+    final result = await _content.getComments(_articleId);
+    if (!mounted) return;
+    result.fold((_) {}, (comments) {
+      final existingIds = state.comments.map((c) => c.id).toSet();
+      final incoming = comments
+          .where((c) => c.parentId == null && !existingIds.contains(c.id))
+          .toList();
+      state = state.copyWith(
+        comments: [...state.comments, ...incoming],
+        hasMore: incoming.length >= _pageSize,
+        nextCursor: _cursorAfter([...state.comments, ...incoming]),
+      );
+    });
   }
 
   Future<bool> post(String body) async {
     if (state.isPosting) return false;
-    state = CommentsState(comments: state.comments, isPosting: true);
+    state = state.copyWith(isPosting: true, clearError: true);
     final result = await _content.postComment(_articleId, body);
+    if (!mounted) return false;
     return result.fold(
       (f) {
-        state = CommentsState(
-          comments: state.comments,
-          error: f.userMessage,
-        );
+        state = state.copyWith(isPosting: false, error: f.userMessage);
         return false;
       },
       (comment) {
-        state = CommentsState(
+        state = state.copyWith(
+          isPosting: false,
           comments: [comment, ...state.comments],
+          clearError: true,
         );
         return true;
       },
     );
+  }
+
+  /// Loads (and expands) the reply thread for [commentId]. Replies are stored
+  /// inline in [CommentsState.comments] carrying their `parentId`, and the UI
+  /// renders them under the parent when it is in [expandedReplies].
+  Future<void> loadReplies(String commentId) async {
+    // Toggle collapse when already expanded.
+    if (state.expandedReplies.contains(commentId)) {
+      state = state.copyWith(
+        expandedReplies: state.expandedReplies.difference({commentId}),
+      );
+      return;
+    }
+
+    final alreadyLoaded = state.comments.any((c) => c.parentId == commentId);
+    if (alreadyLoaded) {
+      state = state.copyWith(
+        expandedReplies: {...state.expandedReplies, commentId},
+      );
+      return;
+    }
+
+    state = state.copyWith(
+      replyLoading: {...state.replyLoading, commentId},
+    );
+    final result = await _content.getReplies(_articleId, commentId);
+    if (!mounted) return;
+    result.fold(
+      (f) => state = state.copyWith(
+        replyLoading: state.replyLoading.difference({commentId}),
+        error: f.userMessage,
+      ),
+      (replies) {
+        final parentIndex = state.comments.indexWhere((c) => c.id == commentId);
+        final comments = [...state.comments];
+        if (parentIndex != -1) {
+          comments.insertAll(parentIndex + 1, replies);
+        } else {
+          comments.addAll(replies);
+        }
+        state = state.copyWith(
+          comments: comments,
+          expandedReplies: {...state.expandedReplies, commentId},
+          replyLoading: state.replyLoading.difference({commentId}),
+        );
+      },
+    );
+  }
+
+  Future<bool> postReply(String parentCommentId, String body) async {
+    final result = await _content.postReply(_articleId, parentCommentId, body);
+    if (!mounted) return false;
+    return result.fold(
+      (f) {
+        state = state.copyWith(error: f.userMessage);
+        return false;
+      },
+      (reply) {
+        final parentIndex =
+            state.comments.indexWhere((c) => c.id == parentCommentId);
+        final comments = [...state.comments];
+        if (parentIndex != -1) {
+          comments[parentIndex] = comments[parentIndex].copyWith(
+            replyCount: comments[parentIndex].replyCount + 1,
+          );
+          comments.insert(parentIndex + 1, reply);
+        }
+        state = state.copyWith(
+          comments: comments,
+          expandedReplies: {...state.expandedReplies, parentCommentId},
+          clearError: true,
+        );
+        return true;
+      },
+    );
+  }
+
+  /// Optimistically toggles the like on [commentId], reverting on failure.
+  Future<void> toggleReaction(String commentId) async {
+    final index = state.comments.indexWhere((c) => c.id == commentId);
+    if (index == -1) return;
+    final original = state.comments[index];
+    final optimistic = original.copyWith(
+      isLiked: !original.isLiked,
+      likeCount: (original.likeCount + (original.isLiked ? -1 : 1))
+          .clamp(0, 1 << 31)
+          .toInt(),
+    );
+    state = state.copyWith(comments: _replaceAt(index, optimistic));
+
+    final result = await _content.toggleCommentReaction(_articleId, commentId);
+    if (!mounted) return;
+    result.fold(
+      (_) {
+        final i = state.comments.indexWhere((c) => c.id == commentId);
+        if (i != -1) state = state.copyWith(comments: _replaceAt(i, original));
+      },
+      (updated) {
+        final i = state.comments.indexWhere((c) => c.id == commentId);
+        if (i != -1) {
+          state = state.copyWith(
+            comments: _replaceAt(
+              i,
+              state.comments[i].copyWith(
+                isLiked: updated.isLiked,
+                likeCount: updated.likeCount,
+              ),
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  Future<bool> editComment(String commentId, String newBody) async {
+    final result = await _content.editComment(_articleId, commentId, newBody);
+    if (!mounted) return false;
+    return result.fold(
+      (f) {
+        state = state.copyWith(error: f.userMessage);
+        return false;
+      },
+      (updated) {
+        final i = state.comments.indexWhere((c) => c.id == commentId);
+        if (i != -1) {
+          state = state.copyWith(
+            comments: _replaceAt(
+              i,
+              state.comments[i].copyWith(body: updated.body, isEdited: true),
+            ),
+            clearError: true,
+          );
+        }
+        return true;
+      },
+    );
+  }
+
+  Future<bool> deleteComment(String commentId) async {
+    final original = state.comments;
+    // Optimistically drop the comment (and any of its loaded replies).
+    state = state.copyWith(
+      comments: state.comments
+          .where((c) => c.id != commentId && c.parentId != commentId)
+          .toList(),
+      expandedReplies: state.expandedReplies.difference({commentId}),
+      clearError: true,
+    );
+    final result = await _content.deleteComment(_articleId, commentId);
+    if (!mounted) return false;
+    return result.fold(
+      (f) {
+        state = state.copyWith(comments: original, error: f.userMessage);
+        return false;
+      },
+      (_) => true,
+    );
+  }
+
+  Future<bool> reportComment(String commentId, String reason) async {
+    final result = await _content.reportComment(_articleId, commentId, reason);
+    if (!mounted) return false;
+    return result.fold(
+      (f) {
+        state = state.copyWith(error: f.userMessage);
+        return false;
+      },
+      (_) => true,
+    );
+  }
+
+  List<CommentPreview> _replaceAt(int index, CommentPreview comment) {
+    final comments = [...state.comments];
+    comments[index] = comment;
+    return comments;
+  }
+
+  String? _cursorAfter(List<CommentPreview> comments) {
+    if (comments.isEmpty) return null;
+    return comments.last.createdAt.toUtc().toIso8601String();
   }
 }

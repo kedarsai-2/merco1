@@ -1,0 +1,70 @@
+name: Mobile Release Candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_notes:
+        description: Release notes for the signed candidate
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  android-user-rc:
+    name: Signed Android user RC
+    runs-on: ubuntu-latest
+    environment: mobile-release
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Materialize ephemeral signing and Firebase configuration
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${ANDROID_KEYSTORE_BASE64:?Missing Android keystore secret}"
+          : "${GOOGLE_SERVICES_JSON_BASE64:?Missing Firebase config secret}"
+          : "${ANDROID_KEY_ALIAS:?Missing key alias}"
+          : "${ANDROID_KEY_PASSWORD:?Missing key password}"
+          : "${ANDROID_STORE_PASSWORD:?Missing store password}"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/way2news-user.jks"
+          printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > apps/flutter_user/android/app/google-services.json
+          cat > apps/flutter_user/android/key.properties <<EOF
+          storeFile=$RUNNER_TEMP/way2news-user.jks
+          storePassword=$ANDROID_STORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+
+      - name: Build, hash, distribute, and upload symbols
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          FIREBASE_ANDROID_APP_ID_USER: ${{ secrets.FIREBASE_ANDROID_APP_ID_USER }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: bash scripts/distribute-flutter-user.sh
+
+      - name: Remove ephemeral credentials
+        if: always()
+        run: |
+          rm -f apps/flutter_user/android/key.properties
+          rm -f apps/flutter_user/android/app/google-services.json
+          rm -f "$RUNNER_TEMP/way2news-user.jks"

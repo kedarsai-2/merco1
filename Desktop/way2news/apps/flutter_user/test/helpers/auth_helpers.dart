@@ -24,13 +24,19 @@ class FakeAuthRepository implements AuthRepository {
       email: 'test@domain.com',
       name: 'Test User',
     )),
-  });
+    Result<User>? updateProfileResult,
+  }) : updateProfileResult = updateProfileResult ?? getCurrentUserResult;
 
   final Result<OtpSendResponse> sendOtpResult;
   final Result<AuthTokens> verifyOtpResult;
   final Result<AuthTokens> refreshResult;
   final Result<void> logoutResult;
   final Result<User> getCurrentUserResult;
+  final Result<User> updateProfileResult;
+
+  final List<Map<String, dynamic>> _updateProfileCalls = [];
+  List<Map<String, dynamic>> get updateProfileCalls =>
+      List.unmodifiable(_updateProfileCalls);
 
   final List<String> _sentOtps = [];
   List<String> get sentOtps => List.unmodifiable(_sentOtps);
@@ -71,6 +77,22 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<Result<User>> getCurrentUser() async {
     return getCurrentUserResult;
+  }
+
+  @override
+  Future<Result<User>> updateProfile({
+    List<String>? interests,
+    List<String>? preferredLanguages,
+    String? district,
+    String? state,
+  }) async {
+    _updateProfileCalls.add({
+      if (interests != null) 'interests': interests,
+      if (preferredLanguages != null) 'preferredLanguages': preferredLanguages,
+      if (district != null) 'district': district,
+      if (state != null) 'state': state,
+    });
+    return updateProfileResult;
   }
 }
 

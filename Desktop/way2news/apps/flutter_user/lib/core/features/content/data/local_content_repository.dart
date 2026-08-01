@@ -17,7 +17,14 @@ class LocalContentRepository implements ContentRepository {
     String? categorySlug,
     int limit = 20,
     String? cursor,
+    List<String>? languages,
+    List<String>? interests,
+    String? district,
   }) async {
+    // Sample/cached content has no language, district, or interest metadata
+    // to filter on — the offline fallback intentionally shows the broader
+    // local catalog rather than an empty screen. languages/interests/district
+    // are accepted (to satisfy ContentRepository) but not applied here.
     await Future<void>.delayed(const Duration(milliseconds: 400));
     var articles = SampleContentCatalog.allArticles;
     if (categorySlug != null && categorySlug != 'all') {
@@ -96,6 +103,87 @@ class LocalContentRepository implements ContentRepository {
   }
 
   @override
+  ResultFuture<List<CommentPreview>> getReplies(
+      String articleId, String commentId) async {
+    return const Right([]);
+  }
+
+  @override
+  ResultFuture<CommentPreview> postReply(
+      String articleId, String parentCommentId, String body) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<CommentPreview> editComment(
+      String articleId, String commentId, String newBody) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> deleteComment(String articleId, String commentId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<CommentPreview> toggleCommentReaction(
+      String articleId, String commentId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> likeArticle(String articleId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> unlikeArticle(String articleId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> hideArticle(String articleId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> unhideArticle(String articleId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> reportComment(
+      String articleId, String commentId, String reason) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> reportArticle(String articleId, String reason) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<List<ArticlePreview>> getRelatedArticles(
+      String articleId) async {
+    return const Right([]);
+  }
+
+  @override
+  ResultFuture<List<String>> getMutedSources() async {
+    return const Right([]);
+  }
+
+  @override
+  ResultFuture<void> muteSource(String sourceId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
+  ResultFuture<void> unmuteSource(String sourceId) async {
+    return const Left(Failure.network(message: 'Offline'));
+  }
+
+  @override
   ResultFuture<List<NotificationItem>> getNotifications() async {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     return Right(SampleContentCatalog.notifications);
@@ -107,8 +195,23 @@ class LocalContentRepository implements ContentRepository {
   }
 
   @override
+  ResultFuture<int> markAllNotificationsRead() async {
+    return const Right(0);
+  }
+
+  @override
+  ResultFuture<int> getUnreadNotificationsCount() async {
+    return Right(
+      SampleContentCatalog.notifications.where((n) => !n.isRead).length,
+    );
+  }
+
+  @override
   Future<void> recordArticleRead(String articleId,
       {int readDurationSeconds = 0}) async {}
+
+  @override
+  Future<void> recordArticleShare(String articleId) async {}
 
   @override
   String? getBreakingHeadline() {

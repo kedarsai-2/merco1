@@ -1,0 +1,24 @@
+{
+  "name": "way2news-integration-tests",
+  "version": "1.0.0",
+  "description": "End-to-end integration tests for way2news backend services",
+  "private": true,
+  "scripts": {
+    "test": "jest --config jest.integration.config.js",
+    "test:watch": "jest --config jest.integration.config.js --watch",
+    "test:auth": "jest --config jest.integration.config.js --testPathPattern=01-auth",
+    "test:articles": "jest --config jest.integration.config.js --testPathPattern=02-articles",
+    "test:comments": "jest --config jest.integration.config.js --testPathPattern=03-comments",
+    "test:bookmarks": "jest --config jest.integration.config.js --testPathPattern=04-bookmarks",
+    "test:feed": "jest --config jest.integration.config.js --testPathPattern=05-feed",
+    "lint": "tsc --noEmit && eslint src/ --ext .ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "@types/node": "^20.11.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.4.0"
+  }
+}

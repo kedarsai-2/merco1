@@ -1,0 +1,225 @@
+x-common-env: &common-env
+  NODE_ENV: production
+  CORS_ORIGIN: "${CORS_ORIGIN:?Set the exact HTTPS production origins}"
+  JWT_SECRET: "${JWT_SECRET:?Load JWT_SECRET from the production secret store}"
+  JWT_ISSUER: way2news-auth
+  JWT_AUDIENCE: way2news-api
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: 5432
+  POSTGRES_DB: "${POSTGRES_DB:?Set POSTGRES_DB}"
+  POSTGRES_USER: "${POSTGRES_USER:?Set a least-privilege POSTGRES_USER}"
+  POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Load POSTGRES_PASSWORD from the secret store}"
+  POSTGRES_POOL_MAX: 20
+  RATE_LIMIT_REDIS_ENABLED: "true"
+  RATE_LIMIT_FAIL_CLOSED: "true"
+  REDIS_HOST: "${REDIS_HOST:?Set the managed Redis host}"
+  REDIS_PORT: "${REDIS_PORT:-6379}"
+  REDIS_PASSWORD: "${REDIS_PASSWORD:?Load REDIS_PASSWORD from the secret store}"
+  SKIP_MIGRATIONS: "true"
+  KAFKA_ENABLED: "${KAFKA_ENABLED:-false}"
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:?Set POSTGRES_DB}"
+      POSTGRES_USER: "${POSTGRES_USER:?Set POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d way2news"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      AUTH_SERVICE_PORT: 3000
+      AUTH_ACCESS_TOKEN_TTL: 900
+      AUTH_REFRESH_TOKEN_TTL: 1209600
+      AUTH_ISSUER: way2news-auth
+      AUTH_AUDIENCE: way2news-api
+      AUTH_ADMIN_EMAIL: "${AUTH_ADMIN_EMAIL:?Set the production admin email}"
+      AUTH_ADMIN_PASSWORD: "${AUTH_ADMIN_PASSWORD:?Load the admin password from the secret store}"
+      AUTH_SERVICE_CLIENT_SECRET: "${AUTH_SERVICE_CLIENT_SECRET:?Load the service client secret}"
+      HEALTH_URL: http://localhost:3000/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3000/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      USER_SERVICE_PORT: 3001
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      USER_SERVICE_AUTO_MIGRATE: "false"
+      OTP_TEST_MODE: "false"
+      OTP_EMAIL_PROVIDER: "${OTP_EMAIL_PROVIDER:?Configure smtp, sendgrid, or ses}"
+      OTP_EMAIL_FROM: "${OTP_EMAIL_FROM:?Set the verified sender address}"
+      REPORTER_EMAIL_SUFFIX: "${REPORTER_EMAIL_SUFFIX:-@reporter.way2news}"
+      EDITOR_EMAIL_ALLOWLIST: "${EDITOR_EMAIL_ALLOWLIST:-}"
+      HEALTH_URL: http://localhost:3001/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3001/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  content-service:
+    build:
+      context: .
+      dockerfile: services/content-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      CONTENT_SERVICE_PORT: 3002
+      CONTENT_SERVICE_AUTO_MIGRATE: "false"
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      NOTIFICATION_SERVICE_URL: http://notification-service:3004/v1
+      INTERNAL_EVENTS_SECRET: "${INTERNAL_EVENTS_SECRET:?Load the internal events secret}"
+      STORAGE_PROVIDER: "${STORAGE_PROVIDER:?Configure durable production object storage}"
+      API_PUBLIC_BASE_URL: "${API_PUBLIC_BASE_URL:?Set the public HTTPS API URL}"
+      HEALTH_URL: http://localhost:3002/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3002/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  feed-service:
+    build:
+      context: .
+      dockerfile: services/feed-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      FEED_SERVICE_PORT: 3003
+      FEED_SERVICE_AUTO_MIGRATE: "false"
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      HEALTH_URL: http://localhost:3003/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3003/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      NOTIFICATION_SERVICE_PORT: 3004
+      NOTIFICATION_SERVICE_AUTO_MIGRATE: "false"
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      INTERNAL_EVENTS_SECRET: "${INTERNAL_EVENTS_SECRET:?Load the internal events secret}"
+      FCM_SERVER_KEY: ${FCM_SERVER_KEY:-}
+      HEALTH_URL: http://localhost:3004/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3004/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: services/analytics-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      ANALYTICS_SERVICE_PORT: 3005
+      ANALYTICS_SERVICE_AUTO_MIGRATE: "false"
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      HEALTH_URL: http://localhost:3005/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3005/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  monetization-service:
+    build:
+      context: .
+      dockerfile: services/monetization-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      MONETIZATION_SERVICE_PORT: 3006
+      MONETIZATION_SERVICE_AUTO_MIGRATE: "false"
+      SERVICE_VERSION: ${SERVICE_VERSION:-latest}
+      HEALTH_URL: http://localhost:3006/v1/health
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get(process.env.HEALTH_URL || 'http://localhost:3006/v1/health', r => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  api-gateway:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      content-service:
+        condition: service_healthy
+      feed-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      analytics-service:
+        condition: service_healthy
+    volumes:
+      - ./deployments/docker/nginx-api-gateway.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/v1/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  postgres_data:

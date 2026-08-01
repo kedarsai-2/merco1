@@ -1,0 +1,102 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'core/caching/hive_init.dart';
+import 'core/storage/storage_providers.dart';
+import 'core/theme/theme_provider.dart';
+import 'core/theme/app_theme.dart';
+import 'core/router/app_router.dart';
+import 'core/notification/mobile_services.dart';
+import 'l10n/app_localizations.dart';
+import 'l10n/l10n.dart';
+
+Future<void> main() => bootstrapApp();
+
+/// Starts the app. Used by integration tests with optional prefilled prefs.
+Future<void> bootstrapApp({SharedPreferences? prefs}) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb && !Platform.isIOS && !Platform.isAndroid) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  }
+  if (kIsWeb) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
+  await initHive();
+  final resolvedPrefs = prefs ?? await SharedPreferences.getInstance();
+  await MobileServices.initialize(resolvedPrefs);
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(resolvedPrefs),
+      ],
+      child: const Way2NewsApp(),
+    ),
+  );
+}
+
+class Way2NewsApp extends ConsumerStatefulWidget {
+  const Way2NewsApp({super.key});
+
+  @override
+  ConsumerState<Way2NewsApp> createState() => _Way2NewsAppState();
+}
+
+class _Way2NewsAppState extends ConsumerState<Way2NewsApp> {
+  StreamSubscription<String>? _notificationOpenSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _notificationOpenSubscription =
+        MobileServices.openedArticleIds.listen(_openArticle);
+    final initialArticleId = MobileServices.takeInitialArticleId();
+    if (initialArticleId != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _openArticle(initialArticleId),
+      );
+    }
+  }
+
+  void _openArticle(String articleId) {
+    if (!mounted) return;
+    ref.read(appRouterProvider).push('/article/$articleId');
+  }
+
+  @override
+  void dispose() {
+    _notificationOpenSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final themeMode = ref.watch(themeModeProvider);
+    final router = ref.watch(appRouterProvider);
+    final localeCode = ref.watch(preferencesStorageProvider).languageCode;
+
+    return MaterialApp.router(
+      title: 'Way2News',
+      debugShowCheckedModeBanner: false,
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: themeMode,
+      routerConfig: router,
+      locale: Locale(localeCode),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppL10n.supportedLocales,
+    );
+  }
+}

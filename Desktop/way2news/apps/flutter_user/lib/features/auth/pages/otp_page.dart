@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/features/auth/presentation/providers/auth_providers.dart';
+import '../../../core/storage/storage_providers.dart';
 import '../../../l10n/app_localizations.dart';
 
 class OtpPage extends ConsumerStatefulWidget {
@@ -83,7 +84,16 @@ class _OtpPageState extends ConsumerState<OtpPage> {
 
     if (ok) {
       TextInput.finishAutofillContext();
-      context.go('/home');
+      // Return to wherever the user was headed before signing in, if set.
+      final prefs = ref.read(sharedPreferencesProvider);
+      final pending = prefs.getString('auth_redirect_after');
+      if (pending != null && pending.isNotEmpty) {
+        await prefs.remove('auth_redirect_after');
+        if (!mounted) return;
+        context.go(pending);
+      } else {
+        context.go('/home');
+      }
     } else {
       setState(() {
         _serverError =

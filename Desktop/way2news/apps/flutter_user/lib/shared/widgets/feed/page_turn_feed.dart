@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../core/constants/api_constants.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
 import '../../../l10n/app_localizations.dart';
@@ -11,6 +14,7 @@ import 'feed_skeleton.dart';
 import 'feed_state_view.dart';
 import 'full_story_page.dart';
 import 'page_turn_transformer.dart';
+import 'story_action_sheet.dart';
 
 /// Vertical page-turn reader — full stories in-feed, no detail drill-down.
 class PageTurnFeed extends ConsumerStatefulWidget {
@@ -151,6 +155,10 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
                         onReadMoreTap: () => context.push(
                           '/article/${Uri.encodeComponent(article.id)}',
                         ),
+                        onActionSheetTap: () => _showActionSheet(
+                          article,
+                          index,
+                        ),
                       ),
                     );
                   },
@@ -178,13 +186,14 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
   }
 
   Future<void> _shareArticle(ArticlePreview article) async {
-    final url =
-        'https://way2news.com/article/${Uri.encodeComponent(article.id)}';
+    final url = ApiConstants.articleShareUrl(article.id);
     try {
       await Share.share(
         '${article.title}\n\n$url',
         subject: article.title,
       );
+      unawaited(
+          ref.read(contentRepositoryProvider).recordArticleShare(article.id));
     } catch (_) {
       if (!mounted) return;
       AppSnackbar.error(context, AppLocalizations.of(context)!.feedShareFailed);
@@ -193,7 +202,11 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
 
   Future<void> _toggleBookmark(ArticlePreview article, bool nextValue) async {
     try {
-      await ref.read(bookmarkedIdsProvider.notifier).toggle(article.id);
+      // Passing the preview already in memory lets a save cache full offline
+      // content immediately, without waiting on a network round trip.
+      await ref
+          .read(bookmarkedIdsProvider.notifier)
+          .toggle(article.id, preview: article);
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       final msg = nextValue ? l10n.feedStorySaved : l10n.feedStoryRemoved;
@@ -210,7 +223,11 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
   }
 
   void _toggleReaction(ArticlePreview article, bool nextValue) {
-    ref.read(feedProvider.notifier).toggleReaction(article.id, nextValue);
+    // Persisted to the backend inside the notifier (with optimistic update and
+    // rollback on failure); the announcement reflects the optimistic state.
+    unawaited(
+      ref.read(feedProvider.notifier).toggleReaction(article.id, nextValue),
+    );
     final l10n = AppLocalizations.of(context)!;
     _announce(nextValue ? l10n.feedReactionAdded : l10n.feedReactionRemoved);
   }
@@ -220,6 +237,35 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
       View.of(context),
       message,
       Directionality.of(context),
+    );
+  }
+
+  Future<void> _showActionSheet(ArticlePreview article, int index) async {
+    final bookmarked = ref.read(bookmarkedIdsProvider).contains(article.id);
+
+    await StoryActionSheet.show(
+      context: context,
+      isBookmarked: bookmarked,
+      onBookmark: () => _toggleBookmark(article, !bookmarked),
+      onHide: () => _hideStory(article, index),
+    );
+  }
+
+  Future<void> _hideStory(ArticlePreview article, int index) async {
+    final l10n = AppLocalizations.of(context)!;
+    final notifier = ref.read(feedProvider.notifier);
+
+    await notifier.hideStory(article.id);
+    if (!mounted) return;
+
+    _announce(l10n.feedStoryHidden);
+
+    AppSnackbar.show(
+      context,
+      message: l10n.feedStoryHidden,
+      type: AppSnackbarType.success,
+      actionLabel: l10n.bookmarksUndoAction,
+      onAction: () => unawaited(notifier.unhideStory(article, index)),
     );
   }
 }

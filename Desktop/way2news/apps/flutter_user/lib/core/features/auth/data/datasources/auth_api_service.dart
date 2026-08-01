@@ -40,4 +40,12 @@ class AuthApiService {
     final response = await _dio.get<Map<String, dynamic>>(ApiConstants.me);
     return UserDto.fromJson(response.data!);
   }
+
+  Future<UserDto> updateProfile(Map<String, dynamic> body) async {
+    final response = await _dio.patch<Map<String, dynamic>>(
+      ApiConstants.me,
+      data: body,
+    );
+    return UserDto.fromJson(response.data!);
+  }
 }

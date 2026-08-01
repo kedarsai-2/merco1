@@ -19,3 +19,4 @@ Phase 4 intentionally does not add preference-sync endpoints, query parameters,
 or request bodies. Product copy must not claim that onboarding topics or district
 personalize the feed until the backend contract exists and the feed consumes
 those saved choices.
+

@@ -34,6 +34,8 @@ class UserDto with _$UserDto {
     required String name,
     @Default([]) List<String> interests,
     @Default([]) List<String> preferredLanguages,
+    String? district,
+    String? state,
     String? createdAt,
     String? updatedAt,
   }) = _UserDto;
@@ -49,6 +51,8 @@ extension UserDtoX on UserDto {
         name: name,
         interests: interests,
         preferredLanguages: preferredLanguages,
+        district: district,
+        state: state,
         createdAt: createdAt != null ? DateTime.tryParse(createdAt!) : null,
         updatedAt: updatedAt != null ? DateTime.tryParse(updatedAt!) : null,
       );

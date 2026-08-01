@@ -156,10 +156,8 @@ class PollCard extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 4,
                 children: poll.options.take(3).map((option) {
-                  final percentage = poll.totalVotes > 0
-                      ? (option.votes / poll.totalVotes * 100)
-                          .toStringAsFixed(0)
-                      : '0';
+                  final percentage = option.percentage.toStringAsFixed(0);
+                  final isSelected = poll.userVoteOptionId == option.id;
 
                   return Container(
                     padding: EdgeInsets.symmetric(
@@ -167,7 +165,7 @@ class PollCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: poll.userVote == option.id
+                      color: isSelected
                           ? AppColors.brandLight
                           : AppColors.surfacePressed,
                       borderRadius: BorderRadius.circular(8),
@@ -175,7 +173,7 @@ class PollCard extends StatelessWidget {
                     child: Text(
                       '$percentage% ${option.text}',
                       style: AppTextStyles.bodyXSmall.copyWith(
-                        color: poll.userVote == option.id
+                        color: isSelected
                             ? AppColors.brand
                             : AppColors.onSurfaceSecondary,
                       ),

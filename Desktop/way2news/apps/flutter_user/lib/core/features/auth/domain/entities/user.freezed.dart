@@ -21,6 +21,8 @@ mixin _$User {
   String get name => throw _privateConstructorUsedError;
   List<String> get interests => throw _privateConstructorUsedError;
   List<String> get preferredLanguages => throw _privateConstructorUsedError;
+  String? get district => throw _privateConstructorUsedError;
+  String? get state => throw _privateConstructorUsedError;
   DateTime? get createdAt => throw _privateConstructorUsedError;
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
@@ -41,6 +43,8 @@ abstract class $UserCopyWith<$Res> {
       String name,
       List<String> interests,
       List<String> preferredLanguages,
+      String? district,
+      String? state,
       DateTime? createdAt,
       DateTime? updatedAt});
 }
@@ -65,6 +69,8 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? name = null,
     Object? interests = null,
     Object? preferredLanguages = null,
+    Object? district = freezed,
+    Object? state = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -89,6 +95,14 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.preferredLanguages
           : preferredLanguages // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      district: freezed == district
+          ? _value.district
+          : district // ignore: cast_nullable_to_non_nullable
+              as String?,
+      state: freezed == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -114,6 +128,8 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
       String name,
       List<String> interests,
       List<String> preferredLanguages,
+      String? district,
+      String? state,
       DateTime? createdAt,
       DateTime? updatedAt});
 }
@@ -135,6 +151,8 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? name = null,
     Object? interests = null,
     Object? preferredLanguages = null,
+    Object? district = freezed,
+    Object? state = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -159,6 +177,14 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value._preferredLanguages
           : preferredLanguages // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      district: freezed == district
+          ? _value.district
+          : district // ignore: cast_nullable_to_non_nullable
+              as String?,
+      state: freezed == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -180,6 +206,8 @@ class _$UserImpl implements _User {
       required this.name,
       final List<String> interests = const [],
       final List<String> preferredLanguages = const [],
+      this.district,
+      this.state,
       this.createdAt,
       this.updatedAt})
       : _interests = interests,
@@ -211,13 +239,17 @@ class _$UserImpl implements _User {
   }
 
   @override
+  final String? district;
+  @override
+  final String? state;
+  @override
   final DateTime? createdAt;
   @override
   final DateTime? updatedAt;
 
   @override
   String toString() {
-    return 'User(id: $id, email: $email, name: $name, interests: $interests, preferredLanguages: $preferredLanguages, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'User(id: $id, email: $email, name: $name, interests: $interests, preferredLanguages: $preferredLanguages, district: $district, state: $state, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -232,6 +264,9 @@ class _$UserImpl implements _User {
                 .equals(other._interests, _interests) &&
             const DeepCollectionEquality()
                 .equals(other._preferredLanguages, _preferredLanguages) &&
+            (identical(other.district, district) ||
+                other.district == district) &&
+            (identical(other.state, state) || other.state == state) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -246,6 +281,8 @@ class _$UserImpl implements _User {
       name,
       const DeepCollectionEquality().hash(_interests),
       const DeepCollectionEquality().hash(_preferredLanguages),
+      district,
+      state,
       createdAt,
       updatedAt);
 
@@ -265,6 +302,8 @@ abstract class _User implements User {
       required final String name,
       final List<String> interests,
       final List<String> preferredLanguages,
+      final String? district,
+      final String? state,
       final DateTime? createdAt,
       final DateTime? updatedAt}) = _$UserImpl;
 
@@ -278,6 +317,10 @@ abstract class _User implements User {
   List<String> get interests;
   @override
   List<String> get preferredLanguages;
+  @override
+  String? get district;
+  @override
+  String? get state;
   @override
   DateTime? get createdAt;
   @override

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../constants/api_constants.dart';
 
 /// Adds the Authorization header to every authenticated request.
@@ -19,28 +22,69 @@ class AuthInterceptor extends Interceptor {
   }
 }
 
+/// Marks a request as already having gone through one refresh+retry cycle,
+/// so it is never retried more than once.
+const _refreshRetriedKey = '_refreshRetried';
+
 /// Refreshes the access token on 401 and retries the original request once.
 ///
-/// Uses a request-queue pattern: concurrent 401 responses are collected and
-/// replayed atomically after the single refresh call succeeds, preventing the
-/// race where two simultaneous refreshes corrupt the token state.
+/// Concurrency is handled with a leader/waiter split rather than by sharing
+/// one `Future` across callers: the first 401 becomes the "leader" and calls
+/// the refresh endpoint directly; every 401 that arrives while a refresh is
+/// already in flight becomes a "waiter" with its own [Completer], which the
+/// leader completes once the shared refresh settles. Each caller then
+/// resolves or rejects *its own* request/handler pair — a failed refresh can
+/// never leave a request hanging. (A single shared `Future` awaited from
+/// multiple concurrent `onError` calls was tried first, but Dio forks a
+/// fresh error-handling zone per interceptor invocation, and letting two of
+/// those zones race to observe the same `Future`'s completion left one
+/// waiter hanging and double-reported the error via the zone's uncaught
+/// error handler.)
+///
+/// Calls `POST {baseUrl}/auth/refresh` with body `{ "refreshToken": "..." }`
+/// (see `user-service` `OtpController.refresh` / `RefreshTokenDto`) and reads
+/// `{ accessToken, refreshToken, expiresIn }` back. The refresh call goes
+/// through a bare [Dio] instance with no interceptors attached, so it never
+/// carries the expired Authorization header and can never itself recurse
+/// back into this interceptor.
 class RefreshTokenInterceptor extends Interceptor {
   RefreshTokenInterceptor({
     required this.refreshTokenProvider,
-    required this.userIdProvider,
     required this.saveTokens,
     required this.clearTokens,
     required this.baseUrl,
-  });
+    Dio? refreshDio,
+  }) : _refreshDio = refreshDio ?? Dio(refreshDioOptions(baseUrl));
+
+  /// Transport options for the bare refresh [Dio].
+  ///
+  /// The timeouts are load-bearing, not cosmetic: a refresh that never
+  /// settles is not a single stalled request. The leader holds
+  /// `_isRefreshing`, so every subsequent 401 parks itself in [_waiters] and
+  /// waits on a [Completer] that only the leader can complete — one hung
+  /// refresh silently freezes every authenticated request in the app for the
+  /// lifetime of the process. A bare `Dio(BaseOptions(baseUrl: ...))` has no
+  /// timeouts at all, so it could hang indefinitely on a black-holed
+  /// connection.
+  static BaseOptions refreshDioOptions(String baseUrl) => BaseOptions(
+        baseUrl: baseUrl,
+        connectTimeout: ApiConstants.connectTimeout,
+        receiveTimeout: ApiConstants.receiveTimeout,
+        sendTimeout: ApiConstants.sendTimeout,
+      );
 
   final Future<String?> Function() refreshTokenProvider;
-  final Future<String?> Function() userIdProvider;
   final Future<void> Function(String access, String refresh) saveTokens;
   final Future<void> Function() clearTokens;
   final String baseUrl;
+  final Dio _refreshDio;
+
+  /// The bare [Dio] used for the refresh call and the single retry.
+  @visibleForTesting
+  Dio get refreshDio => _refreshDio;
 
   bool _isRefreshing = false;
-  final List<_QueuedRequest> _queue = [];
+  final List<Completer<String>> _waiters = [];
 
   @override
   Future<void> onError(
@@ -51,92 +95,97 @@ class RefreshTokenInterceptor extends Interceptor {
       return handler.next(err);
     }
 
-    // No refresh token — clear auth and propagate the error.
-    final refreshToken = await refreshTokenProvider();
-    if (refreshToken == null || refreshToken.isEmpty) {
-      final hadAuth = err.requestOptions.headers['Authorization'] != null;
-      if (hadAuth) await clearTokens();
+    // The refresh endpoint itself must never trigger another refresh.
+    if (err.requestOptions.path == ApiConstants.refresh) {
       return handler.next(err);
     }
 
-    // Queue this request while a refresh is already in-flight.
-    if (_isRefreshing) {
-      _queue.add(_QueuedRequest(err.requestOptions, handler));
-      return;
+    // Already retried once after a refresh — do not loop.
+    if (err.requestOptions.extra[_refreshRetriedKey] == true) {
+      return handler.next(err);
     }
 
-    // We are the refresh leader — perform the refresh and replay all queued.
-    _isRefreshing = true;
+    final refreshToken = await refreshTokenProvider();
+    if (refreshToken == null || refreshToken.isEmpty) {
+      await clearTokens();
+      return handler.next(err);
+    }
+
     try {
-      final refreshDio = Dio(BaseOptions(baseUrl: baseUrl));
-      final userId = await userIdProvider();
-      final resp = await refreshDio.post<Map<String, dynamic>>(
+      final accessToken = await _refresh(refreshToken);
+      final retried = await _retry(err.requestOptions, accessToken);
+      handler.resolve(retried);
+    } catch (_) {
+      // Whatever failed — the refresh call or the retried request — the
+      // original 401 is still the correct, request-scoped error to reject
+      // with here.
+      handler.next(err);
+    }
+  }
+
+  /// Runs (or joins) the single in-flight refresh. The first caller becomes
+  /// the leader and performs the actual HTTP call; every other concurrent
+  /// caller becomes a waiter and is completed by the leader once the refresh
+  /// settles — guaranteeing exactly one call to the refresh endpoint.
+  Future<String> _refresh(String refreshToken) {
+    if (_isRefreshing) {
+      final waiter = Completer<String>();
+      _waiters.add(waiter);
+      return waiter.future;
+    }
+    _isRefreshing = true;
+    return _performRefresh(refreshToken);
+  }
+
+  Future<String> _performRefresh(String refreshToken) async {
+    try {
+      final response = await _refreshDio.post<Map<String, dynamic>>(
         ApiConstants.refresh,
-        data: {
-          'refreshToken': refreshToken,
-          if (userId != null) 'userId': userId,
-        },
+        data: {'refreshToken': refreshToken},
       );
 
-      final data = resp.data;
-      if (data == null) {
-        await clearTokens();
-        return _flushQueueAndFail(const []);
+      final data = response.data;
+      final accessToken = data?['accessToken'];
+      final newRefreshToken = data?['refreshToken'];
+      if (accessToken is! String ||
+          accessToken.isEmpty ||
+          newRefreshToken is! String ||
+          newRefreshToken.isEmpty) {
+        throw const FormatException('Malformed refresh token response');
       }
 
-      final accessToken = data['accessToken'] as String;
-      final newRefresh = data['refreshToken'] as String;
-      await saveTokens(accessToken, newRefresh);
-
-      // Replay the original request that triggered the refresh.
-      err.requestOptions.headers['Authorization'] = 'Bearer $accessToken';
-      final retryResponse = await refreshDio.fetch(err.requestOptions);
-      handler.resolve(retryResponse);
-
-      // Replay all queued requests.
-      for (final q in _queue) {
-        q.requestOptions.headers['Authorization'] = 'Bearer $accessToken';
-        try {
-          final qResponse = await refreshDio.fetch(q.requestOptions);
-          q.handler.resolve(qResponse);
-        } catch (e) {
-          q.handler.next(
-            DioException(
-              requestOptions: q.requestOptions,
-              error: e,
-              type: DioExceptionType.unknown,
-            ),
-          );
-        }
-      }
-      _queue.clear();
-    } catch (_) {
+      await saveTokens(accessToken, newRefreshToken);
+      _settleWaiters(token: accessToken);
+      return accessToken;
+    } catch (e) {
       await clearTokens();
-      return _flushQueueAndFail(_queue.toList());
+      _settleWaiters(error: e);
+      rethrow;
     } finally {
       _isRefreshing = false;
     }
   }
 
-  void _flushQueueAndFail(List<_QueuedRequest> queue) {
-    for (final q in queue) {
-      q.handler.next(
-        DioException(
-          requestOptions: q.requestOptions,
-          error: 'Token refresh failed',
-          type: DioExceptionType.badResponse,
-          response: null,
-        ),
-      );
+  void _settleWaiters({String? token, Object? error}) {
+    final waiters = _waiters.toList();
+    _waiters.clear();
+    for (final waiter in waiters) {
+      if (error != null) {
+        waiter.completeError(error);
+      } else {
+        waiter.complete(token);
+      }
     }
-    _queue.clear();
   }
-}
 
-class _QueuedRequest {
-  _QueuedRequest(this.requestOptions, this.handler);
-  final RequestOptions requestOptions;
-  final ErrorInterceptorHandler handler;
+  Future<Response<dynamic>> _retry(
+    RequestOptions requestOptions,
+    String accessToken,
+  ) {
+    requestOptions.extra[_refreshRetriedKey] = true;
+    requestOptions.headers['Authorization'] = 'Bearer $accessToken';
+    return _refreshDio.fetch<dynamic>(requestOptions);
+  }
 }
 
 /// Retries idempotent requests on transient network failures.

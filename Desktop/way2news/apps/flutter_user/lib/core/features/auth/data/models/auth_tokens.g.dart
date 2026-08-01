@@ -45,6 +45,8 @@ _$UserDtoImpl _$$UserDtoImplFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as String)
               .toList() ??
           const [],
+      district: json['district'] as String?,
+      state: json['state'] as String?,
       createdAt: json['createdAt'] as String?,
       updatedAt: json['updatedAt'] as String?,
     );
@@ -56,6 +58,8 @@ Map<String, dynamic> _$$UserDtoImplToJson(_$UserDtoImpl instance) =>
       'name': instance.name,
       'interests': instance.interests,
       'preferredLanguages': instance.preferredLanguages,
+      'district': instance.district,
+      'state': instance.state,
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,
     };

@@ -237,6 +237,97 @@ void main() {
     });
   });
 
+  group('FeedNotifier — reaction persistence', () {
+    test('toggleReaction(like) persists to backend and updates state',
+        () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      await notifier.toggleReaction('a1', true);
+
+      // The like was actually sent to the backend — not just held in memory.
+      expect(repo.likedArticleIds, equals(['a1']));
+      final liked = notifier.state.articles.firstWhere((a) => a.id == 'a1');
+      expect(liked.isLiked, isTrue);
+      expect(liked.likeCount, equals(1));
+    });
+
+    test('toggleReaction(unlike) calls unlike endpoint', () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      await notifier.toggleReaction('a1', true);
+      await notifier.toggleReaction('a1', false);
+
+      expect(repo.unlikedArticleIds, equals(['a1']));
+      final unliked = notifier.state.articles.firstWhere((a) => a.id == 'a1');
+      expect(unliked.isLiked, isFalse);
+      expect(unliked.likeCount, equals(0));
+    });
+
+    test('toggleReaction rolls back optimistic like when backend fails',
+        () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1')]
+        ],
+        likeArticleError: const Failure.network(message: 'offline'),
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      await notifier.toggleReaction('a1', true);
+
+      // Backend rejected the like — UI must not keep a like the server refused.
+      final rolledBack =
+          notifier.state.articles.firstWhere((a) => a.id == 'a1');
+      expect(rolledBack.isLiked, isFalse);
+      expect(rolledBack.likeCount, equals(0));
+    });
+
+    test('toggleReaction is a no-op when already in requested state', () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      // a1 starts unliked; toggling to unliked again must not call the backend.
+      await notifier.toggleReaction('a1', false);
+
+      expect(repo.likedArticleIds, isEmpty);
+      expect(repo.unlikedArticleIds, isEmpty);
+    });
+  });
+
   group('FeedNotifier — category selection', () {
     test('selectCategory() updates slug and resets articles', () async {
       final repo = FakeContentRepository(
@@ -256,6 +347,95 @@ void main() {
 
       expect(notifier.state.selectedCategorySlug, equals('sports'));
       expect(notifier.state.articles.first.id, equals('s1'));
+    });
+  });
+
+  group('FeedNotifier — hide story', () {
+    test('hideStory removes article from feed and persists to backend',
+        () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1'), article('a2')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      await notifier.hideStory('a1');
+
+      expect(repo.hiddenArticleIds, equals(['a1']));
+      expect(notifier.state.articles.any((a) => a.id == 'a1'), isFalse);
+      expect(notifier.state.articles.any((a) => a.id == 'a2'), isTrue);
+    });
+
+    test('hideStory rolls back when backend fails', () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1'), article('a2')]
+        ],
+        hideArticleError: const Failure.network(message: 'offline'),
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      await notifier.hideStory('a1');
+
+      // Backend rejected the hide — article must be restored.
+      expect(notifier.state.articles.any((a) => a.id == 'a1'), isTrue);
+    });
+
+    test('unhideStory restores article at original index', () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1'), article('a2'), article('a3')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      final originalArticle = notifier.state.articles.first; // a1 at index 0
+      await notifier.hideStory('a1');
+      expect(notifier.state.articles.any((a) => a.id == 'a1'), isFalse);
+
+      await notifier.unhideStory(originalArticle, 0);
+
+      expect(repo.unhiddenArticleIds, equals(['a1']));
+      expect(notifier.state.articles.first.id, equals('a1'));
+    });
+
+    test('unhideStory is a no-op when article already in feed (race guard)',
+        () async {
+      final repo = FakeContentRepository(
+        categories: [cat()],
+        feedPages: [
+          [article('a1')]
+        ],
+      );
+      final bookmarks = BookmarkedIdsNotifier(FakeBookmarksRepository());
+      final harness = createFeedNotifier(repo, bookmarks);
+      addTearDown(harness.container.dispose);
+      final notifier = harness.notifier;
+      await waitForFeed(notifier);
+
+      final originalArticle = notifier.state.articles.first;
+      // Do NOT call hideStory first — article is still in feed.
+      await notifier.unhideStory(originalArticle, 0);
+
+      // Backend must not be called, state must be unchanged.
+      expect(repo.unhiddenArticleIds, isEmpty);
+      expect(notifier.state.articles.length, equals(1));
     });
   });
 }

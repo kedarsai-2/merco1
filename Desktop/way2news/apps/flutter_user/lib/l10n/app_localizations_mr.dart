@@ -1678,4 +1678,19 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'टिप्पणी';
+
+  @override
+  String get feedNotInterestedAction => 'रस नाही';
+
+  @override
+  String get feedNotInterestedSubtitle => 'ही बातमी तुमच्या फीडमधून लपवा';
+
+  @override
+  String get feedStoryHidden => 'बातमी लपवली';
+
+  @override
+  String get a11yNotInterested => 'रस नाही म्हणून चिन्हांकित करा';
+
+  @override
+  String get feedMoreActionsSemantic => 'अधिक पर्याय';
 }

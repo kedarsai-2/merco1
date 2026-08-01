@@ -1672,4 +1672,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'ટિપ્પણી';
+
+  @override
+  String get feedNotInterestedAction => 'રસ નથી';
+
+  @override
+  String get feedNotInterestedSubtitle => 'આ સ્ટોરીને તમારા ફીડમાંથી છુપાવો';
+
+  @override
+  String get feedStoryHidden => 'સ્ટોરી છુપાવવામાં આવી';
+
+  @override
+  String get a11yNotInterested => 'રસ નથી તરીકે ચિહ્નિત કરો';
+
+  @override
+  String get feedMoreActionsSemantic => 'વધુ વિકલ્પો';
 }

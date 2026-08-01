@@ -710,6 +710,12 @@
   "feedReactionRemoved": "പ്രതികരണം നീക്കം ചെയ്തു",
   "feedActionClose": "അടയ്ക്കൂ",
   "feedActionBookmark": "ബുക്ക്‌മാർക്ക്",
+  "feedNotInterestedAction": "താൽപ്പര്യമില്ല",
+  "feedNotInterestedSubtitle": "ഈ വാർത്ത നിങ്ങളുടെ ഫീഡിൽ നിന്ന് മറയ്ക്കുക",
+  "feedStoryHidden": "വാർത്ത മറഞ്ഞു",
+  "a11yNotInterested": "താൽപ്പര്യമില്ല എന്ന് അടയാളപ്പെടുത്തുക",
+  "feedMoreActionsSemantic": "കൂടുതൽ പ്രവർത്തനങ്ങൾ",
+  
   "feedActionRemoveBookmark": "ബുക്ക്‌മാർക്ക് നീക്കം ചെയ്യൂ",
   "feedActionSaveOffline": "ഓഫ്‌ലൈനിൽ വായിക്കാൻ സംരക്ഷിക്കൂ",
   "feedActionRemoveSaved": "സംരക്ഷിച്ചതിൽ നിന്ന് നീക്കം ചെയ്യൂ",
