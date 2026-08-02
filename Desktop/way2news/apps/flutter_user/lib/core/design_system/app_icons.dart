@@ -55,6 +55,17 @@ abstract final class AppIcons {
   static const privacy = Icons.shield_outlined;
   static const info = Icons.info_outline_rounded;
 
+  // Content verticals & utilities
+  static const openExternal = Icons.open_in_new_rounded;
+  static const time = Icons.schedule_rounded;
+  static const filter = Icons.tune_rounded;
+  static const jobs = Icons.work_outline_rounded;
+  static const magazine = Icons.menu_book_outlined;
+  static const buzz = Icons.auto_awesome_outlined;
+  static const sports = Icons.sports_cricket_outlined;
+  static const horoscope = Icons.brightness_3_outlined;
+  static const check = Icons.check_rounded;
+
   /// Returns outlined or filled icon based on [isActive].
   static IconData navIcon(IconData outlined, IconData filled, bool isActive) =>
       isActive ? filled : outlined;

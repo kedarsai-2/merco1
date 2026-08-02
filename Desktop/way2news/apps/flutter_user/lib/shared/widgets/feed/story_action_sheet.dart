@@ -13,6 +13,7 @@ class StoryActionSheet {
     required VoidCallback onBookmark,
     required bool isBookmarked,
     VoidCallback? onHide,
+    VoidCallback? onWhyThisStory,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -22,6 +23,7 @@ class StoryActionSheet {
         onBookmark: onBookmark,
         isBookmarked: isBookmarked,
         onHide: onHide,
+        onWhyThisStory: onWhyThisStory,
       ),
     );
   }
@@ -32,11 +34,13 @@ class _SheetContent extends StatelessWidget {
     required this.onBookmark,
     required this.isBookmarked,
     this.onHide,
+    this.onWhyThisStory,
   });
 
   final VoidCallback onBookmark;
   final bool isBookmarked;
   final VoidCallback? onHide;
+  final VoidCallback? onWhyThisStory;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +94,18 @@ class _SheetContent extends StatelessWidget {
               onBookmark();
             },
           ),
+          if (onWhyThisStory != null)
+            _OptionTile(
+              icon: AppIcons.info,
+              iconColor: AppColors.onSurfaceMuted,
+              title: l10n.whyThisStory,
+              subtitle: l10n.whyGeneralFeed,
+              semanticLabel: l10n.whyThisStory,
+              onTap: () {
+                Navigator.pop(context);
+                onWhyThisStory!();
+              },
+            ),
           if (onHide != null)
             _OptionTile(
               icon: AppIcons.notInterested,

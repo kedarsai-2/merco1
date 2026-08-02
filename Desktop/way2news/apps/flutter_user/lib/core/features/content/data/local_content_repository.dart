@@ -20,11 +20,17 @@ class LocalContentRepository implements ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   }) async {
     // Sample/cached content has no language, district, or interest metadata
     // to filter on — the offline fallback intentionally shows the broader
-    // local catalog rather than an empty screen. languages/interests/district
-    // are accepted (to satisfy ContentRepository) but not applied here.
+    // local catalog rather than an empty screen. Personalization params
+    // (including suppressedInterests / hyperlocal ids) are accepted to
+    // satisfy ContentRepository but not applied here.
     await Future<void>.delayed(const Duration(milliseconds: 400));
     var articles = SampleContentCatalog.allArticles;
     if (categorySlug != null && categorySlug != 'all') {

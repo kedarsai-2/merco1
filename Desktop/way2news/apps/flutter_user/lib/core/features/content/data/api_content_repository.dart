@@ -56,21 +56,40 @@ class ApiContentRepository implements ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   }) async {
     return _guard(() async {
+      // Personalized ranking + feedReason live on feed-service (`GET /feed`),
+      // not content-service's article list. Category chips map to feedType=
+      // category when a resolvable categoryId is available.
       final categoryId = _categoryIdForSlug(categorySlug);
+      final isCategoryFeed = categoryId != null;
       final response = await _dio.get<dynamic>(
-        '/articles',
+        ApiConstants.feed,
         queryParameters: {
-          'status': 'published',
           'limit': limit.toString(),
+          if (isCategoryFeed) 'feedType': 'category',
           if (cursor != null) 'cursor': cursor,
           if (categoryId != null) 'categoryId': categoryId,
           if (languages != null && languages.isNotEmpty)
             'languages': languages.join(','),
           if (interests != null && interests.isNotEmpty)
             'interests': interests.map((i) => i.toLowerCase()).join(','),
+          if (suppressedInterests != null && suppressedInterests.isNotEmpty)
+            'suppressedInterests':
+                suppressedInterests.map((i) => i.toLowerCase()).join(','),
           if (district != null && district.isNotEmpty) 'district': district,
+          if (mandalId != null && mandalId.isNotEmpty) 'mandalId': mandalId,
+          if (localityId != null && localityId.isNotEmpty)
+            'localityId': localityId,
+          if (mandalName != null && mandalName.isNotEmpty)
+            'mandalName': mandalName,
+          if (localityName != null && localityName.isNotEmpty)
+            'localityName': localityName,
         },
       );
       return _extractArticleList(response.data).map(_previewFromJson).toList();
@@ -80,7 +99,14 @@ class ApiContentRepository implements ContentRepository {
   @override
   ResultFuture<ArticleDetail> getArticleById(String id) async {
     return _guard(() async {
-      final response = await _dio.get<Map<String, dynamic>>('/articles/$id');
+      // Fetch article + trust + local impact in a single round trip.
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/articles/$id',
+        queryParameters: const {
+          'includeTrust': 'true',
+          'includeImpact': 'true',
+        },
+      );
       return _detailFromJson(response.data ?? <String, dynamic>{});
     });
   }
@@ -472,6 +498,11 @@ class ApiContentRepository implements ContentRepository {
   ArticlePreview _previewFromJson(Map<String, dynamic> json) {
     final detail = _detailFromJson(json);
     final preview = SampleContentCatalog.toPreview(detail);
+    // Card-level differentiation signals — null-safe with calm defaults.
+    final verificationState =
+        VerificationState.fromApi(json['verificationState']?.toString());
+    final feedReason =
+        FeedReason.fromJson(json['feedReason'] as Map<String, dynamic>?);
     if (detail.content.isNotEmpty) {
       return ArticlePreview(
         id: preview.id,
@@ -492,9 +523,15 @@ class ApiContentRepository implements ContentRepository {
         commentCount: preview.commentCount,
         isLiked: detail.isLiked,
         aiSummary: preview.aiSummary,
+        verificationState: verificationState,
+        feedReason: feedReason,
       );
     }
-    return preview.copyWith(isLiked: detail.isLiked);
+    return preview.copyWith(
+      isLiked: detail.isLiked,
+      verificationState: verificationState,
+      feedReason: feedReason,
+    );
   }
 
   ArticleDetail _detailFromJson(Map<String, dynamic> json) {
@@ -553,6 +590,92 @@ class ApiContentRepository implements ContentRepository {
           json['unpublished'] == true ||
           (json['status'] != null &&
               json['status'].toString().toLowerCase() == 'unpublished'),
+      trustData: _trustDataFrom(json['trustData']),
+      localImpacts: _localImpactsFrom(json['localImpacts']),
+    );
+  }
+
+  /// Null-safe: returns null when the payload has no `trustData` key (e.g. an
+  /// old server or an offline load). A null result must be treated distinctly
+  /// from "trust data loaded but empty".
+  TrustData? _trustDataFrom(dynamic value) {
+    if (value is! Map<String, dynamic>) return null;
+    final publisherJson = value['publisher'];
+    PublisherInfo? publisher;
+    if (publisherJson is Map<String, dynamic>) {
+      publisher = PublisherInfo(
+        id: publisherJson['id']?.toString() ?? '',
+        name: publisherJson['name']?.toString() ?? '',
+        logoUrl: publisherJson['logoUrl']?.toString(),
+        sourceType: publisherJson['sourceType']?.toString() ?? 'UNVERIFIED',
+        websiteUrl: publisherJson['websiteUrl']?.toString(),
+      );
+    }
+
+    final links = (value['sourceLinks'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map((l) {
+          final url = l['url']?.toString();
+          if (url == null || url.isEmpty) return null;
+          return SourceLink(
+            id: l['id']?.toString() ?? '',
+            url: url,
+            label: l['label']?.toString(),
+            isPrimary: l['isPrimary'] == true,
+          );
+        })
+        .whereType<SourceLink>()
+        .toList();
+
+    return TrustData(
+      publisher: publisher,
+      verificationState:
+          VerificationState.fromApi(value['verificationState']?.toString()),
+      isDeveloping: value['isDeveloping'] == true,
+      isSponsored: value['isSponsored'] == true,
+      sponsorDisclosure: value['sponsorDisclosure']?.toString(),
+      sourceLinks: links,
+      correctionCount:
+          int.tryParse(value['correctionCount']?.toString() ?? '') ?? 0,
+      verificationChangedAt: _parseDate(value['verificationChangedAt']),
+    );
+  }
+
+  List<LocalImpact>? _localImpactsFrom(dynamic value) {
+    if (value is! List) return null;
+    return value
+        .whereType<Map<String, dynamic>>()
+        .map(_localImpactFromJson)
+        .toList();
+  }
+
+  LocalImpact _localImpactFromJson(Map<String, dynamic> json) {
+    final locations = (json['locations'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map((l) => ImpactLocation(
+              locationLabel: l['locationLabel']?.toString() ?? '',
+              stateId: l['stateId']?.toString(),
+              districtId: l['districtId']?.toString(),
+              mandalId: l['mandalId']?.toString(),
+              localityId: l['localityId']?.toString(),
+            ))
+        .where((l) => l.locationLabel.isNotEmpty)
+        .toList();
+
+    return LocalImpact(
+      id: json['id']?.toString() ?? '',
+      impactType: ImpactType.fromApi(json['impactType']?.toString()),
+      status: ImpactStatus.fromApi(json['status']?.toString()),
+      title: json['title']?.toString() ?? '',
+      whoIsAffected: json['whoIsAffected']?.toString(),
+      effectiveAt: _parseDate(json['effectiveAt']),
+      deadlineAt: _parseDate(json['deadlineAt']),
+      expiresAt: _parseDate(json['expiresAt']),
+      officialUrl: json['officialUrl']?.toString(),
+      officialPhone: json['officialPhone']?.toString(),
+      officialContactName: json['officialContactName']?.toString(),
+      verifiedAt: _parseDate(json['verifiedAt']) ?? DateTime.now(),
+      locations: locations,
     );
   }
 

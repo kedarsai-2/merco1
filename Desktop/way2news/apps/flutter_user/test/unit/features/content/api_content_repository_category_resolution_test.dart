@@ -131,38 +131,41 @@ void main() {
     test('sends the backend category id for a slug published by /categories',
         () async {
       adapter.respondWith('/categories', categoriesBody());
-      adapter.respondWith('/articles', '{"articles":[]}');
+      adapter.respondWith('/feed', '{"articles":[]}');
       final repo = ApiContentRepository(dio);
 
       await repo.getCategories();
       await repo.getFeed(categorySlug: 'state-politics');
 
-      final query = adapter.requestFor('/articles')!.queryParameters;
+      final query = adapter.requestFor('/feed')!.queryParameters;
       expect(query['categoryId'], politicsId);
+      expect(query['feedType'], 'category');
     });
 
     test('still omits the filter for sample-catalog-only slugs', () async {
-      adapter.respondWith('/articles', '{"articles":[]}');
+      adapter.respondWith('/feed', '{"articles":[]}');
       final repo = ApiContentRepository(dio);
 
       // No /categories call yet, so only the sample catalog knows this slug —
       // and its numeric ids must never be sent to a real API.
       await repo.getFeed(categorySlug: 'politics');
 
-      final query = adapter.requestFor('/articles')!.queryParameters;
+      final query = adapter.requestFor('/feed')!.queryParameters;
       expect(query.containsKey('categoryId'), isFalse);
+      expect(query.containsKey('feedType'), isFalse);
     });
 
     test('omits the filter for the "all" pseudo-category', () async {
       adapter.respondWith('/categories', categoriesBody());
-      adapter.respondWith('/articles', '{"articles":[]}');
+      adapter.respondWith('/feed', '{"articles":[]}');
       final repo = ApiContentRepository(dio);
 
       await repo.getCategories();
       await repo.getFeed(categorySlug: 'all');
 
-      final query = adapter.requestFor('/articles')!.queryParameters;
+      final query = adapter.requestFor('/feed')!.queryParameters;
       expect(query.containsKey('categoryId'), isFalse);
+      expect(query.containsKey('feedType'), isFalse);
     });
   });
 

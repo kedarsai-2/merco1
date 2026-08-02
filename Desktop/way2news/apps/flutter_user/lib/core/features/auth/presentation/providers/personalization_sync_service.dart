@@ -86,12 +86,16 @@ class PersonalizationSyncService {
         .toList();
     final district = _preferencesStorage.district;
     final state = _preferencesStorage.state;
+    final suppressed = _preferencesStorage.suppressedCategories.toList();
 
     final result = await _authRepository.updateProfile(
       interests: interests,
       preferredLanguages: [_preferencesStorage.languageCode],
       district: district,
       state: state,
+      mandalId: _preferencesStorage.mandalId,
+      localityId: _preferencesStorage.localityId,
+      suppressedCategorySlugs: suppressed.isEmpty ? null : suppressed,
     );
 
     if (result.isLeft) return false;

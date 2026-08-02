@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+
 import '../../../../core/design_system/design_system.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/widgets/widgets.dart';
+import '../providers/cricket_providers.dart';
 import '../widgets/cricket_match_card.dart';
-import '../widgets/cricket_scorecard.dart';
 
 class CricketScoresPage extends ConsumerStatefulWidget {
   const CricketScoresPage({super.key});
@@ -30,142 +32,92 @@ class _CricketScoresPageState extends ConsumerState<CricketScoresPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
-        elevation: 0,
-        title: Text(
-          'Cricket Scores',
-          style: AppTextStyles.sectionHeadline,
-        ),
+        title: Text(l10n?.cricketTitle ?? 'Cricket Scores'),
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
-          labelColor: AppColors.brand,
-          unselectedLabelColor: AppColors.onSurfaceSecondary,
-          indicatorColor: AppColors.brand,
           isScrollable: true,
-          tabs: const [
-            Tab(text: 'Live'),
-            Tab(text: 'Recent'),
-            Tab(text: 'Upcoming'),
+          tabs: [
+            Tab(text: l10n?.cricketTabLive ?? 'Live'),
+            Tab(text: l10n?.cricketTabRecent ?? 'Recent'),
+            Tab(text: l10n?.cricketTabUpcoming ?? 'Upcoming'),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          _buildLiveMatches(),
-          _buildRecentMatches(),
-          _buildUpcomingMatches(),
+        children: const [
+          _MatchesTab(status: 'live'),
+          _MatchesTab(status: 'recent'),
+          _MatchesTab(status: 'upcoming'),
         ],
       ),
     );
   }
+}
 
-  Widget _buildLiveMatches() {
-    return ListView.builder(
-      padding: AppSpacing.pagePadding,
-      itemCount: 3,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: EdgeInsets.only(bottom: AppSpacing.lg),
-          child: CricketMatchCard(
-            matchId: 'match_${index + 1}',
-            homeTeam: index == 0 ? 'India' : 'Australia',
-            awayTeam: index == 0 ? 'England' : 'South Africa',
-            homeScore: index == 0 ? '286/7' : '0',
-            awayScore: index == 0 ? '267/9' : '0',
-            status: index == 0 ? 'Live - 45.2 overs' : 'Starting soon',
-            isLive: index == 0,
-            venue: 'Mumbai Cricket Stadium',
-            series: 'ICC World Cup 2026',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CricketScorecardPage(
-                    matchId: 'match_${index + 1}',
-                    homeTeam: index == 0 ? 'India' : 'Australia',
-                    awayTeam: index == 0 ? 'England' : 'South Africa',
+class _MatchesTab extends ConsumerWidget {
+  const _MatchesTab({required this.status});
+
+  final String status;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final matchesAsync = ref.watch(cricketMatchesProvider(status));
+
+    return matchesAsync.when(
+      loading: () => const AppLoadingView(),
+      error: (_, __) => AppErrorView(
+        message: l10n?.cricketLoadError ?? 'Could not load matches. Try again.',
+        onRetry: () => ref.invalidate(cricketMatchesProvider(status)),
+      ),
+      data: (matches) {
+        if (matches.isEmpty) {
+          return AppEmptyState(
+            title: l10n?.cricketEmptyTitle ?? 'No matches',
+            message: l10n?.cricketEmptyMessage ??
+                'There are no matches to show right now.',
+            icon: AppIcons.sports,
+          );
+        }
+        final showSampleBanner = matches.any((m) => m.isSampleData);
+        final bannerText = l10n?.cricketSampleDataBanner ??
+            'Sample data — live scores require a licensed provider.';
+        return RefreshIndicator(
+          onRefresh: () async => ref.invalidate(cricketMatchesProvider(status)),
+          child: ListView(
+            padding: AppSpacing.pagePadding,
+            children: [
+              if (showSampleBanner) ...[
+                AppBanner(
+                  message: bannerText,
+                  semanticLabel: bannerText,
+                  tone: AppBannerTone.information,
+                ),
+                const SizedBox(height: AppSpacing.lg),
+              ],
+              ...matches.map(
+                (match) => Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  child: CricketMatchCard(
+                    matchId: match.id,
+                    homeTeam: match.teamA.name,
+                    awayTeam: match.teamB.name,
+                    homeScore: match.teamA.score ?? '',
+                    awayScore: match.teamB.score ?? '',
+                    status: match.statusText,
+                    isLive: match.status == 'live',
+                    venue: match.venue,
+                    series: match.series,
+                    onTap: () {},
                   ),
                 ),
-              );
-            },
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildRecentMatches() {
-    return ListView.builder(
-      padding: AppSpacing.pagePadding,
-      itemCount: 5,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: EdgeInsets.only(bottom: AppSpacing.lg),
-          child: CricketMatchCard(
-            matchId: 'recent_match_${index + 1}',
-            homeTeam: index == 0 ? 'India' : 'Australia',
-            awayTeam: index == 0 ? 'Pakistan' : 'New Zealand',
-            homeScore: index == 0 ? '302/6' : '250/8',
-            awayScore: index == 0 ? '285' : '240/10',
-            status: 'Finished',
-            isLive: false,
-            venue: 'Chennai Stadium',
-            series: 'Asia Cup 2026',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CricketScorecardPage(
-                    matchId: 'recent_match_${index + 1}',
-                    homeTeam: index == 0 ? 'India' : 'Australia',
-                    awayTeam: index == 0 ? 'Pakistan' : 'New Zealand',
-                  ),
-                ),
-              );
-            },
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildUpcomingMatches() {
-    return ListView.builder(
-      padding: AppSpacing.pagePadding,
-      itemCount: 4,
-      itemBuilder: (context, index) {
-        final date = DateTime.now().add(Duration(days: index + 1));
-        final formattedDate = DateFormat('dd MMM yyyy').format(date);
-
-        return Padding(
-          padding: EdgeInsets.only(bottom: AppSpacing.lg),
-          child: CricketMatchCard(
-            matchId: 'upcoming_match_${index + 1}',
-            homeTeam: index == 0 ? 'India' : 'England',
-            awayTeam: index == 0 ? 'Australia' : 'West Indies',
-            homeScore: '',
-            awayScore: '',
-            status: 'Scheduled - $formattedDate',
-            isLive: false,
-            venue: 'Delhi Cricket Stadium',
-            series: 'ICC Test Series 2026',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CricketScorecardPage(
-                    matchId: 'upcoming_match_${index + 1}',
-                    homeTeam: index == 0 ? 'India' : 'England',
-                    awayTeam: index == 0 ? 'Australia' : 'West Indies',
-                  ),
-                ),
-              );
-            },
+              ),
+            ],
           ),
         );
       },

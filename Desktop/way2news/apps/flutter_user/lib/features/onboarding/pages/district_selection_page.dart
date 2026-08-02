@@ -62,8 +62,10 @@ class _DistrictSelectionPageState extends ConsumerState<DistrictSelectionPage> {
     if (district == null) return;
     final prefs = ref.read(preferencesStorageProvider);
     await prefs.setDistrict(district);
-    await prefs.setOnboardingResumePath('/interests');
-    if (mounted) context.go('/interests');
+    // Changing district invalidates any previously chosen mandal/locality.
+    await prefs.setMandal(id: null);
+    await prefs.setOnboardingResumePath('/mandal');
+    if (mounted) context.go('/mandal');
   }
 
   Future<void> _back() async {
@@ -80,7 +82,7 @@ class _DistrictSelectionPageState extends ConsumerState<DistrictSelectionPage> {
 
     return OnboardingStepScaffold(
       currentStep: 2,
-      totalSteps: 4,
+      totalSteps: 6,
       onBackPressed: _back,
       title: OnboardingCopy.text(
         context,
@@ -89,8 +91,8 @@ class _DistrictSelectionPageState extends ConsumerState<DistrictSelectionPage> {
       ),
       subtitle: OnboardingCopy.text(
         context,
-        'This sets the district shown in Home and district-aware entry points. District feed filtering still needs backend preference sync.',
-        'ఇది హోమ్‌లో మరియు జిల్లా ఎంపికలలో చూపించే జిల్లాను సెట్ చేస్తుంది. జిల్లా ఫీడ్ ఫిల్టరింగ్‌కు ఇంకా బ్యాకెండ్ ప్రిఫరెన్స్ సింక్ అవసరం.',
+        'Your district scopes local news. Next you can go deeper to your mandal and locality.',
+        'మీ జిల్లా స్థానిక వార్తలను నిర్ణయిస్తుంది. తర్వాత మీ మండలం, ప్రాంతం వరకు వెళ్లవచ్చు.',
       ),
       primaryLabel: OnboardingCopy.text(context, 'Continue', 'కొనసాగించు'),
       primaryEnabled: selected != null,

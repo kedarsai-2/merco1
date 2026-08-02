@@ -110,6 +110,27 @@ describe('FeedRepository.getFeed', () => {
     expect(page.articles[0].isLiked).toBe(true);
   });
 
+  it('projects verificationState and isDeveloping from articles trust columns', async () => {
+    await repository.getFeed({ feedType: 'personalized', limit: 20 });
+    const [sql] = query.mock.calls[0];
+    expect(sql).toMatch(/a\.verification_state AS "verificationState"/);
+    expect(sql).toMatch(/a\.is_developing AS "isDeveloping"/);
+  });
+
+  it('passes verificationState through on returned FeedArticle', async () => {
+    query.mockResolvedValueOnce({
+      rows: [{
+        id: 'a1', score: 50, isLiked: false, title: 'T', slug: 's', excerpt: null,
+        status: 'published', breaking: false, featured: false, regionId: 'r1',
+        categoryId: 'c1', publishedAt: null, createdAt: '2026-01-01',
+        verificationState: 'VERIFIED_SOURCE', isDeveloping: true,
+      }]
+    });
+    const page = await repository.getFeed({ feedType: 'personalized', limit: 20 });
+    expect(page.articles[0].verificationState).toBe('VERIFIED_SOURCE');
+    expect(page.articles[0].isDeveloping).toBe(true);
+  });
+
   it('reuses the cursor-frozen asOf and adds a keyset predicate when a cursor is supplied', async () => {
     const cursor = encodeFeedCursor({ v: 1, asOf: '2026-01-01T00:00:00.000Z', score: 42, id: '11111111-1111-1111-1111-111111111111' });
 

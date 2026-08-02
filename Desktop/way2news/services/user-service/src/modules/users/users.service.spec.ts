@@ -33,6 +33,7 @@ describe('UsersService', () => {
     preferredLanguages: ['en', 'hi'],
     district: null,
     state: null,
+    suppressedCategorySlugs: [],
     roles: ['user'],
     createdAt: '2025-01-01T00:00:00.000Z',
     updatedAt: '2025-01-01T00:00:00.000Z',

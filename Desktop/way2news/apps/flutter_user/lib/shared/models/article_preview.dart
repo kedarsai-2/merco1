@@ -1,3 +1,8 @@
+import '../../core/features/content/domain/entities/content_entities.dart';
+import 'feed_reason.dart';
+
+export 'feed_reason.dart';
+
 /// Lightweight presentation model for feed cards and list items.
 class ArticlePreview {
   const ArticlePreview({
@@ -19,6 +24,8 @@ class ArticlePreview {
     this.commentCount = 0,
     this.isLiked = false,
     this.aiSummary,
+    this.verificationState = VerificationState.unverified,
+    this.feedReason = FeedReason.general,
   });
 
   final String id;
@@ -40,6 +47,13 @@ class ArticlePreview {
   final bool isLiked;
   final String? aiSummary;
 
+  /// Calm, non-blocking trust indicator shown on the card. Defaults to
+  /// unverified when the feed payload does not carry it.
+  final VerificationState verificationState;
+
+  /// Why this article surfaced — always present (worst case general feed).
+  final FeedReason feedReason;
+
   ArticlePreview copyWith({
     bool? isBookmarked,
     bool? isLiked,
@@ -47,6 +61,8 @@ class ArticlePreview {
     int? commentCount,
     String? aiSummary,
     String? authorAvatarUrl,
+    VerificationState? verificationState,
+    FeedReason? feedReason,
   }) {
     return ArticlePreview(
       id: id,
@@ -67,6 +83,8 @@ class ArticlePreview {
       commentCount: commentCount ?? this.commentCount,
       isLiked: isLiked ?? this.isLiked,
       aiSummary: aiSummary ?? this.aiSummary,
+      verificationState: verificationState ?? this.verificationState,
+      feedReason: feedReason ?? this.feedReason,
     );
   }
 }

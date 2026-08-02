@@ -8,8 +8,10 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
+import '../../../core/storage/storage_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../models/article_preview.dart';
+import '../article/why_this_story_sheet.dart';
 import 'feed_skeleton.dart';
 import 'feed_state_view.dart';
 import 'full_story_page.dart';
@@ -34,6 +36,7 @@ class PageTurnFeed extends ConsumerStatefulWidget {
 class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
   late final PageController _pageController;
   bool _jumpedToInitial = false;
+  bool _restoredPosition = false;
 
   @override
   void initState() {
@@ -69,8 +72,30 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
     });
   }
 
+  /// Restores the reader to the page it was left on last session. Skipped when
+  /// a deep-linked [initialArticleId] is present (that intent wins) and only
+  /// runs once. Clamps to the available range so a shorter feed never overflows.
+  void _maybeRestorePosition(List<ArticlePreview> articles) {
+    if (_restoredPosition || widget.initialArticleId != null) return;
+    if (articles.isEmpty) return;
+
+    _restoredPosition = true;
+    final saved = ref.read(preferencesStorageProvider).feedResumeIndex;
+    if (saved <= 0) return;
+    final target = saved.clamp(0, articles.length - 1);
+    if (target == 0) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pageController.hasClients) return;
+      _pageController.jumpToPage(target);
+    });
+  }
+
   void _onPageChanged(int index, FeedNotifier notifier) {
     notifier.prefetchAround(index);
+    unawaited(
+      ref.read(preferencesStorageProvider).setFeedResumeIndex(index),
+    );
 
     final feed = ref.read(feedProvider);
     if (index >= 0 && index < feed.articles.length) {
@@ -102,6 +127,7 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
     }
 
     _maybeJumpToInitial(feed.articles);
+    _maybeRestorePosition(feed.articles);
 
     return SizedBox.expand(
       child: Column(
@@ -247,6 +273,13 @@ class _PageTurnFeedState extends ConsumerState<PageTurnFeed> {
       context: context,
       isBookmarked: bookmarked,
       onBookmark: () => _toggleBookmark(article, !bookmarked),
+      onWhyThisStory: () => WhyThisStorySheet.show(
+        context: context,
+        ref: ref,
+        reason: article.feedReason,
+        articleId: article.id,
+        categorySlug: article.categorySlug,
+      ),
       onHide: () => _hideStory(article, index),
     );
   }

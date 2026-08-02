@@ -107,8 +107,8 @@ class _InterestsSelectionPageState
   Future<void> _back() async {
     await ref
         .read(preferencesStorageProvider)
-        .setOnboardingResumePath('/district');
-    if (mounted) context.go('/district');
+        .setOnboardingResumePath('/mandal');
+    if (mounted) context.go('/mandal');
   }
 
   @override
@@ -117,8 +117,8 @@ class _InterestsSelectionPageState
     final selectedCount = _selectedInterests.length;
 
     return OnboardingStepScaffold(
-      currentStep: 3,
-      totalSteps: 4,
+      currentStep: 5,
+      totalSteps: 6,
       onBackPressed: _back,
       trailing: TextButton(
         onPressed: _skip,

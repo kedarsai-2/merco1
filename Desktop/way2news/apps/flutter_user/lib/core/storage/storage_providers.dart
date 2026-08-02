@@ -128,6 +128,12 @@ class PreferencesStorage extends ChangeNotifier {
   static const _regionKey = AppConstants.regionIdKey;
   static const _districtKey = 'district';
   static const _stateKey = 'state';
+  static const _mandalIdKey = 'mandal_id';
+  static const _mandalNameKey = 'mandal_name';
+  static const _localityIdKey = 'locality_id';
+  static const _localityNameKey = 'locality_name';
+  static const _feedResumeIndexKey = 'feed_resume_index';
+  static const _zodiacSignKey = 'zodiac_sign';
   static const _onboardingKey = AppConstants.onboardingCompleteKey;
   static const _onboardingResumePathKey = 'onboarding_resume_path';
   static const _lastSyncKey = AppConstants.lastSyncKey;
@@ -214,6 +220,61 @@ class PreferencesStorage extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ── Hyperlocal (mandal / locality) ────────────────────────────────────────
+
+  String? get mandalId => _prefs.getString(_mandalIdKey);
+  String? get mandalName => _prefs.getString(_mandalNameKey);
+
+  Future<void> setMandal({String? id, String? name}) async {
+    if (id == null) {
+      await _prefs.remove(_mandalIdKey);
+      await _prefs.remove(_mandalNameKey);
+      // A district-level reset also clears the deeper locality level.
+      await setLocality(id: null);
+    } else {
+      await _prefs.setString(_mandalIdKey, id);
+      if (name != null) await _prefs.setString(_mandalNameKey, name);
+    }
+    notifyListeners();
+  }
+
+  String? get localityId => _prefs.getString(_localityIdKey);
+  String? get localityName => _prefs.getString(_localityNameKey);
+
+  Future<void> setLocality({String? id, String? name}) async {
+    if (id == null) {
+      await _prefs.remove(_localityIdKey);
+      await _prefs.remove(_localityNameKey);
+    } else {
+      await _prefs.setString(_localityIdKey, id);
+      if (name != null) await _prefs.setString(_localityNameKey, name);
+    }
+    notifyListeners();
+  }
+
+  // ── Reading position (resume) ─────────────────────────────────────────────
+
+  int get feedResumeIndex => _prefs.getInt(_feedResumeIndexKey) ?? 0;
+
+  Future<void> setFeedResumeIndex(int index) async {
+    await _prefs.setInt(_feedResumeIndexKey, index < 0 ? 0 : index);
+    // No notifyListeners: this is written on every page flip and must not
+    // trigger router/provider rebuilds.
+  }
+
+  // ── Zodiac sign (horoscope) ───────────────────────────────────────────────
+
+  String? get zodiacSign => _prefs.getString(_zodiacSignKey);
+
+  Future<void> setZodiacSign(String? sign) async {
+    if (sign == null) {
+      await _prefs.remove(_zodiacSignKey);
+    } else {
+      await _prefs.setString(_zodiacSignKey, sign);
+    }
+    notifyListeners();
+  }
+
   // ── Interests ───────────────────────────────────────────────────────────
 
   static const _interestKeys = [
@@ -241,6 +302,43 @@ class PreferencesStorage extends ChangeNotifier {
     for (final interest in interests) {
       final key = 'interests-${interest.toLowerCase()}';
       await _prefs.setString(key, interest);
+    }
+    notifyListeners();
+  }
+
+  // ── Suppressed categories ──────────────────────────────────────────────
+  // Category slugs the user asked to see fewer of, via "Why you're seeing
+  // this?" → "Show fewer like this". Persisted locally for instant feed
+  // filtering and mirrored to the backend (best-effort) so it follows the
+  // account. Stored as a newline-delimited slug list (no JSON dependency,
+  // and slugs never contain newlines).
+  static const _suppressedCategoriesKey = 'suppressed_categories';
+
+  Set<String> get suppressedCategories {
+    final raw = _prefs.getString(_suppressedCategoriesKey);
+    if (raw == null || raw.isEmpty) return const {};
+    return raw
+        .split('\n')
+        .map((s) => s.trim().toLowerCase())
+        .where((s) => s.isNotEmpty)
+        .toSet();
+  }
+
+  Future<void> addSuppressedCategory(String slug) async {
+    final normalized = slug.trim().toLowerCase();
+    if (normalized.isEmpty) return;
+    final next = {...suppressedCategories, normalized};
+    await _prefs.setString(_suppressedCategoriesKey, next.join('\n'));
+    notifyListeners();
+  }
+
+  Future<void> removeSuppressedCategory(String slug) async {
+    final normalized = slug.trim().toLowerCase();
+    final next = suppressedCategories.where((s) => s != normalized).toSet();
+    if (next.isEmpty) {
+      await _prefs.remove(_suppressedCategoriesKey);
+    } else {
+      await _prefs.setString(_suppressedCategoriesKey, next.join('\n'));
     }
     notifyListeners();
   }

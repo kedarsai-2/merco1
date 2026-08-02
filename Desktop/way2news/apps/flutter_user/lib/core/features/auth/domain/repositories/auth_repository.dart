@@ -25,5 +25,8 @@ abstract interface class AuthRepository {
     List<String>? preferredLanguages,
     String? district,
     String? state,
+    String? mandalId,
+    String? localityId,
+    List<String>? suppressedCategorySlugs,
   });
 }

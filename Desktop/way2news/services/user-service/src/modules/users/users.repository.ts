@@ -35,6 +35,12 @@ export class UsersRepository {
       );
     `);
 
+    // Keep the dev auto-migrate path in sync with ALTER-based migrations
+    // (007 location, 009 mandal/locality, 010 suppressed categories).
+    await this.pool.query(
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS suppressed_category_slugs JSONB NOT NULL DEFAULT '[]';`
+    );
+
     await this.pool.query(`
       CREATE TABLE IF NOT EXISTS article_reads (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -65,6 +71,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt";
@@ -90,6 +97,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt"
@@ -109,6 +117,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt"
@@ -123,7 +132,7 @@ export class UsersRepository {
 
   async updatePreferences(
     id: string,
-    payload: { interests?: string[]; preferredLanguages?: string[]; district?: string; state?: string }
+    payload: { interests?: string[]; preferredLanguages?: string[]; district?: string; state?: string; mandalId?: string; localityId?: string; suppressedCategorySlugs?: string[] }
   ): Promise<UserRecord> {
     const sets: string[] = [];
     const values: unknown[] = [];
@@ -145,6 +154,19 @@ export class UsersRepository {
       sets.push(`state = $${idx++}`);
       values.push(payload.state);
     }
+    if (payload.mandalId !== undefined) {
+      sets.push(`mandal_id = $${idx++}`);
+      values.push(payload.mandalId);
+    }
+    if (payload.localityId !== undefined) {
+      sets.push(`locality_id = $${idx++}`);
+      values.push(payload.localityId);
+    }
+    if (payload.suppressedCategorySlugs !== undefined) {
+      // Stored as JSONB; the service has already merged/capped the list.
+      sets.push(`suppressed_category_slugs = $${idx++}::jsonb`);
+      values.push(JSON.stringify(payload.suppressedCategorySlugs));
+    }
 
     sets.push(`updated_at = NOW()`);
     values.push(id);
@@ -158,6 +180,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt";
@@ -181,6 +204,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt";
@@ -200,6 +224,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt";
@@ -248,6 +273,7 @@ export class UsersRepository {
         id, email, name,
         interests, preferred_languages AS "preferredLanguages",
         district, state,
+        COALESCE(suppressed_category_slugs, '[]'::jsonb) AS "suppressedCategorySlugs",
         roles,
         created_at AS "createdAt",
         updated_at AS "updatedAt";

@@ -85,12 +85,19 @@ class FakeAuthRepository implements AuthRepository {
     List<String>? preferredLanguages,
     String? district,
     String? state,
+    String? mandalId,
+    String? localityId,
+    List<String>? suppressedCategorySlugs,
   }) async {
     _updateProfileCalls.add({
       if (interests != null) 'interests': interests,
       if (preferredLanguages != null) 'preferredLanguages': preferredLanguages,
       if (district != null) 'district': district,
       if (state != null) 'state': state,
+      if (mandalId != null) 'mandalId': mandalId,
+      if (localityId != null) 'localityId': localityId,
+      if (suppressedCategorySlugs != null)
+        'suppressedCategorySlugs': suppressedCategorySlugs,
     });
     return updateProfileResult;
   }

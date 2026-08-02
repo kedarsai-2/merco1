@@ -39,11 +39,16 @@ export class FeedService {
       userId,
       feedType,
       regionId: query.regionId,
+      mandalId: query.mandalId,
+      localityId: query.localityId,
       categoryId: query.categoryId,
       state: query.state,
       languages: query.languages,
       interests: query.interests,
+      suppressedInterests: query.suppressedInterests,
       district: query.district,
+      localityName: query.localityName,
+      mandalName: query.mandalName,
       cursor: query.cursor,
       limit: query.limit ?? 20
     });

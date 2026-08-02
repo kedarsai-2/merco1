@@ -23,6 +23,9 @@ import { RequestChangesDto } from './dto/request-changes.dto';
 import { AddCorrectionDto } from './dto/add-correction.dto';
 import { SetBreakingDto } from './dto/set-breaking.dto';
 import { AssignEditorDto } from './dto/assign-editor.dto';
+import { UpdateVerificationDto } from './dto/update-verification.dto';
+import { AddSourceLinkDto } from './dto/add-source-link.dto';
+import { Delete } from '@nestjs/common';
 
 type Req = { user: AuthenticatedUser };
 type PublicReq = { user?: AuthenticatedUser };
@@ -70,7 +73,12 @@ export class ArticlesController {
 
   @Public()
   @Get(':id')
-  async findById(@Param('id') id: string, @Req() req: PublicReq) {
+  async findById(
+    @Param('id') id: string,
+    @Req() req: PublicReq,
+    @Query('includeTrust') includeTrust?: string,
+    @Query('includeImpact') includeImpact?: string,
+  ) {
     const article = req.user && isEditor(req.user)
       ? await this.articlesService.findByIdRaw(id)
       : await this.articlesService.findById(id, req.user?.sub);
@@ -86,7 +94,56 @@ export class ArticlesController {
     ) {
       throw new NotFoundException(`Article ${id} not found`);
     }
+
+    // Embed trust/impact in a single round trip when requested by the client.
+    if (includeTrust === 'true') {
+      article.trustData = await this.articlesService.getTrustData(id);
+    }
+    if (includeImpact === 'true') {
+      article.localImpacts = await this.articlesService.getLocalImpacts(id);
+    }
     return article;
+  }
+
+  // ─── Trust Card ─────────────────────────────────────────────────────────────
+
+  @Public()
+  @Get(':id/trust')
+  getTrust(@Param('id') id: string) {
+    return this.articlesService.getTrustData(id);
+  }
+
+  @Roles('editor', 'admin', 'super_admin')
+  @Patch(':id/verification')
+  updateVerification(
+    @Param('id') id: string,
+    @Body() dto: UpdateVerificationDto,
+    @Req() req: Req,
+  ) {
+    return this.articlesService.updateVerificationState(
+      id,
+      dto.verificationState,
+      req.user.sub,
+      req.user.roles,
+      dto.reason,
+    );
+  }
+
+  @Roles('reporter', 'editor', 'admin', 'super_admin', 'user')
+  @Post(':id/source-links')
+  addSourceLink(@Param('id') id: string, @Body() dto: AddSourceLinkDto, @Req() req: Req) {
+    return this.articlesService.addSourceLink(id, dto, req.user.sub, req.user.roles);
+  }
+
+  @Roles('reporter', 'editor', 'admin', 'super_admin', 'user')
+  @Delete(':id/source-links/:linkId')
+  async deleteSourceLink(
+    @Param('id') id: string,
+    @Param('linkId') linkId: string,
+    @Req() req: Req,
+  ) {
+    await this.articlesService.deleteSourceLink(linkId, id, req.user.sub, req.user.roles);
+    return { deleted: true };
   }
 
   // ─── Reporter: update draft / autosave ──────────────────────────────────────

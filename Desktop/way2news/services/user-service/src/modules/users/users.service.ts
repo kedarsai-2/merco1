@@ -32,16 +32,32 @@ export class UsersService implements OnModuleInit {
     return this.usersRepository.findByEmail(email);
   }
 
+  private static readonly MAX_SUPPRESSED = 20;
+
   async updatePreferences(id: string, payload: UpdateUserPreferencesDto): Promise<UserRecord> {
     const user = await this.usersRepository.findById(id);
     if (!user) {
       throw new NotFoundException(`User ${id} not found`);
     }
+
+    // "Show fewer" is append-only: merge incoming slugs with the existing set,
+    // de-duplicate, and cap at MAX_SUPPRESSED so the list cannot grow unbounded.
+    let mergedSuppressed: string[] | undefined;
+    if (payload.suppressedCategorySlugs !== undefined) {
+      const existing = user.suppressedCategorySlugs ?? [];
+      mergedSuppressed = Array.from(
+        new Set([...existing, ...payload.suppressedCategorySlugs]),
+      ).slice(0, UsersService.MAX_SUPPRESSED);
+    }
+
     return this.usersRepository.updatePreferences(id, {
       interests: payload.interests,
       preferredLanguages: payload.preferredLanguages,
       district: payload.district,
-      state: payload.state
+      state: payload.state,
+      mandalId: payload.mandalId,
+      localityId: payload.localityId,
+      suppressedCategorySlugs: mergedSuppressed,
     });
   }
 

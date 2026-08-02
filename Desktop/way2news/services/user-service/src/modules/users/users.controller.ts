@@ -42,6 +42,17 @@ export class UsersController {
     return this.usersService.updatePreferences(req.user.sub, payload);
   }
 
+  // Explicit preferences route — the Flutter client's "Show fewer like this"
+  // action PATCHes here with an updated suppressedCategorySlugs list.
+  @Roles('user', 'editor', 'admin')
+  @Patch('me/preferences')
+  async updateMyPreferences(
+    @Req() req: { user: { sub: string } },
+    @Body() payload: UpdateUserPreferencesDto,
+  ) {
+    return this.usersService.updatePreferences(req.user.sub, payload);
+  }
+
   // Thin wrappers around the existing `interests` preferences array — a
   // "followed topic" is just a category slug the user follows, and the
   // feed's feedType=followed reads the same field via that preference.

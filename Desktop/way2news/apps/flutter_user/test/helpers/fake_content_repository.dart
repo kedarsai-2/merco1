@@ -108,6 +108,7 @@ class FakeContentRepository implements ContentRepository {
   List<String>? lastLanguages;
   List<String>? lastInterests;
   String? lastDistrict;
+  List<String>? lastSuppressedInterests;
 
   @override
   ResultFuture<List<CategoryItem>> getCategories() async {
@@ -123,6 +124,11 @@ class FakeContentRepository implements ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   }) async {
     _feedCallCount++;
     lastCategorySlug = categorySlug;
@@ -131,6 +137,7 @@ class FakeContentRepository implements ContentRepository {
     lastLanguages = languages;
     lastInterests = interests;
     lastDistrict = district;
+    lastSuppressedInterests = suppressedInterests;
     if (feedError != null) return Left(feedError!);
 
     int page = 0;

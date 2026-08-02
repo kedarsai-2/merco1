@@ -100,12 +100,19 @@ class _FakeAuthRepo implements AuthRepository {
     List<String>? preferredLanguages,
     String? district,
     String? state,
+    String? mandalId,
+    String? localityId,
+    List<String>? suppressedCategorySlugs,
   }) async {
     updateProfileCalls.add({
       if (interests != null) 'interests': interests,
       if (preferredLanguages != null) 'preferredLanguages': preferredLanguages,
       if (district != null) 'district': district,
       if (state != null) 'state': state,
+      if (mandalId != null) 'mandalId': mandalId,
+      if (localityId != null) 'localityId': localityId,
+      if (suppressedCategorySlugs != null)
+        'suppressedCategorySlugs': suppressedCategorySlugs,
     });
     return Right(const User(id: 'user-1', email: 'test@ex.com', name: 'Test'));
   }

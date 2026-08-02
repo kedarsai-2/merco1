@@ -1693,4 +1693,436 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get a11yStoryComment => 'टिप्पणी';
+
+  @override
+  String get jobsTitle => 'Jobs & Exams';
+
+  @override
+  String get jobsFilterAll => 'All';
+
+  @override
+  String get jobsLoadError => 'Could not load jobs. Try again.';
+
+  @override
+  String get jobsEmptyTitle => 'No jobs right now';
+
+  @override
+  String get jobsEmptyMessage =>
+      'Check back soon for new government jobs and exam alerts.';
+
+  @override
+  String get jobsOpenOfficialSource => 'Official source';
+
+  @override
+  String get jobsOpenSourceFailed => 'Could not open the official source';
+
+  @override
+  String get jobsDeadlineToday => 'Closes today';
+
+  @override
+  String jobsDeadlineInDays(int days) {
+    return 'Closes in $days days';
+  }
+
+  @override
+  String jobsPostsCount(int count) {
+    return '$count posts';
+  }
+
+  @override
+  String get horoscopeTitle => 'Daily Horoscope';
+
+  @override
+  String get horoscopeChooseSign => 'Choose your sign';
+
+  @override
+  String get horoscopeDisclaimer => 'For entertainment purposes only.';
+
+  @override
+  String get horoscopePickPrompt => 'Pick a sign to begin';
+
+  @override
+  String get horoscopePickPromptMessage =>
+      'Select your zodiac sign above to see today\'s reading.';
+
+  @override
+  String get horoscopeUnavailableTitle => 'Not available yet';
+
+  @override
+  String get horoscopeUnavailableMessage =>
+      'Today\'s reading isn\'t published yet. Check back soon.';
+
+  @override
+  String get horoscopeLoadError =>
+      'Could not load today\'s horoscope. Try again.';
+
+  @override
+  String get magazinesTitle => 'Magazines';
+
+  @override
+  String get magazinesLoadError => 'Could not load magazines. Try again.';
+
+  @override
+  String get magazinesEmptyTitle => 'No magazines yet';
+
+  @override
+  String get magazinesEmptyMessage => 'New digital editions will appear here.';
+
+  @override
+  String get magazinesContents => 'In this edition';
+
+  @override
+  String get magazinesEmptyEditionTitle => 'Nothing here yet';
+
+  @override
+  String get magazinesEmptyEditionMessage =>
+      'This edition has no articles yet.';
+
+  @override
+  String get buzzTitle => 'Buzz';
+
+  @override
+  String get buzzLoadError => 'Could not load Buzz. Try again.';
+
+  @override
+  String get buzzEmptyTitle => 'No buzz right now';
+
+  @override
+  String get buzzEmptyMessage =>
+      'Fresh entertainment and viral stories will show up here.';
+
+  @override
+  String get buzzEntertainmentLabel => 'Entertainment';
+
+  @override
+  String get cricketTitle => 'Cricket Scores';
+
+  @override
+  String get cricketTabLive => 'Live';
+
+  @override
+  String get cricketTabRecent => 'Recent';
+
+  @override
+  String get cricketTabUpcoming => 'Upcoming';
+
+  @override
+  String get cricketLoadError => 'Could not load matches. Try again.';
+
+  @override
+  String get cricketEmptyTitle => 'No matches';
+
+  @override
+  String get cricketEmptyMessage => 'There are no matches to show right now.';
+
+  @override
+  String get cricketSampleDataBanner =>
+      'Sample data — live scores require a licensed provider.';
+
+  @override
+  String get cricketScorecardTitle => 'Scorecard';
+
+  @override
+  String get cricketScorecardUnavailable =>
+      'A detailed scorecard for this match will be available once a licensed cricket data provider is connected.';
+
+  @override
+  String get locationSettingsTitle => 'Location';
+
+  @override
+  String get locationMandalLabel => 'Mandal';
+
+  @override
+  String get locationLocalityLabel => 'Locality';
+
+  @override
+  String get locationNotSet => 'Not set';
+
+  @override
+  String get discoverTitle => 'Discover';
+
+  @override
+  String get discoverJobs => 'Jobs & Exams';
+
+  @override
+  String get discoverHoroscope => 'Horoscope';
+
+  @override
+  String get discoverMagazines => 'Magazines';
+
+  @override
+  String get discoverBuzz => 'Buzz';
+
+  @override
+  String get discoverCricket => 'Cricket';
+
+  @override
+  String get trustCard => 'स्रोत और विश्वसनीयता';
+
+  @override
+  String get trustVerifiedSource => 'सत्यापित स्रोत';
+
+  @override
+  String get trustOfficialSource => 'आधिकारिक स्रोत';
+
+  @override
+  String get trustPartnerSource => 'साझेदार स्रोत';
+
+  @override
+  String get trustCommunityReport => 'सामुदायिक रिपोर्ट';
+
+  @override
+  String get trustDeveloping => 'विकसित होती खबर';
+
+  @override
+  String get trustDisputed => 'विवादित';
+
+  @override
+  String get trustUnverified => 'असत्यापित';
+
+  @override
+  String get trustOriginalPublication => 'मूल रूप से प्रकाशित';
+
+  @override
+  String get trustLastUpdated => 'अंतिम अद्यतन';
+
+  @override
+  String get trustPrimarySource => 'प्राथमिक स्रोत';
+
+  @override
+  String get trustSupportingSources => 'सहायक स्रोत';
+
+  @override
+  String get trustCorrections => 'सुधार';
+
+  @override
+  String get trustNoCorrections => 'कोई सुधार दर्ज नहीं';
+
+  @override
+  String get trustSponsored => 'प्रायोजित सामग्री';
+
+  @override
+  String get trustSponsorDisclosure => 'प्रकटीकरण';
+
+  @override
+  String get trustLastVerified => 'अंतिम सत्यापन';
+
+  @override
+  String get trustOfflineUnavailable =>
+      'पूर्ण विश्वसनीयता विवरण ऑफ़लाइन उपलब्ध नहीं';
+
+  @override
+  String get trustReportContent => 'इस सामग्री की रिपोर्ट करें';
+
+  @override
+  String trustShowMoreSources(int count) {
+    return '$count और स्रोत दिखाएं';
+  }
+
+  @override
+  String get trustShowFewerSources => 'कम दिखाएं';
+
+  @override
+  String get trustUnknownSource => 'अज्ञात स्रोत';
+
+  @override
+  String trustReportedBy(String authorName) {
+    return '$authorName द्वारा रिपोर्ट किया गया';
+  }
+
+  @override
+  String get trustDevelopingBanner =>
+      'यह खबर विकसित हो रही है। विवरण बदल सकते हैं।';
+
+  @override
+  String trustCorrectionsPending(int count) {
+    return 'इस लेख में $count सुधार हैं। इन्हें देखने के लिए पूरी खबर खोलें।';
+  }
+
+  @override
+  String get trustSection => 'स्रोत और विश्वास';
+
+  @override
+  String get verificationExplainVerified =>
+      'हमारे संपादकों ने इस खबर के प्राथमिक स्रोत को सत्यापित किया है';
+
+  @override
+  String get verificationExplainOfficial =>
+      'यह खबर आधिकारिक सरकारी या संस्थागत स्रोतों का हवाला देती है';
+
+  @override
+  String get verificationExplainPartner =>
+      'NexVaani संपादकीय भागीदार द्वारा प्रकाशित';
+
+  @override
+  String get verificationExplainCommunity =>
+      'एक समुदाय योगदानकर्ता द्वारा प्रस्तुत — स्वतंत्र रूप से समीक्षित';
+
+  @override
+  String get verificationExplainDeveloping =>
+      'यह खबर जारी है। अपडेट के लिए दोबारा देखें';
+
+  @override
+  String get verificationExplainDisputed =>
+      'इस खबर के दावों की सटीकता पर सवाल उठाया गया है। सावधानी से पढ़ें';
+
+  @override
+  String get verificationExplainUnverified =>
+      'इस खबर को NexVaani संपादकों द्वारा अभी तक स्वतंत्र रूप से सत्यापित नहीं किया गया है';
+
+  @override
+  String get trustIndicatorVerified => 'सत्यापित स्रोत';
+
+  @override
+  String get trustIndicatorOfficial => 'आधिकारिक स्रोत';
+
+  @override
+  String get trustIndicatorDisputed => 'विवादित सामग्री — सावधानी से पढ़ें';
+
+  @override
+  String get trustIndicatorDeveloping => 'विकसित होती खबर';
+
+  @override
+  String get whyThisStory => 'आप यह क्यों देख रहे हैं';
+
+  @override
+  String get whyBreakingNews => 'यह जनहित की एक ताज़ा खबर है';
+
+  @override
+  String whySelectedLocality(String localityName) {
+    return 'आप $localityName को फ़ॉलो करते हैं';
+  }
+
+  @override
+  String whySelectedMandal(String mandalName) {
+    return 'आपने $mandalName को अपना क्षेत्र चुना है';
+  }
+
+  @override
+  String whySelectedDistrict(String districtName) {
+    return 'आपने $districtName को अपना ज़िला चुना है';
+  }
+
+  @override
+  String whySelectedState(String stateName) {
+    return 'आपने $stateName को अपना राज्य चुना है';
+  }
+
+  @override
+  String whyFollowedTopic(String topicName) {
+    return 'यह $topicName में आपकी रुचि से मेल खाता है';
+  }
+
+  @override
+  String get whyChosenLanguage => 'यह आपकी चुनी हुई भाषा में है';
+
+  @override
+  String get whyEditoriallyFeatured =>
+      'हमारे संपादकों ने इस खबर को प्रमुखता दी';
+
+  @override
+  String get whyTrending => 'यह खबर अभी ट्रेंड कर रही है';
+
+  @override
+  String get whyGeneralFeed => 'यह खबर आपकी सामान्य समाचार फ़ीड का हिस्सा है';
+
+  @override
+  String get whyAdjustLocation => 'मेरा स्थान अपडेट करें';
+
+  @override
+  String get whyManageTopics => 'मेरे विषय प्रबंधित करें';
+
+  @override
+  String get whyShowFewer => 'ऐसी कम दिखाएं';
+
+  @override
+  String get whyShowFewerDone => 'प्राथमिकता सहेजी गई';
+
+  @override
+  String get whyUndo => 'पूर्ववत करें';
+
+  @override
+  String get whyPublicImportanceNote =>
+      'महत्वपूर्ण जनहित समाचार आपकी प्राथमिकताओं के बावजूद दिख सकते हैं';
+
+  @override
+  String get localImpact => 'स्थानीय प्रभाव';
+
+  @override
+  String get localImpactAnnounced => 'घोषित';
+
+  @override
+  String get localImpactConfirmed => 'पुष्ट';
+
+  @override
+  String get localImpactChanged => 'बदला गया';
+
+  @override
+  String get localImpactCancelled => 'रद्द';
+
+  @override
+  String get localImpactExpired => 'समाप्त';
+
+  @override
+  String get localImpactWhoAffected => 'कौन प्रभावित';
+
+  @override
+  String get localImpactEffectiveAt => 'से प्रभावी';
+
+  @override
+  String get localImpactDeadline => 'अंतिम तिथि';
+
+  @override
+  String localImpactVerified(String time) {
+    return '$time पहले सत्यापित';
+  }
+
+  @override
+  String get localImpactOfficialSource => 'आधिकारिक स्रोत';
+
+  @override
+  String get localImpactOfficialContact => 'संपर्क';
+
+  @override
+  String get localImpactTimezoneNote => 'समय आपके स्थानीय समयक्षेत्र में';
+
+  @override
+  String get localImpactPastImpacts => 'पिछले प्रभाव';
+
+  @override
+  String get localImpactOfflineNotice =>
+      'ऑफ़लाइन — कृपया आधिकारिक स्रोत पर वर्तमान स्थिति सत्यापित करें';
+
+  @override
+  String get localImpactServiceInterruption => 'सेवा बाधा';
+
+  @override
+  String get localImpactRoadClosure => 'सड़क बंद';
+
+  @override
+  String get localImpactWeatherAlert => 'मौसम चेतावनी';
+
+  @override
+  String get localImpactDeadlineType => 'अंतिम तिथि';
+
+  @override
+  String get localImpactExamSchedule => 'परीक्षा कार्यक्रम';
+
+  @override
+  String get localImpactSchoolUpdate => 'स्कूल अपडेट';
+
+  @override
+  String get localImpactTransportChange => 'परिवहन परिवर्तन';
+
+  @override
+  String get localImpactGovService => 'सरकारी सेवा';
+
+  @override
+  String get localImpactPublicSafety => 'सार्वजनिक सुरक्षा';
+
+  @override
+  String get localImpactEvent => 'कार्यक्रम';
+
+  @override
+  String get localImpactOther => 'स्थानीय अपडेट';
 }

@@ -71,4 +71,64 @@ export class AnalyticsService {
   async getDashboardMetrics(): Promise<DashboardMetrics> {
     return this.analyticsRepository.getDashboardMetrics();
   }
+
+  // ─── Differentiation events ─────────────────────────────────────────────────
+
+  /** Keys that must never be persisted in event_data (case-insensitive substring match). */
+  private static readonly PII_KEY_PATTERNS = [
+    'email',
+    'phone',
+    'token',
+    'password',
+    'lat',
+    'lng',
+    'lon',
+    'gps',
+    'coordinate',
+    'address',
+    'content',
+    'body',
+    'text',
+    'interest',
+    'name',
+  ];
+
+  /**
+   * Removes any key whose name looks like PII, and truncates string values to a
+   * safe length. This is a defense-in-depth layer: the client is expected to
+   * send only non-identifying metadata, but we never trust it.
+   */
+  private sanitizeEventData(data?: Record<string, unknown>): Record<string, unknown> {
+    if (!data) return {};
+    const clean: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(data)) {
+      const lower = key.toLowerCase();
+      if (AnalyticsService.PII_KEY_PATTERNS.some((p) => lower.includes(p))) continue;
+      if (typeof value === 'string') {
+        // Short enumerable values only (e.g. 'SHOW_FEWER', 'VERIFIED_SOURCE').
+        clean[key] = value.slice(0, 60);
+      } else if (typeof value === 'number' || typeof value === 'boolean') {
+        clean[key] = value;
+      }
+      // Objects/arrays are dropped — differentiation metadata is flat by design.
+    }
+    return clean;
+  }
+
+  async trackDifferentiationEvent(payload: {
+    eventType: string;
+    articleId?: string;
+    sessionId?: string;
+    userId?: string;
+    eventData?: Record<string, unknown>;
+  }): Promise<{ tracked: true }> {
+    await this.analyticsRepository.insertDifferentiationEvent({
+      eventType: payload.eventType,
+      articleId: payload.articleId,
+      sessionId: payload.sessionId,
+      userId: payload.userId,
+      eventData: this.sanitizeEventData(payload.eventData),
+    });
+    return { tracked: true };
+  }
 }

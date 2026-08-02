@@ -43,6 +43,41 @@ class ProfilePage extends ConsumerWidget {
             onSignIn: () => context.push('/login'),
           ),
           _SettingsSection(
+            title: 'Discover',
+            children: [
+              ProfileTile(
+                title: 'Jobs & Exams',
+                subtitle: 'Government jobs and exam alerts',
+                leading: const Icon(Icons.work_outline_rounded),
+                onTap: () => context.push('/jobs'),
+              ),
+              ProfileTile(
+                title: 'Daily Horoscope',
+                subtitle: 'Your zodiac reading',
+                leading: const Icon(Icons.brightness_3_outlined),
+                onTap: () => context.push('/horoscope'),
+              ),
+              ProfileTile(
+                title: 'Magazines',
+                subtitle: 'Digital editions',
+                leading: const Icon(Icons.menu_book_outlined),
+                onTap: () => context.push('/magazines'),
+              ),
+              ProfileTile(
+                title: 'Buzz',
+                subtitle: 'Entertainment and viral',
+                leading: const Icon(Icons.auto_awesome_outlined),
+                onTap: () => context.push('/buzz'),
+              ),
+              ProfileTile(
+                title: 'Cricket Scores',
+                subtitle: 'Live, recent and upcoming',
+                leading: const Icon(Icons.sports_cricket_outlined),
+                onTap: () => context.push('/cricket'),
+              ),
+            ],
+          ),
+          _SettingsSection(
             title: 'News preferences',
             children: [
               ProfileTile(
@@ -56,6 +91,13 @@ class ProfilePage extends ConsumerWidget {
                 subtitle: _districtSummary(prefs.district),
                 leading: const Icon(Icons.place_outlined),
                 onTap: () => context.push('/district-settings'),
+              ),
+              ProfileTile(
+                title: 'Location (mandal & locality)',
+                subtitle:
+                    _locationSummary(prefs.mandalName, prefs.localityName),
+                leading: const Icon(Icons.location_on_outlined),
+                onTap: () => context.push('/mandal'),
               ),
               ProfileTile(
                 title: 'Interests',
@@ -301,6 +343,14 @@ class _SettingsSection extends StatelessWidget {
 String _districtSummary(String? district) {
   final value = district?.trim();
   return value == null || value.isEmpty ? 'Not selected' : value;
+}
+
+String _locationSummary(String? mandalName, String? localityName) {
+  final mandal = mandalName?.trim();
+  final locality = localityName?.trim();
+  if (mandal == null || mandal.isEmpty) return 'Not set';
+  if (locality == null || locality.isEmpty) return mandal;
+  return '$mandal · $locality';
 }
 
 String _interestsSummary(Set<String> interests) {

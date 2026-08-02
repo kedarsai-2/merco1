@@ -29,6 +29,20 @@ export class ListArticlesQueryDto {
   @IsUUID()
   categoryId?: string;
 
+  /** Category slug, e.g. "horoscope" — filters by categories.slug (joins categories). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  categorySlug?: string;
+
+  /** Zodiac sign for horoscope content, e.g. "aries" — filters articles.zodiac_sign. */
+  @IsOptional()
+  @IsIn([
+    'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+    'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces',
+  ])
+  zodiacSign?: string;
+
   /** Comma-separated ISO language codes, e.g. "en,te" — filters by regions.language_code. */
   @IsOptional()
   @Transform(({ value }) => toCsvArray(value))

@@ -26,6 +26,13 @@ import { CommentsModule } from './modules/comments/comments.module';
 import { MediaModule } from './modules/media/media.module';
 import { AssignmentsModule } from './modules/assignments/assignments.module';
 import { PollsModule } from './modules/polls/polls.module';
+import { MandalsModule } from './modules/mandals/mandals.module';
+import { LocalitiesModule } from './modules/localities/localities.module';
+import { JobsModule } from './modules/jobs/jobs.module';
+import { CricketModule } from './modules/cricket/cricket.module';
+import { MagazinesModule } from './modules/magazines/magazines.module';
+import { PublishersModule } from './modules/publishers/publishers.module';
+import { LocalImpactsModule } from './modules/local-impacts/local-impacts.module';
 import { SchedulerService } from './modules/scheduler/scheduler.service';
 
 @Module({
@@ -36,6 +43,13 @@ import { SchedulerService } from './modules/scheduler/scheduler.service';
     MediaModule,
     AssignmentsModule,
     PollsModule,
+    MandalsModule,
+    LocalitiesModule,
+    JobsModule,
+    CricketModule,
+    MagazinesModule,
+    PublishersModule,
+    LocalImpactsModule,
   ],
   controllers: [
     HealthController,

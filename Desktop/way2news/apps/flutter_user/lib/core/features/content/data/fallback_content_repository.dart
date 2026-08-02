@@ -87,6 +87,11 @@ class FallbackContentRepository implements ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   }) =>
       getFeedWithFallbackStatus(
         categorySlug: categorySlug,
@@ -95,6 +100,11 @@ class FallbackContentRepository implements ContentRepository {
         languages: languages,
         interests: interests,
         district: district,
+        mandalId: mandalId,
+        localityId: localityId,
+        mandalName: mandalName,
+        localityName: localityName,
+        suppressedInterests: suppressedInterests,
       ).then((read) => read.result);
 
   Future<FallbackRead<List<ArticlePreview>>> getFeedWithFallbackStatus({
@@ -104,6 +114,11 @@ class FallbackContentRepository implements ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   }) =>
       _readWithFallbackStatus(
         _api.getFeed(
@@ -113,6 +128,11 @@ class FallbackContentRepository implements ContentRepository {
           languages: languages,
           interests: interests,
           district: district,
+          mandalId: mandalId,
+          localityId: localityId,
+          mandalName: mandalName,
+          localityName: localityName,
+          suppressedInterests: suppressedInterests,
         ),
         () => _local.getFeed(
           categorySlug: categorySlug,
@@ -121,6 +141,11 @@ class FallbackContentRepository implements ContentRepository {
           languages: languages,
           interests: interests,
           district: district,
+          mandalId: mandalId,
+          localityId: localityId,
+          mandalName: mandalName,
+          localityName: localityName,
+          suppressedInterests: suppressedInterests,
         ),
       );
 

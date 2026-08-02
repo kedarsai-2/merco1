@@ -23,7 +23,13 @@ import {
   ArticleStatus,
   CorrectionRecord,
   EditorialLogRecord,
+  TrustData,
+  SourceLink,
+  VerificationState,
+  VERIFICATION_STATES,
+  LocalImpact,
 } from './article.types';
+import { ForbiddenException } from '@nestjs/common';
 import { ArticleEventsClient } from './article-events.client';
 
 @Injectable()
@@ -65,6 +71,8 @@ export class ArticlesService {
       authorId: query.authorId,
       regionId: query.regionId,
       categoryId: query.categoryId,
+      categorySlug: query.categorySlug,
+      zodiacSign: query.zodiacSign,
       languages: query.languages,
       interests: query.interests,
       district: query.district,
@@ -389,6 +397,94 @@ export class ArticlesService {
 
   async getRelatedArticles(id: string, likedByUserId?: string): Promise<ArticleRecord[]> {
     return this.articlesRepository.findRelated(id, likedByUserId);
+  }
+
+  // ─── Trust Card ─────────────────────────────────────────────────────────────
+
+  private static isEditorRole(roles: string[]): boolean {
+    return roles.some((r) => ['editor', 'admin', 'super_admin'].includes(r));
+  }
+
+  /** Public read of a story's trust data. */
+  async getTrustData(articleId: string): Promise<TrustData> {
+    await this.findById(articleId);
+    return this.articlesRepository.findTrustData(articleId);
+  }
+
+  /**
+   * Editor/admin only. Changes verification_state and writes an audit row.
+   * Verification is an editorial judgment — never derived from data.
+   */
+  async updateVerificationState(
+    articleId: string,
+    state: string,
+    actorId: string,
+    roles: string[],
+    reason?: string | null
+  ): Promise<TrustData> {
+    if (!ArticlesService.isEditorRole(roles)) {
+      throw new ForbiddenException('Only editors may change verification state');
+    }
+    if (!VERIFICATION_STATES.includes(state as VerificationState)) {
+      throw new BadRequestException(`Invalid verification state: ${state}`);
+    }
+    await this.findByIdRaw(articleId);
+    const trust = await this.articlesRepository.updateVerificationState(
+      articleId,
+      state as VerificationState,
+      actorId,
+      reason
+    );
+    if (!trust) throw new NotFoundException(`Article ${articleId} not found`);
+    return trust;
+  }
+
+  private async assertCanEditTrust(articleId: string, actorId: string, roles: string[]): Promise<void> {
+    if (ArticlesService.isEditorRole(roles)) return;
+    const article = await this.findByIdRaw(articleId);
+    if (article.authorId !== actorId) {
+      throw new ForbiddenException('You can only manage source links on your own articles');
+    }
+  }
+
+  async addSourceLink(
+    articleId: string,
+    link: { url: string; label?: string | null; isPrimary?: boolean; sortOrder?: number },
+    actorId: string,
+    roles: string[]
+  ): Promise<SourceLink> {
+    if (!/^https?:\/\//i.test(link.url)) {
+      throw new BadRequestException('Source URL must start with http:// or https://');
+    }
+    await this.assertCanEditTrust(articleId, actorId, roles);
+    const created = await this.articlesRepository.insertSourceLink(articleId, link);
+    await this.articlesRepository.logEditorialAction({
+      articleId,
+      actorId,
+      action: 'add_source_link',
+      metadata: { url: link.url, isPrimary: link.isPrimary ?? false },
+    });
+    return created;
+  }
+
+  async deleteSourceLink(linkId: string, articleId: string, actorId: string, roles: string[]): Promise<void> {
+    await this.assertCanEditTrust(articleId, actorId, roles);
+    const removed = await this.articlesRepository.deleteSourceLink(linkId, articleId);
+    if (!removed) throw new NotFoundException(`Source link ${linkId} not found`);
+    await this.articlesRepository.logEditorialAction({
+      articleId,
+      actorId,
+      action: 'delete_source_link',
+      metadata: { linkId },
+    });
+  }
+
+  // ─── Local Impact (read side lives here; write side in LocalImpactsService) ──
+
+  /** Public read of active local impacts for a story. */
+  async getLocalImpacts(articleId: string): Promise<LocalImpact[]> {
+    await this.findById(articleId);
+    return this.articlesRepository.findLocalImpacts(articleId, { includeExpired: false });
   }
 
   /** Called by SchedulerService — publishes all overdue scheduled articles. */

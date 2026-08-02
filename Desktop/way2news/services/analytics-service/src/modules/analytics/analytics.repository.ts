@@ -25,6 +25,48 @@ export class AnalyticsRepository {
       CREATE INDEX IF NOT EXISTS idx_analytics_events_type_occurred
       ON analytics_events(event_type, occurred_at DESC);
     `);
+
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS differentiation_events (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        event_type VARCHAR(60) NOT NULL,
+        article_id UUID,
+        session_id VARCHAR(255),
+        user_id UUID,
+        event_data JSONB NOT NULL DEFAULT '{}',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+    await this.pool.query(`
+      CREATE INDEX IF NOT EXISTS idx_diff_events_type_created
+      ON differentiation_events(event_type, created_at DESC);
+    `);
+    await this.pool.query(`
+      CREATE INDEX IF NOT EXISTS idx_diff_events_article
+      ON differentiation_events(article_id) WHERE article_id IS NOT NULL;
+    `);
+  }
+
+  async insertDifferentiationEvent(params: {
+    eventType: string;
+    articleId?: string | null;
+    sessionId?: string | null;
+    userId?: string | null;
+    eventData: Record<string, unknown>;
+  }): Promise<void> {
+    await this.pool.query(
+      `
+      INSERT INTO differentiation_events(event_type, article_id, session_id, user_id, event_data)
+      VALUES ($1, $2, $3, $4, $5::jsonb);
+      `,
+      [
+        params.eventType,
+        params.articleId ?? null,
+        params.sessionId ?? null,
+        params.userId ?? null,
+        JSON.stringify(params.eventData ?? {}),
+      ]
+    );
   }
 
   async insertEvent(params: {

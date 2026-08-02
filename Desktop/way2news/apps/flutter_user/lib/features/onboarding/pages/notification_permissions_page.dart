@@ -92,8 +92,8 @@ class _NotificationPermissionsPageState
   @override
   Widget build(BuildContext context) {
     return OnboardingStepScaffold(
-      currentStep: 4,
-      totalSteps: 4,
+      currentStep: 6,
+      totalSteps: 6,
       onBackPressed: _back,
       title: OnboardingCopy.text(
         context,

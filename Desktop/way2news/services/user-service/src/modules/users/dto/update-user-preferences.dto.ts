@@ -1,4 +1,4 @@
-import { IsArray, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsIn, IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
 import { SUPPORTED_INTERESTS, SUPPORTED_LANGUAGE_CODES } from '../personalization.constants';
 
 export class UpdateUserPreferencesDto {
@@ -23,4 +23,23 @@ export class UpdateUserPreferencesDto {
   @MinLength(1)
   @MaxLength(120)
   state?: string;
+
+  @IsOptional()
+  @IsUUID()
+  mandalId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  localityId?: string;
+
+  /**
+   * Category slugs the reader has asked to see less of ("Show fewer like this").
+   * Append-only server-side and capped at 20 entries. Validated against the
+   * known interest set so arbitrary strings cannot be injected.
+   */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20)
+  @IsIn(SUPPORTED_INTERESTS, { each: true })
+  suppressedCategorySlugs?: string[];
 }

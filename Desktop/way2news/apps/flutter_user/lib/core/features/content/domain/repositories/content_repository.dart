@@ -6,10 +6,11 @@ import '../../../../../shared/models/comment_preview.dart';
 abstract interface class ContentRepository {
   ResultFuture<List<CategoryItem>> getCategories();
 
-  /// [languages], [interests], and [district] carry the caller's saved
-  /// personalization (see `PersonalizationSyncService` /
-  /// `PreferencesStorage`) through to the backend feed filters. All are
-  /// optional — omitting them returns the unfiltered feed.
+  /// [languages], [interests], [district], hyperlocal ids, and
+  /// [suppressedInterests] carry the caller's saved personalization (see
+  /// `PersonalizationSyncService` / `PreferencesStorage`) through to the
+  /// backend feed filters. All are optional — omitting them returns the
+  /// unfiltered feed. [suppressedInterests] powers "Show fewer like this".
   ResultFuture<List<ArticlePreview>> getFeed({
     String? categorySlug,
     int limit = 20,
@@ -17,6 +18,11 @@ abstract interface class ContentRepository {
     List<String>? languages,
     List<String>? interests,
     String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
   });
 
   ResultFuture<ArticleDetail> getArticleById(String id);

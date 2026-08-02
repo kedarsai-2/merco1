@@ -3177,6 +3177,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment'**
   String get a11yStoryComment;
+
+  /// No description provided for @jobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs & Exams'**
+  String get jobsTitle;
+
+  /// No description provided for @jobsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get jobsFilterAll;
+
+  /// No description provided for @jobsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load jobs. Try again.'**
+  String get jobsLoadError;
+
+  /// No description provided for @jobsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs right now'**
+  String get jobsEmptyTitle;
+
+  /// No description provided for @jobsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back soon for new government jobs and exam alerts.'**
+  String get jobsEmptyMessage;
+
+  /// No description provided for @jobsOpenOfficialSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Official source'**
+  String get jobsOpenOfficialSource;
+
+  /// No description provided for @jobsOpenSourceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the official source'**
+  String get jobsOpenSourceFailed;
+
+  /// No description provided for @jobsDeadlineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes today'**
+  String get jobsDeadlineToday;
+
+  /// No description provided for @jobsDeadlineInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes in {days} days'**
+  String jobsDeadlineInDays(int days);
+
+  /// No description provided for @jobsPostsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} posts'**
+  String jobsPostsCount(int count);
+
+  /// No description provided for @horoscopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Horoscope'**
+  String get horoscopeTitle;
+
+  /// No description provided for @horoscopeChooseSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your sign'**
+  String get horoscopeChooseSign;
+
+  /// No description provided for @horoscopeDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'For entertainment purposes only.'**
+  String get horoscopeDisclaimer;
+
+  /// No description provided for @horoscopePickPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a sign to begin'**
+  String get horoscopePickPrompt;
+
+  /// No description provided for @horoscopePickPromptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your zodiac sign above to see today\'s reading.'**
+  String get horoscopePickPromptMessage;
+
+  /// No description provided for @horoscopeUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get horoscopeUnavailableTitle;
+
+  /// No description provided for @horoscopeUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s reading isn\'t published yet. Check back soon.'**
+  String get horoscopeUnavailableMessage;
+
+  /// No description provided for @horoscopeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load today\'s horoscope. Try again.'**
+  String get horoscopeLoadError;
+
+  /// No description provided for @magazinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Magazines'**
+  String get magazinesTitle;
+
+  /// No description provided for @magazinesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load magazines. Try again.'**
+  String get magazinesLoadError;
+
+  /// No description provided for @magazinesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No magazines yet'**
+  String get magazinesEmptyTitle;
+
+  /// No description provided for @magazinesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New digital editions will appear here.'**
+  String get magazinesEmptyMessage;
+
+  /// No description provided for @magazinesContents.
+  ///
+  /// In en, this message translates to:
+  /// **'In this edition'**
+  String get magazinesContents;
+
+  /// No description provided for @magazinesEmptyEditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get magazinesEmptyEditionTitle;
+
+  /// No description provided for @magazinesEmptyEditionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This edition has no articles yet.'**
+  String get magazinesEmptyEditionMessage;
+
+  /// No description provided for @buzzTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buzz'**
+  String get buzzTitle;
+
+  /// No description provided for @buzzLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Buzz. Try again.'**
+  String get buzzLoadError;
+
+  /// No description provided for @buzzEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No buzz right now'**
+  String get buzzEmptyTitle;
+
+  /// No description provided for @buzzEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh entertainment and viral stories will show up here.'**
+  String get buzzEmptyMessage;
+
+  /// No description provided for @buzzEntertainmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get buzzEntertainmentLabel;
+
+  /// No description provided for @cricketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cricket Scores'**
+  String get cricketTitle;
+
+  /// No description provided for @cricketTabLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get cricketTabLive;
+
+  /// No description provided for @cricketTabRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get cricketTabRecent;
+
+  /// No description provided for @cricketTabUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get cricketTabUpcoming;
+
+  /// No description provided for @cricketLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load matches. Try again.'**
+  String get cricketLoadError;
+
+  /// No description provided for @cricketEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get cricketEmptyTitle;
+
+  /// No description provided for @cricketEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no matches to show right now.'**
+  String get cricketEmptyMessage;
+
+  /// No description provided for @cricketSampleDataBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data — live scores require a licensed provider.'**
+  String get cricketSampleDataBanner;
+
+  /// No description provided for @cricketScorecardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorecard'**
+  String get cricketScorecardTitle;
+
+  /// No description provided for @cricketScorecardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A detailed scorecard for this match will be available once a licensed cricket data provider is connected.'**
+  String get cricketScorecardUnavailable;
+
+  /// No description provided for @locationSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationSettingsTitle;
+
+  /// No description provided for @locationMandalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandal'**
+  String get locationMandalLabel;
+
+  /// No description provided for @locationLocalityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get locationLocalityLabel;
+
+  /// No description provided for @locationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get locationNotSet;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs & Exams'**
+  String get discoverJobs;
+
+  /// No description provided for @discoverHoroscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Horoscope'**
+  String get discoverHoroscope;
+
+  /// No description provided for @discoverMagazines.
+  ///
+  /// In en, this message translates to:
+  /// **'Magazines'**
+  String get discoverMagazines;
+
+  /// No description provided for @discoverBuzz.
+  ///
+  /// In en, this message translates to:
+  /// **'Buzz'**
+  String get discoverBuzz;
+
+  /// No description provided for @discoverCricket.
+  ///
+  /// In en, this message translates to:
+  /// **'Cricket'**
+  String get discoverCricket;
+
+  /// No description provided for @trustCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Source & Trust'**
+  String get trustCard;
+
+  /// No description provided for @trustVerifiedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Source'**
+  String get trustVerifiedSource;
+
+  /// No description provided for @trustOfficialSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Source'**
+  String get trustOfficialSource;
+
+  /// No description provided for @trustPartnerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Source'**
+  String get trustPartnerSource;
+
+  /// No description provided for @trustCommunityReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Report'**
+  String get trustCommunityReport;
+
+  /// No description provided for @trustDeveloping.
+  ///
+  /// In en, this message translates to:
+  /// **'Developing Story'**
+  String get trustDeveloping;
+
+  /// No description provided for @trustDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get trustDisputed;
+
+  /// No description provided for @trustUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get trustUnverified;
+
+  /// No description provided for @trustOriginalPublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Originally published'**
+  String get trustOriginalPublication;
+
+  /// No description provided for @trustLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated'**
+  String get trustLastUpdated;
+
+  /// No description provided for @trustPrimarySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Source'**
+  String get trustPrimarySource;
+
+  /// No description provided for @trustSupportingSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting Sources'**
+  String get trustSupportingSources;
+
+  /// No description provided for @trustCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections'**
+  String get trustCorrections;
+
+  /// No description provided for @trustNoCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'No corrections recorded'**
+  String get trustNoCorrections;
+
+  /// No description provided for @trustSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored Content'**
+  String get trustSponsored;
+
+  /// No description provided for @trustSponsorDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Disclosure'**
+  String get trustSponsorDisclosure;
+
+  /// No description provided for @trustLastVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Last verified'**
+  String get trustLastVerified;
+
+  /// No description provided for @trustOfflineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Full trust details unavailable offline'**
+  String get trustOfflineUnavailable;
+
+  /// No description provided for @trustReportContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this content'**
+  String get trustReportContent;
+
+  /// No description provided for @trustShowMoreSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} more sources'**
+  String trustShowMoreSources(int count);
+
+  /// No description provided for @trustShowFewerSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get trustShowFewerSources;
+
+  /// No description provided for @trustUnknownSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown source'**
+  String get trustUnknownSource;
+
+  /// No description provided for @trustReportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {authorName}'**
+  String trustReportedBy(String authorName);
+
+  /// No description provided for @trustDevelopingBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This story is developing. Details may change.'**
+  String get trustDevelopingBanner;
+
+  /// No description provided for @trustCorrectionsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This article has {count} corrections. Open the full story to view them.'**
+  String trustCorrectionsPending(int count);
+
+  /// No description provided for @trustSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Source & Trust'**
+  String get trustSection;
+
+  /// No description provided for @verificationExplainVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Our editors verified the primary source of this story'**
+  String get verificationExplainVerified;
+
+  /// No description provided for @verificationExplainOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'This story cites official government or institutional sources'**
+  String get verificationExplainOfficial;
+
+  /// No description provided for @verificationExplainPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Published by a NexVaani editorial partner'**
+  String get verificationExplainPartner;
+
+  /// No description provided for @verificationExplainCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by a community contributor — independently reviewed'**
+  String get verificationExplainCommunity;
+
+  /// No description provided for @verificationExplainDeveloping.
+  ///
+  /// In en, this message translates to:
+  /// **'This story is in progress. Check back for updates'**
+  String get verificationExplainDeveloping;
+
+  /// No description provided for @verificationExplainDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'The accuracy of claims in this story has been questioned. Read with care'**
+  String get verificationExplainDisputed;
+
+  /// No description provided for @verificationExplainUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'This story has not yet been independently verified by NexVaani editors'**
+  String get verificationExplainUnverified;
+
+  /// No description provided for @trustIndicatorVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified source'**
+  String get trustIndicatorVerified;
+
+  /// No description provided for @trustIndicatorOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official source'**
+  String get trustIndicatorOfficial;
+
+  /// No description provided for @trustIndicatorDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed content — read with care'**
+  String get trustIndicatorDisputed;
+
+  /// No description provided for @trustIndicatorDeveloping.
+  ///
+  /// In en, this message translates to:
+  /// **'Developing story'**
+  String get trustIndicatorDeveloping;
+
+  /// No description provided for @whyThisStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Why you\'re seeing this'**
+  String get whyThisStory;
+
+  /// No description provided for @whyBreakingNews.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a breaking news story of public importance'**
+  String get whyBreakingNews;
+
+  /// No description provided for @whySelectedLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'You follow {localityName}'**
+  String whySelectedLocality(String localityName);
+
+  /// No description provided for @whySelectedMandal.
+  ///
+  /// In en, this message translates to:
+  /// **'You selected {mandalName} as your area'**
+  String whySelectedMandal(String mandalName);
+
+  /// No description provided for @whySelectedDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'You selected {districtName} as your district'**
+  String whySelectedDistrict(String districtName);
+
+  /// No description provided for @whySelectedState.
+  ///
+  /// In en, this message translates to:
+  /// **'You selected {stateName} as your state'**
+  String whySelectedState(String stateName);
+
+  /// No description provided for @whyFollowedTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'It matches your interest in {topicName}'**
+  String whyFollowedTopic(String topicName);
+
+  /// No description provided for @whyChosenLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s in your chosen language'**
+  String get whyChosenLanguage;
+
+  /// No description provided for @whyEditoriallyFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Our editors highlighted this story'**
+  String get whyEditoriallyFeatured;
+
+  /// No description provided for @whyTrending.
+  ///
+  /// In en, this message translates to:
+  /// **'This story is trending right now'**
+  String get whyTrending;
+
+  /// No description provided for @whyGeneralFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'This story is part of your general news feed'**
+  String get whyGeneralFeed;
+
+  /// No description provided for @whyAdjustLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my location'**
+  String get whyAdjustLocation;
+
+  /// No description provided for @whyManageTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage my topics'**
+  String get whyManageTopics;
+
+  /// No description provided for @whyShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer like this'**
+  String get whyShowFewer;
+
+  /// No description provided for @whyShowFewerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Preference saved'**
+  String get whyShowFewerDone;
+
+  /// No description provided for @whyUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get whyUndo;
+
+  /// No description provided for @whyPublicImportanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Important public news may appear regardless of your preferences'**
+  String get whyPublicImportanceNote;
+
+  /// No description provided for @localImpact.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Impact'**
+  String get localImpact;
+
+  /// No description provided for @localImpactAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Announced'**
+  String get localImpactAnnounced;
+
+  /// No description provided for @localImpactConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get localImpactConfirmed;
+
+  /// No description provided for @localImpactChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get localImpactChanged;
+
+  /// No description provided for @localImpactCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get localImpactCancelled;
+
+  /// No description provided for @localImpactExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get localImpactExpired;
+
+  /// No description provided for @localImpactWhoAffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is affected'**
+  String get localImpactWhoAffected;
+
+  /// No description provided for @localImpactEffectiveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective from'**
+  String get localImpactEffectiveAt;
+
+  /// No description provided for @localImpactDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get localImpactDeadline;
+
+  /// No description provided for @localImpactVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified {time} ago'**
+  String localImpactVerified(String time);
+
+  /// No description provided for @localImpactOfficialSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Source'**
+  String get localImpactOfficialSource;
+
+  /// No description provided for @localImpactOfficialContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get localImpactOfficialContact;
+
+  /// No description provided for @localImpactTimezoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times shown in your local timezone'**
+  String get localImpactTimezoneNote;
+
+  /// No description provided for @localImpactPastImpacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Past impacts'**
+  String get localImpactPastImpacts;
+
+  /// No description provided for @localImpactOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — please verify current status at official source'**
+  String get localImpactOfflineNotice;
+
+  /// No description provided for @localImpactServiceInterruption.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Interruption'**
+  String get localImpactServiceInterruption;
+
+  /// No description provided for @localImpactRoadClosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Road Closure'**
+  String get localImpactRoadClosure;
+
+  /// No description provided for @localImpactWeatherAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather Alert'**
+  String get localImpactWeatherAlert;
+
+  /// No description provided for @localImpactDeadlineType.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get localImpactDeadlineType;
+
+  /// No description provided for @localImpactExamSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam Schedule'**
+  String get localImpactExamSchedule;
+
+  /// No description provided for @localImpactSchoolUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'School Update'**
+  String get localImpactSchoolUpdate;
+
+  /// No description provided for @localImpactTransportChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport Change'**
+  String get localImpactTransportChange;
+
+  /// No description provided for @localImpactGovService.
+  ///
+  /// In en, this message translates to:
+  /// **'Government Service'**
+  String get localImpactGovService;
+
+  /// No description provided for @localImpactPublicSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Public Safety'**
+  String get localImpactPublicSafety;
+
+  /// No description provided for @localImpactEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get localImpactEvent;
+
+  /// No description provided for @localImpactOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Update'**
+  String get localImpactOther;
 }
 
 class _AppLocalizationsDelegate

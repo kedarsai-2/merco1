@@ -216,6 +216,32 @@ void main() {
       expect(repo.updateProfileCalls.single['state'], isNull);
       // Language always has a safe default ('en').
       expect(repo.updateProfileCalls.single['preferredLanguages'], ['en']);
+      // Empty suppressions are omitted so server-side merges stay untouched.
+      expect(
+        repo.updateProfileCalls.single
+            .containsKey('suppressedCategorySlugs'),
+        isFalse,
+      );
+    });
+  });
+
+  group('suppressed categories', () {
+    test('pushLocalToServer includes suppressedCategorySlugs when present',
+        () async {
+      await prefs.addSuppressedCategory('politics');
+      await prefs.addSuppressedCategory('sports');
+      final repo = FakeAuthRepository();
+      final service = PersonalizationSyncService(
+        authRepository: repo,
+        preferencesStorage: prefs,
+        networkInfo: _FakeNetworkInfo(),
+      );
+
+      expect(await service.pushLocalToServer(), isTrue);
+      expect(
+        repo.updateProfileCalls.single['suppressedCategorySlugs'],
+        unorderedEquals(['politics', 'sports']),
+      );
     });
   });
 }

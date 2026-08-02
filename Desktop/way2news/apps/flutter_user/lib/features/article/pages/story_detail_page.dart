@@ -14,6 +14,9 @@ import '../../../core/features/content/domain/entities/content_entities.dart';
 import '../../../core/features/content/presentation/providers/content_providers.dart';
 import '../../../core/storage/storage_providers.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/article/local_impact_section.dart';
+import '../../../shared/widgets/article/trust_card_sheet.dart';
+import '../../../shared/widgets/article/trust_indicator.dart';
 import '../../../shared/widgets/widgets.dart';
 
 typedef ArticleSourceLauncher = Future<bool> Function(Uri uri);
@@ -132,6 +135,13 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
                     label: 'Open source link',
                   ),
                 ),
+              PopupMenuItem(
+                value: _ArticleMenuAction.trust,
+                child: _MenuRow(
+                  icon: Icons.verified_user_outlined,
+                  label: AppLocalizations.of(context)!.trustCard,
+                ),
+              ),
               if (_hasText(article.sourceName))
                 PopupMenuItem(
                   value: _ArticleMenuAction.muteSource,
@@ -163,6 +173,8 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
               article: article,
               readingScale: _readingScale,
               isBookmarked: notifier.isBookmarked,
+              isOffline: state.issue?.kind == FeedIssueKind.offline ||
+                  state.isFallbackContent,
               onSave: () => _toggleBookmark(notifier),
               onShare: () => _shareArticle(article),
               onReport: () => _showReportDialog(article),
@@ -206,6 +218,8 @@ class _StoryDetailPageState extends ConsumerState<StoryDetailPage> {
         await _confirmOpenSource(article);
       case _ArticleMenuAction.muteSource:
         await _muteSource(article);
+      case _ArticleMenuAction.trust:
+        await TrustCardSheet.show(context, article);
       case _ArticleMenuAction.report:
         await _showReportDialog(article);
     }
@@ -348,6 +362,7 @@ class _ArticleReader extends StatelessWidget {
     required this.article,
     required this.readingScale,
     required this.isBookmarked,
+    required this.isOffline,
     required this.onSave,
     required this.onShare,
     required this.onReport,
@@ -357,6 +372,7 @@ class _ArticleReader extends StatelessWidget {
   final ArticleDetail article;
   final double readingScale;
   final bool isBookmarked;
+  final bool isOffline;
   final VoidCallback onSave;
   final VoidCallback onShare;
   final VoidCallback onReport;
@@ -431,6 +447,14 @@ class _ArticleReader extends StatelessWidget {
                   locale: locale,
                   readingScale: readingScale,
                 ),
+              if (article.localImpacts != null &&
+                  article.localImpacts!.any((i) => !i.isExpired)) ...[
+                const SizedBox(height: AppSpacing.xl),
+                LocalImpactSection(
+                  impacts: article.localImpacts!,
+                  isOffline: isOffline,
+                ),
+              ],
               if (article.corrections?.isNotEmpty ?? false) ...[
                 const SizedBox(height: AppSpacing.xl),
                 _CorrectionsCard(corrections: article.corrections!),
@@ -602,17 +626,73 @@ class _MetadataBlock extends StatelessWidget {
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
 
+    final trust = article.trustData;
     return Semantics(
       label: rows.map((row) => '${row.label}: ${row.value}').join(', '),
       child: ExcludeSemantics(
         child: Wrap(
           spacing: AppSpacing.md,
           runSpacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (final row in rows)
-              _MetaLine(label: row.label, value: row.value),
+              if (row.label == 'Source' && trust != null)
+                _SourceLineWithTrust(
+                  value: row.value,
+                  state: trust.verificationState,
+                  onTrustTap: () => TrustCardSheet.show(context, article),
+                )
+              else
+                _MetaLine(label: row.label, value: row.value),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The "Source" metadata line with a tappable trust indicator. Tapping the
+/// indicator (or the whole line) opens the Trust Card.
+class _SourceLineWithTrust extends StatelessWidget {
+  const _SourceLineWithTrust({
+    required this.value,
+    required this.state,
+    required this.onTrustTap,
+  });
+
+  final String value;
+  final VerificationState state;
+  final VoidCallback onTrustTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 160, maxWidth: 340),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: GestureDetector(
+              onTap: onTrustTap,
+              child: RichText(
+                text: TextSpan(
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.onSurfaceSecondaryOf(context),
+                    height: 1.35,
+                  ),
+                  children: [
+                    const TextSpan(
+                      text: 'Source: ',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    TextSpan(text: value),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          TrustIndicator(state: state, onTap: onTrustTap),
+        ],
       ),
     );
   }
@@ -1137,7 +1217,7 @@ class _RelatedStoryTile extends StatelessWidget {
   }
 }
 
-enum _ArticleMenuAction { share, comments, source, muteSource, report }
+enum _ArticleMenuAction { share, comments, source, muteSource, trust, report }
 
 class _MetadataItem {
   const _MetadataItem(this.label, this.value);

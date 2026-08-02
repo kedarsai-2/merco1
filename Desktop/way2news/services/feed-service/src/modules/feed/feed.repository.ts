@@ -3,7 +3,11 @@ import { Pool } from 'pg';
 import { PG_POOL } from '../database/database.constants';
 import { decodeFeedCursor, encodeFeedCursor } from './feed-cursor.util';
 import { FeedType } from './dto/get-feed-query.dto';
-import { FeedArticle, FeedPage, RecordReadPayload } from './feed.types';
+import { FeedArticle, FeedPage, FeedReason, RecordReadPayload } from './feed.types';
+import { computeFeedReason, FeedReasonParams } from './feed-reason.util';
+
+/** Row shape returned by the scored CTE — includes signals needed for feed-reason computation. */
+type ScoredRow = FeedArticle & { score: number; mandalId: string | null; localityId: string | null };
 
 /** Recency-decayed relevance score shared by every ranked feed query. `$N` is the frozen "as of" timestamp param. */
 function scoreExpression(asOfParamIndex: number): string {
@@ -56,15 +60,20 @@ export class FeedRepository {
     userId?: string;
     feedType: FeedType;
     regionId?: string;
+    mandalId?: string;
+    localityId?: string;
     categoryId?: string;
     state?: string;
     languages?: string[];
     interests?: string[];
+    suppressedInterests?: string[];
     district?: string;
+    localityName?: string;
+    mandalName?: string;
     cursor?: string;
     limit: number;
   }): Promise<FeedPage> {
-    const { userId, feedType, regionId, categoryId, state, languages, interests, district, limit } = params;
+    const { userId, feedType, regionId, mandalId, localityId, categoryId, state, languages, interests, suppressedInterests, district, limit } = params;
 
     const decodedCursor = params.cursor ? decodeFeedCursor(params.cursor) : null;
     const asOf = decodedCursor ? decodedCursor.asOf : new Date().toISOString();
@@ -85,14 +94,20 @@ export class FeedRepository {
     ];
 
     const needsRegionJoin = Boolean(regionId) || Boolean(languages?.length) || Boolean(district) || Boolean(state) || feedType === 'district' || feedType === 'state';
-    const needsCategoryJoin = Boolean(interests?.length) || feedType === 'followed';
+    const needsCategoryJoin = Boolean(interests?.length) || Boolean(suppressedInterests?.length) || feedType === 'followed';
 
     if (regionId) where.push(`a.region_id = $${push(regionId)}`);
+    if (mandalId) where.push(`a.mandal_id = $${push(mandalId)}`);
+    if (localityId) where.push(`a.locality_id = $${push(localityId)}`);
     if (categoryId) where.push(`a.category_id = $${push(categoryId)}`);
     if (languages?.length) where.push(`r.language_code = ANY($${push(languages)})`);
     if (district) where.push(`r.city ILIKE $${push(district)}`);
     if (state) where.push(`r.state_province ILIKE $${push(state)}`);
     if (interests?.length) where.push(`c.slug = ANY($${push(interests)})`);
+    // "Show fewer": exclude categories the reader has suppressed. Never overrides
+    // breaking/public-importance content (breaking is ranked separately and this
+    // personalized feed is not where breaking overrides apply).
+    if (suppressedInterests?.length) where.push(`c.slug <> ALL($${push(suppressedInterests)})`);
     if (feedType === 'video') {
       where.push(`EXISTS (
         SELECT 1 FROM media_assets ma
@@ -127,8 +142,12 @@ export class FeedRepository {
           a.id, a.title, a.slug, a.excerpt, a.status, a.breaking, a.featured,
           a.region_id AS "regionId",
           a.category_id AS "categoryId",
+          a.mandal_id AS "mandalId",
+          a.locality_id AS "localityId",
           a.published_at AS "publishedAt",
           a.created_at AS "createdAt",
+          a.verification_state AS "verificationState",
+          a.is_developing AS "isDeveloping",
           ${likedExpr},
           ${scoreExpression(asOfIdx)} AS score
         FROM articles a
@@ -144,7 +163,18 @@ export class FeedRepository {
     `;
 
     const result = await this.pool.query(query, values);
-    return this.toPage(result.rows as (FeedArticle & { score: number })[], limit, asOf);
+    const reasonParams: FeedReasonParams = {
+      localityId,
+      localityName: params.localityName,
+      mandalId,
+      mandalName: params.mandalName,
+      district,
+      state,
+      languages,
+      interests,
+      feedType,
+    };
+    return this.toPage(result.rows as ScoredRow[], limit, asOf, reasonParams);
   }
 
   async getTrending(params: { languages?: string[]; cursor?: string; limit: number; userId?: string }): Promise<FeedPage> {
@@ -217,8 +247,12 @@ export class FeedRepository {
           a.id, a.title, a.slug, a.excerpt, a.status, a.breaking, a.featured,
           a.region_id AS "regionId",
           a.category_id AS "categoryId",
+          a.mandal_id AS "mandalId",
+          a.locality_id AS "localityId",
           a.published_at AS "publishedAt",
           a.created_at AS "createdAt",
+          a.verification_state AS "verificationState",
+          a.is_developing AS "isDeveloping",
           ${likedExpr},
           ${scoreExpr(asOfIdx)} AS score
         FROM articles a
@@ -233,10 +267,17 @@ export class FeedRepository {
     `;
 
     const result = await this.pool.query(query, values);
-    return this.toPage(result.rows as (FeedArticle & { score: number })[], limit, asOf);
+    // No reasonParams → toPage derives BREAKING_NEWS/TRENDING/GENERAL_FEED from
+    // the article's own signals (breaking/featured) only.
+    return this.toPage(result.rows as ScoredRow[], limit, asOf);
   }
 
-  private toPage(rows: (FeedArticle & { score: number })[], limit: number, asOf: string): FeedPage {
+  private toPage(
+    rows: ScoredRow[],
+    limit: number,
+    asOf: string,
+    reasonParams?: FeedReasonParams,
+  ): FeedPage {
     const hasMore = rows.length > limit;
     const page = hasMore ? rows.slice(0, limit) : rows;
     const last = page[page.length - 1];
@@ -244,10 +285,21 @@ export class FeedRepository {
       hasMore && last ? encodeFeedCursor({ v: 1, asOf, score: last.score, id: last.id }) : null;
 
     return {
-      articles: page.map(({ score: _score, ...article }) => ({
-        ...article,
-        recommendationScore: _score
-      })),
+      articles: page.map(({ score: _score, mandalId, localityId, ...article }) => {
+        // mandalId/localityId are internal signals used only to compute the
+        // reason — they are stripped from the returned FeedArticle.
+        const feedReason: FeedReason = reasonParams
+          ? computeFeedReason({ ...article, mandalId, localityId }, reasonParams)
+          : computeFeedReason(
+              { ...article, mandalId, localityId },
+              { feedType: (article.breaking ? 'breaking' : 'trending') },
+            );
+        return {
+          ...article,
+          recommendationScore: _score,
+          feedReason,
+        };
+      }),
       nextCursor
     };
   }

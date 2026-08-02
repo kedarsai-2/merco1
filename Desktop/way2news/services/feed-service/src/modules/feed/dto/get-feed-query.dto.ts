@@ -28,6 +28,16 @@ export class GetFeedQueryDto {
   @IsUUID()
   regionId?: string;
 
+  /** Hyperlocal sub-district filter — matched against articles.mandal_id. */
+  @IsOptional()
+  @IsUUID()
+  mandalId?: string;
+
+  /** Hyperlocal village/locality filter — matched against articles.locality_id. */
+  @IsOptional()
+  @IsUUID()
+  localityId?: string;
+
   /** Required when feedType='category' — filters by articles.category_id. */
   @IsOptional()
   @IsUUID()
@@ -50,6 +60,30 @@ export class GetFeedQueryDto {
   @Transform(({ value }) => toCsvArray(value))
   @IsIn(SUPPORTED_INTERESTS, { each: true })
   interests?: string[];
+
+  /**
+   * Comma-separated interest slugs the reader has asked to see less of ("Show
+   * fewer like this" from Why This Story). Excluded from the personalized feed.
+   */
+  @IsOptional()
+  @Transform(({ value }) => toCsvArray(value))
+  @IsIn(SUPPORTED_INTERESTS, { each: true })
+  suppressedInterests?: string[];
+
+  /**
+   * Optional externally-visible display names passed through to the "Why this
+   * story" reason so the app can render "You follow {localityName}" without a
+   * lookup. Never affects ranking or filtering.
+   */
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  localityName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  mandalName?: string;
 
   /** Free-text district/city — matched case-insensitively against regions.city. */
   @IsOptional()

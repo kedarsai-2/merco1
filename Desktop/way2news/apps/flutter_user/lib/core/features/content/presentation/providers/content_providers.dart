@@ -513,6 +513,11 @@ class FeedNotifier extends StateNotifier<FeedState> {
         languages: personalization.languages,
         interests: personalization.interests,
         district: personalization.district,
+        mandalId: personalization.mandalId,
+        localityId: personalization.localityId,
+        mandalName: personalization.mandalName,
+        localityName: personalization.localityName,
+        suppressedInterests: personalization.suppressedInterests,
       );
     }
     return content
@@ -523,6 +528,11 @@ class FeedNotifier extends StateNotifier<FeedState> {
           languages: personalization.languages,
           interests: personalization.interests,
           district: personalization.district,
+          mandalId: personalization.mandalId,
+          localityId: personalization.localityId,
+          mandalName: personalization.mandalName,
+          localityName: personalization.localityName,
+          suppressedInterests: personalization.suppressedInterests,
         )
         .then((result) => FallbackRead(result));
   }
@@ -534,19 +544,43 @@ class FeedNotifier extends StateNotifier<FeedState> {
   /// Safe default: if preferences storage isn't available for any reason,
   /// this returns no filters at all rather than failing the feed load — an
   /// unfiltered feed is always a valid fallback.
-  ({List<String>? languages, List<String>? interests, String? district})
-      _savedPersonalization() {
+  ({
+    List<String>? languages,
+    List<String>? interests,
+    String? district,
+    String? mandalId,
+    String? localityId,
+    String? mandalName,
+    String? localityName,
+    List<String>? suppressedInterests,
+  }) _savedPersonalization() {
     try {
       final prefs = _ref.read(preferencesStorageProvider);
       final interests = prefs.interests;
       final district = prefs.district;
+      final suppressed = prefs.suppressedCategories;
       return (
         languages: [prefs.languageCode],
         interests: interests.isEmpty ? null : interests.toList(),
         district: district,
+        mandalId: prefs.mandalId,
+        localityId: prefs.localityId,
+        mandalName: prefs.mandalName,
+        localityName: prefs.localityName,
+        suppressedInterests:
+            suppressed.isEmpty ? null : suppressed.toList(),
       );
     } catch (_) {
-      return (languages: null, interests: null, district: null);
+      return (
+        languages: null,
+        interests: null,
+        district: null,
+        mandalId: null,
+        localityId: null,
+        mandalName: null,
+        localityName: null,
+        suppressedInterests: null,
+      );
     }
   }
 
@@ -679,6 +713,12 @@ class FeedNotifier extends StateNotifier<FeedState> {
           if (personalization.district != null &&
               personalization.district!.isNotEmpty)
             'district': personalization.district,
+          if (personalization.mandalId != null &&
+              personalization.mandalId!.isNotEmpty)
+            'mandalId': personalization.mandalId,
+          if (personalization.localityId != null &&
+              personalization.localityId!.isNotEmpty)
+            'localityId': personalization.localityId,
         },
       );
       return _PersonalizedFeedPage(

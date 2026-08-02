@@ -6,8 +6,16 @@ import '../features/auth/presentation/providers/auth_providers.dart';
 import '../../features/splash/pages/splash_page.dart';
 import '../../features/onboarding/pages/language_selection_page.dart';
 import '../../features/onboarding/pages/district_selection_page.dart';
+import '../../features/onboarding/pages/mandal_selection_page.dart';
+import '../../features/onboarding/pages/locality_selection_page.dart';
 import '../../features/onboarding/pages/interests_selection_page.dart';
 import '../../features/onboarding/pages/notification_permissions_page.dart';
+import '../../features/jobs/presentation/pages/jobs_page.dart';
+import '../../features/horoscope/presentation/pages/horoscope_page.dart';
+import '../../features/magazines/presentation/pages/magazine_shelf_page.dart';
+import '../../features/magazines/presentation/pages/magazine_edition_page.dart';
+import '../../features/buzz/presentation/pages/buzz_page.dart';
+import '../../features/sports/presentation/pages/cricket_scores_page.dart';
 import '../../features/auth/pages/login_page.dart';
 import '../../features/auth/pages/otp_page.dart';
 import '../../features/home/pages/home_page.dart';
@@ -30,6 +38,8 @@ import '../../shared/widgets/navigation/app_shell.dart';
 const _onboardingRoutes = {
   '/language',
   '/district',
+  '/mandal',
+  '/locality',
   '/interests',
   '/onboarding/notifications',
 };
@@ -107,6 +117,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/district',
         builder: (context, state) => const DistrictSelectionPage(),
+      ),
+      GoRoute(
+        path: '/mandal',
+        builder: (context, state) => const MandalSelectionPage(),
+      ),
+      GoRoute(
+        path: '/locality',
+        builder: (context, state) => const LocalitySelectionPage(),
       ),
       GoRoute(
         path: '/interests',
@@ -224,6 +242,35 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           categoryId: state.pathParameters['id']!,
           categoryName: state.uri.queryParameters['name'] ?? '',
         ),
+      ),
+
+      // ── Content verticals ────────────────────────────────────────────────
+      GoRoute(
+        path: '/jobs',
+        builder: (context, state) => const JobsPage(),
+      ),
+      GoRoute(
+        path: '/horoscope',
+        builder: (context, state) => const HoroscopePage(),
+      ),
+      GoRoute(
+        path: '/magazines',
+        builder: (context, state) => const MagazineShelfPage(),
+      ),
+      GoRoute(
+        path: '/magazines/:slug/:editionId',
+        builder: (context, state) => MagazineEditionPage(
+          slug: state.pathParameters['slug']!,
+          editionId: state.pathParameters['editionId']!,
+        ),
+      ),
+      GoRoute(
+        path: '/buzz',
+        builder: (context, state) => const BuzzPage(),
+      ),
+      GoRoute(
+        path: '/cricket',
+        builder: (context, state) => const CricketScoresPage(),
       ),
 
       // ── Comments ─────────────────────────────────────────────────────────
