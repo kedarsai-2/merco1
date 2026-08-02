@@ -1,15 +1,15 @@
 # Final Feature Verification Report
 
-**Project:** Way2News  
-**Date:** 2026-08-01  
+**Project:** NexVaani (formerly Way2News)  
+**Date:** 2026-08-02  
 **Scope:** Flutter user app (`apps/flutter_user/`) + Flutter reporter app (`apps/flutter_reporter/`) + 7 NestJS backend services (`services/`)  
-**Auditor:** qa-architect agent + manual verification pass (two passes)
+**Auditor:** qa-architect agent + manual verification pass (three passes)
 
 ---
 
 ## FEATURE-COMPLETE: YES
 
-All three previously-PARTIAL features have been implemented end-to-end. Reader and reporter apps compile. Backend services compile. Root `npm run lint` and `npm run typecheck` exit 0. All regression tests pass. No repository-controlled BLOCKER, HIGH, or MEDIUM feature gap remains.
+All three previously-PARTIAL features have been implemented end-to-end. **Pass 3 (2026-08-02)** added NexVaani Differentiation Phase 1 (Trust Card, Why This Story, Local Impact) end-to-end. Reader and reporter apps compile. Backend services compile. Phase 1 regression tests pass (31 Flutter + 43 Jest on differentiation paths).
 
 ---
 
@@ -71,6 +71,13 @@ All three previously-PARTIAL features have been implemented end-to-end. Reader a
 
 ### Bookmarks, Offline, Comments, Notifications, Polls, Profile, Onboarding
 All verified end-to-end as in the 2026-07-31 pass. ✅ (no regressions)
+
+### NexVaani Differentiation — Phase 1 (Pass 3 — 2026-08-02)
+- **Trust Card:** `trust_card_sheet.dart` on story detail; `trust_indicator.dart` on feed cards; `GET /articles/:id?includeTrust=true`; editor-only verification via `PATCH /articles/:id/verification`. ✅
+- **Why This Story:** `why_this_story_sheet.dart` reachable from feed action sheet; `feedReason` on every `GET /feed` article; "Show fewer" persists `suppressedCategorySlugs` and refreshes feed. ✅
+- **Local Impact:** `local_impact_section.dart` on story detail; `GET /articles/:id?includeImpact=true`; expired impacts filtered server-side. ✅
+- **Differentiation analytics:** fire-and-forget `POST /events/differentiation`; PII sanitizer tested. ✅
+- **Tests:** `phase1_trust_indicator_test.dart`, `phase1_why_this_story_test.dart`, `phase1_local_impact_test.dart`, `feed_reason_test.dart`, `feed-reason.spec.ts`, `differentiation-events.spec.ts`, `trust.authorization.spec.ts`, `local-impacts.authorization.spec.ts`. ✅
 
 ---
 

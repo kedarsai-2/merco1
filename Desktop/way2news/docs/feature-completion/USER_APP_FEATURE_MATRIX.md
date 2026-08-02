@@ -1,6 +1,6 @@
 # Way2News Flutter User App — Feature Matrix
 
-> Updated: 2026-08-01 (second verification pass)
+> Updated: 2026-08-02 (Phase 1 differentiation pass)
 > Flutter files: `apps/flutter_user/lib/` (170 Dart files)  
 > Backend: `services/` (7 NestJS micro-services)
 
@@ -163,3 +163,20 @@ Legend: ✅ VERIFIED END-TO-END · ⚠️ PARTIAL · ❌ DISCONNECTED
 | Interests selection | ✅ | `features/onboarding/pages/interests_selection_page.dart` | preferencesStorageProvider | SharedPreferences | `PATCH /users/me` | user-service | `users.interests` | post-login | — |
 | Notification permissions | ✅ | `features/onboarding/pages/notification_permissions_page.dart` | preferencesStorageProvider | SharedPreferences | — | — | — | — | — |
 | Onboarding resume path | ✅ | `core/storage/storage_providers.dart:260-267` | preferencesStorageProvider | onboardingResumePath | — | — | — | — | — |
+
+---
+
+## 12. NexVaani Differentiation — Phase 1 (Trust · Why · Local Impact)
+
+| Feature | Status | Flutter file | Provider | Repository | API endpoint | Backend | DB table | Auth rule | Test |
+|---|---|---|---|---|---|---|---|---|---|
+| Trust Card (detail sheet) | ✅ | `shared/widgets/article/trust_card_sheet.dart` | `articleDetailProvider` | `getArticleById(?includeTrust=true)` | `GET /articles/:id?includeTrust=true` | content-service ArticlesController | `publishers`, `article_source_links`, `article_verification_audit` | public read | `phase1_trust_indicator_test.dart` |
+| Trust indicator (feed card) | ✅ | `shared/widgets/article/trust_indicator.dart` | feedProvider | `getFeed` → `GET /feed` | `GET /feed` | feed-service projects `verificationState` | `articles.verification_state` (015) | guest-safe | `phase1_trust_indicator_test.dart` |
+| Why This Story (action sheet) | ✅ | `shared/widgets/article/why_this_story_sheet.dart` | feedProvider | `FeedReason` on preview | `GET /feed` (`feedReason` per article) | feed-service `computeFeedReason` | *(computed, not persisted)* | guest-safe | `phase1_why_this_story_test.dart` |
+| Show fewer like this | ✅ | `why_this_story_sheet.dart` | preferencesStorageProvider | `PATCH /users/me/preferences` | `suppressedInterests` on next `GET /feed` | feed-service + user-service | `users.suppressed_category_slugs` | auth for sync | `personalization_sync_service_test.dart` |
+| Feed refresh after Show fewer | ✅ | `why_this_story_sheet.dart` | `feedProvider.notifier.refresh()` | — | — | — | — | — | — |
+| Local Impact section | ✅ | `shared/widgets/article/local_impact_section.dart` | `articleDetailProvider` | `getArticleById(?includeImpact=true)` | `GET /articles/:id?includeImpact=true` | content-service LocalImpactsModule | `local_impacts`, `local_impact_locations` | public read | `phase1_local_impact_test.dart` |
+| Differentiation analytics | ✅ | `core/analytics/differentiation_analytics.dart` | `differentiationAnalyticsProvider` | fire-and-forget POST | `POST /events/differentiation` | analytics-service | `differentiation_events` | user/editor/admin | `differentiation-events.spec.ts` |
+| Feed via feed-service (not /articles) | ✅ | `api_content_repository.dart` | feedProvider | `GET /feed` | `GET /feed` | feed-service | — | guest-safe | `api_content_repository_feed_personalization_test.dart` |
+| Hyperlocal prefs on feed | ✅ | `content_providers.dart` | `_savedPersonalization` | `mandalId`, `localityId`, names | `GET /feed?mandalId=&localityId=` | feed-service | `users.mandal_id`, `users.locality_id` | guest-safe | — |
+| Localized in 9 languages | ✅ | `lib/l10n/*.arb` | — | — | — | — | — | — | — |

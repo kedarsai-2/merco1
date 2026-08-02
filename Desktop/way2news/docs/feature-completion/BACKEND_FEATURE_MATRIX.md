@@ -1,6 +1,6 @@
 # Way2News Backend — Feature Matrix
 
-> Updated: 2026-08-01 (second verification pass)
+> Updated: 2026-08-02 (Phase 1 differentiation pass)
 > Backend: `services/` (7 NestJS micro-services)
 
 Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING
@@ -25,6 +25,7 @@ Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING
 |---|---|---|---|---|---|---|---|---|
 | Get profile | ✅ | `users.controller.ts` | `users.service.ts` | `/users/me` | GET | `users` | auth | jest suite |
 | Update profile | ✅ | `users.controller.ts` | `users.service.ts` | `/users/me` | PATCH | `users` | auth | jest suite |
+| Update preferences (suppressed categories) | ✅ | `users.controller.ts` | `users.service.ts` | `/users/me/preferences` | PATCH | `users.suppressed_category_slugs` | auth | jest suite |
 | Register device token | ✅ | `device-tokens.controller.ts` | `device-tokens.service.ts` | `/users/me/device-tokens` | POST | `user_push_tokens` | auth | jest suite |
 | Bookmarks list | ✅ | `bookmarks.controller.ts` | `bookmarks.service.ts` | `/users/me/bookmarks` | GET | `user_bookmarks` | auth (owner) | jest suite |
 | Bookmark add | ✅ | `bookmarks.controller.ts` | `bookmarks.service.ts` | `/users/me/bookmarks/:id` | POST | `user_bookmarks` | auth (owner) | jest suite |
@@ -43,6 +44,16 @@ Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING
 |---|---|---|---|---|---|---|---|---|
 | List articles (with isLiked for auth user) | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles` | GET | `articles` LEFT JOIN `article_reactions` | public (optional auth) | jest suite |
 | Get article by ID (with isLiked) | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id` | GET | `articles` LEFT JOIN `article_reactions` | public (optional auth) | jest suite |
+| Get article with trust + impact embed | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id?includeTrust=&includeImpact=` | GET | trust + local_impacts tables | public | `trust.authorization.spec.ts` |
+| Get article trust card | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id/trust` | GET | `publishers`, `article_source_links` | public | `trust.authorization.spec.ts` |
+| Update verification state | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id/verification` | PATCH | `articles`, `article_verification_audit` | editor/admin | `trust.authorization.spec.ts` |
+| Add/delete source links | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id/source-links` | POST/DELETE | `article_source_links` | reporter-owner/editor/admin | `trust.authorization.spec.ts` |
+| Local impacts CRUD | ✅ | `local-impacts.controller.ts` | `local-impacts.service.ts` | `/articles/:id/impacts` | GET/POST/PATCH/DELETE | `local_impacts`, `local_impact_locations` | editor/admin write; public read | `local-impacts.authorization.spec.ts` |
+| Publishers CRUD | ✅ | `publishers.controller.ts` | `publishers.service.ts` | `/publishers` | GET/POST/PATCH | `publishers` | admin write; public read | — |
+| Mandals / localities list | ✅ | `mandals.controller.ts`, `localities.controller.ts` | respective services | `/mandals`, `/localities` | GET | `mandals`, `localities` | public | jest suite |
+| Jobs list | ✅ | `jobs.controller.ts` | `jobs.service.ts` | `/jobs` | GET | `jobs` | public | jest suite |
+| Magazines list | ✅ | `magazines.controller.ts` | `magazines.service.ts` | `/magazines` | GET | `magazines`, `magazine_editions` | public | jest suite |
+| Cricket scores | ✅ | `cricket.controller.ts` | `cricket.service.ts` | `/cricket/matches` | GET | — (mock provider) | public | jest suite |
 | Create article (reporter/editor) | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles` | POST | `articles` | reporter/editor/admin | jest suite |
 | Update article | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id` | PATCH | `articles` | auth (owner/editor/admin) | jest suite |
 | Submit for review | ✅ | `articles.controller.ts` | `articles.service.ts` | `/articles/:id/submit` | PATCH | `articles` | reporter | jest suite |
@@ -83,6 +94,10 @@ Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING
 | Feature | Status | Controller | Service | Route | HTTP | DB | Auth guard | Test |
 |---|---|---|---|---|---|---|---|---|
 | Personalized feed | ✅ | `feed.controller.ts` | `feed.service.ts` | `/feed` | GET | `articles`, `feed_reads` | guest-safe (optional auth) | jest suite |
+| Feed reason per article | ✅ | `feed.repository.ts` | `feed-reason.util.ts` | `/feed` | GET | *(computed)* | guest-safe | `feed-reason.spec.ts` |
+| Suppressed interests filter | ✅ | `feed.repository.ts` | `feed.service.ts` | `/feed?suppressedInterests=` | GET | categories slug filter | guest-safe | jest suite |
+| `verificationState` on feed cards | ✅ | `feed.repository.ts` | feed.service.ts | `/feed` | GET | `articles.verification_state` (015) | guest-safe | `feed.repository.spec.ts` |
+| Hyperlocal feed filters | ✅ | `feed.controller.ts` | `feed.service.ts` | `/feed?mandalId=&localityId=` | GET | `articles.mandal_id`, `articles.locality_id` | guest-safe | jest suite |
 | Breaking news | ✅ | `feed.controller.ts` | `feed.service.ts` | `/feed/breaking` | GET | `articles` | public (optional auth) | jest suite |
 | Trending | ✅ | `feed.controller.ts` | `feed.service.ts` | `/feed/trending` | GET | `articles` | public (optional auth) | jest suite |
 | Cursor pagination | ✅ | `feed.controller.ts` | — | `?cursor=` | GET | — | — | jest suite |
@@ -113,6 +128,7 @@ Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING
 | Feature | Status | Controller | Service | Route | HTTP | DB | Auth guard | Test |
 |---|---|---|---|---|---|---|---|---|
 | Event ingestion | ✅ | `analytics.controller.ts` | `analytics.service.ts` | `/analytics/events` | POST | `events`, `article_events` | internal/admin | jest suite |
+| Differentiation event ingest | ✅ | `analytics.controller.ts` | `analytics.service.ts` | `/events/differentiation` | POST | `differentiation_events` | user/editor/admin | `differentiation-events.spec.ts` |
 | Read history | ✅ | — | analytics.service.ts | feed-service `feed_reads` | — | `feed_reads` | auth required | jest suite |
 | Health check | ✅ | `health.controller.ts` | — | `/health` | GET | — | public | — |
 

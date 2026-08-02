@@ -1,6 +1,6 @@
 # NexVaani Differentiation — Phase 1 Architecture
 
-Status: complete, ready to commit. Phase 1 differentiators are end-to-end (schema → services → gateway → Flutter UI → tests); remaining gaps closed (retention policy, Show Fewer feed refresh, nginx `/v1/events` proxy, personalization sync of suppressed categories, feed `verificationState` projection, local-impact smoke test).
+Status: committed (`035be16`). Phase 1 differentiators are end-to-end (schema → services → gateway → Flutter UI → tests).
 Scope: three reader-facing differentiators — Trust Card, Why This Story, Local Impact — implemented end-to-end (schema → service → API → Flutter model → Flutter UI → tests), backend-connected, persistent, localized (9 locales), accessible, and offline-aware.
 
 This document is the source of truth for what was found in the codebase, what was changed, and why.

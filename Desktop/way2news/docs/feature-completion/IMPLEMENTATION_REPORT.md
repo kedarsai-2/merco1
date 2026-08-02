@@ -1,12 +1,12 @@
 # Implementation Report — Feature-Completion Pass
 
-> Last updated: 2026-08-01 (second pass)
+> Last updated: 2026-08-02 (Phase 1 differentiation pass)
 
 ---
 
 ## Summary
 
-Two implementation passes have been completed. Pass 1 (2026-07-31) fixed four HIGH/MEDIUM gaps in the reader Flutter app. Pass 2 (2026-08-01) completed the three remaining PARTIAL features and fixed two repository toolchain failures (ESLint, TypeScript). The project is now FEATURE-COMPLETE.
+Three implementation passes have been completed. Pass 1 (2026-07-31) fixed four HIGH/MEDIUM gaps in the reader Flutter app. Pass 2 (2026-08-01) completed the three remaining PARTIAL features and fixed two repository toolchain failures (ESLint, TypeScript). Pass 3 (2026-08-02) shipped NexVaani Differentiation Phase 1 end-to-end (Trust Card, Why This Story, Local Impact) plus hyperlocal and parity vertical foundations. Commit: `035be16`.
 
 ---
 
@@ -178,3 +178,36 @@ The reader app and backend were already fully implemented before this pass start
 - `docs/feature-completion/BACKEND_FEATURE_MATRIX.md`
 - `docs/feature-completion/API_CONTRACT_CHANGES.md`
 - `docs/feature-completion/DATABASE_MIGRATIONS.md`
+
+---
+
+## Pass 3 — NexVaani Differentiation Phase 1 (2026-08-02)
+
+Commit `035be16` — 173 files, +15,058 lines.
+
+### Three reader-facing differentiators (end-to-end)
+
+| Differentiator | Backend | Flutter UI | Tests |
+|---|---|---|---|
+| **Trust Card** | migrations 014–015, publishers, source links, verification audit | `trust_card_sheet.dart`, `trust_indicator.dart` | `trust.authorization.spec.ts`, `phase1_trust_indicator_test.dart` |
+| **Why This Story** | `feedReason` on `GET /feed`, `suppressedInterests` filter | `why_this_story_sheet.dart` wired into `story_action_sheet.dart` | `feed-reason.spec.ts`, `phase1_why_this_story_test.dart` |
+| **Local Impact** | migration 016, `local-impacts` module | `local_impact_section.dart` on story detail | `local-impacts.authorization.spec.ts`, `phase1_local_impact_test.dart` |
+
+### Key Flutter wire-ups completed after interrupted agent run
+- `getFeed` switched from `GET /articles` → `GET /feed` (feed-service)
+- `suppressedInterests`, `mandalId`, `localityId` forwarded from prefs
+- Feed refresh after "Show fewer" via `feedProvider.notifier.refresh()`
+- `suppressedCategorySlugs` synced via `PATCH /users/me/preferences`
+- Differentiation analytics via `POST /events/differentiation`
+
+### Infrastructure
+- nginx `/v1/events` proxy → analytics-service
+- `docs/differentiation/PHASE1_ARCHITECTURE.md` + `DATA_RETENTION_POLICY.md`
+
+### Also shipped (parity / hyperlocal foundations)
+- Mandals/localities taxonomy (009–010), jobs (011), magazines (012), horoscope (013)
+- Flutter screens: buzz, jobs, magazines, horoscope, mandal/locality onboarding
+- Cricket scores module (mock provider)
+
+### Apply migrations before running against live DB
+content 009–016, user 009–010, analytics 003 (see `DATABASE_MIGRATIONS.md`).
